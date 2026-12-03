@@ -15,11 +15,20 @@
 #hobby-canvas{height:46vh;min-height:280px}#hobby-canvas canvas{display:block;touch-action:none}
 @media(min-width:1024px){#hobby-canvas{height:520px}}
 @media(max-width:639px){#hobby-list{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.25rem}#hobby-list .hobby-item{min-width:200px;width:200px;flex:none;scroll-snap-align:start}}
+
+/* 3.0 layout: the page never scrolls; list and details scroll on their own */
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden!important}
+body>header{flex:none}
+main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-content:start;width:100%}
+@media(min-width:1024px){main{overflow:hidden}main>aside,main>div.min-w-0{height:100%;overflow-y:auto;overscroll-behavior:contain;padding-bottom:1rem}#hobby-list{display:flex;flex-direction:column;gap:.4rem}}
+@media(max-width:1023px){main>div.min-w-0>div:first-child{position:sticky;top:0;z-index:6}#hobby-canvas{height:38vh;min-height:230px}}
+.hobby-price{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#e0f7ff;font-size:13px}.hobby-price i{color:#fde047}.hobby-price span{color:#9fb6c9}
+.hobby-item{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
 </style>
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script>
 <link rel="stylesheet" href="css/mobile.css"><script src="js/mobile.js"></script>
 <link rel="stylesheet" href="css/fx.css"><script src="js/sky.js" defer></script><script src="js/fx.js" defer></script>
-</head>
+<link rel="stylesheet" href="css/glass.css"><script src="js/vx.js" defer></script></head>
 <body class="bg-[#080c14] text-slate-200 min-h-screen">
 <header class="px-4 py-4 max-w-6xl mx-auto"><h1 class="text-2xl md:text-3xl font-bold text-white"><i class="fa-solid fa-microchip text-cyan-400 mr-2"></i>Hobby Electronics Lab</h1>
 <p class="text-sm text-slate-400 mt-1">Twenty-one boards and parts in 3D with labelled pins, and seventeen projects with wiring diagrams. Drag to rotate, scroll or pinch to zoom.</p></header>
@@ -28,6 +37,6 @@
 <div id="hobby-list" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-1"></div></aside>
 <div class="min-w-0"><div class="rounded-2xl border border-slate-800 bg-slate-950/70 overflow-hidden relative"><div class="absolute top-3 left-3 z-10 rounded-xl bg-black/60 px-3 py-1.5 backdrop-blur"><span id="hobby-title" class="font-display font-bold text-white"></span> <span id="hobby-tag" class="ml-2 text-xs text-cyan-300"></span></div><button id="hobby-labels" type="button" aria-pressed="true" class="absolute bottom-3 right-3 z-10 rounded-xl bg-black/70 px-3 py-1.5 backdrop-blur text-xs font-semibold border border-cyan-500/40 text-cyan-200" style="min-height:36px"><i class="fa-solid fa-tags mr-1"></i>Pin labels</button><div id="hobby-canvas" role="img" aria-label="Interactive 3D model"></div></div>
 <div id="hobby-details" class="mt-4"></div></div></main>
-<nav class="app-nav app-nav-sticky" aria-label="Main"><a href="index.html" class="nav-tab"><svg class="vn-mark" aria-hidden="true"><use href="#vn-mark"/></svg><span>Home</span></a><a href="hobby-electronics.html" class="nav-tab" aria-current="page"><i class="fa-solid fa-microchip"></i><span>Hobby</span></a><a href="symbols.html" class="nav-tab"><i class="fa-solid fa-shapes"></i><span>Symbols</span></a><a href="index.html#library" class="nav-tab"><i class="fa-solid fa-layer-group"></i><span>Library</span></a></nav>
-<link rel="stylesheet" href="css/vk.css"><script src="js/hobby-data.js"></script><script src="js/hobby-models.js"></script><script src="js/hobby2-models.js"></script><script src="js/hobby3-models.js"></script><script src="js/circuit.js"></script><script src="js/hobby2-data.js"></script><script src="js/hobby3-data.js"></script><script src="js/hobby-app.js"></script>
+<nav class="app-nav" aria-label="Main"><a href="index.html" class="nav-tab"><svg class="vn-mark" aria-hidden="true"><use href="#vn-mark"/></svg><span>Home</span></a><a href="hobby-electronics.html" class="nav-tab" aria-current="page"><i class="fa-solid fa-microchip"></i><span>Hobby</span></a><a href="symbols.html" class="nav-tab"><i class="fa-solid fa-shapes"></i><span>Symbols</span></a></nav>
+<link rel="stylesheet" href="css/vk.css"><script src="js/hobby-data.js"></script><script src="js/hobby-models.js"></script><script src="js/hobby2-models.js"></script><script src="js/hobby3-models.js"></script><script src="js/circuit.js"></script><script src="js/hobby2-data.js"></script><script src="js/hobby3-data.js"></script><script src="js/hobby-price.js"></script><script src="js/hobby-app.js"></script>
 </body></html>

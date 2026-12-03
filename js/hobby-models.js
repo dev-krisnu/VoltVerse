@@ -89,6 +89,7 @@
     [[-2.62, 0xdc2626], [-1.72, 0x2563eb], [1.72, 0xdc2626], [2.62, 0x2563eb]].forEach(function (a) { box(w - 0.9, 0.012, 0.04, a[1], 0, top + 0.01, a[0], g, 0, 0.6); });
     g.userData.pitch = pitch; g.userData.x0 = x0; g.userData.top = top; return g;
   };
+  B.breadboardP = B.breadboard; /* project version: hobby3-models.js replaces B.breadboard later, which broke LED Blinker and Bluetooth LED */
   B.servo = function () {
     var g = new T.Group(), blue = 0x1e5aa8;
     box(2.25, 2.2, 1.2, blue, 0, 1.1, 0, g, 0.1, 0.5); box(3.3, 0.18, 1.2, blue, 0, 1.7, 0, g, 0.1, 0.5);
@@ -167,7 +168,7 @@
   var P = {};
   P.blink = function () {
     var g = new T.Group(); var uno = place(B.uno(), 0, 0, 5, 0); g.add(uno);
-    var bb = B.breadboard(30); place(bb, 0, 0, -3.5, 0); g.add(bb);
+    var bb = B.breadboardP(30); place(bb, 0, 0, -3.5, 0); g.add(bb);
     var top = bb.userData.top, x0 = bb.userData.x0, pt = bb.userData.pitch;
     var lx = x0 + 10 * pt, rx = x0 + 15 * pt;
     var l = ledPart(0xef4444, lx, top, -3.5 - 0.254 * 2, g); resistor(rx, top + 0.15, -3.5 - 0.254 * 2, g, 0);
@@ -188,7 +189,7 @@
   };
   P.bluetooth = function () {
     var g = new T.Group(); g.add(place(B.uno(), 0, 0, 5, 0)); var hc = place(B.hc05(), -4.5, 0, -4, 0); g.add(hc);
-    var bb = B.breadboard(20); place(bb, 4.5, 0, -4, 0); bb.scale.set(0.9, 1, 0.9); g.add(bb); var top = bb.userData.top;
+    var bb = B.breadboardP(20); place(bb, 4.5, 0, -4, 0); bb.scale.set(0.9, 1, 0.9); g.add(bb); var top = bb.userData.top;
     var l = ledPart(0x22c55e, 4.5 - 1, top, -4.4, g); resistor(4.5 + 0.8, top + 0.15, -4.4, g, 0);
     wire([[0.9, 0.9, 2.65], [-0.5, 3, -1], [-3.0, 1.2, -3.6]], 0x3b82f6, g); wire([[0.64, 0.9, 2.65], [-0.8, 3.3, -1], [-3.0, 1.2, -4.2]], 0xf59e0b, g);
     wire([[0.4, 0.9, 2.65], [2, 3, 0], [5.3, 1.2, -4.7]], 0xdc2626, g);

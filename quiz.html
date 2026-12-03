@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <link rel="stylesheet" href="css/vnode.css"><script src="js/vnode.js"></script>
-<title>Electrical Engineering Diploma Quiz Laboratory</title>
+<title>Quiz | V-NODE</title>
     <!-- Tailwind CSS -->
     <meta name="theme-color" content="#020617">
-    <meta name="description" content="Test your knowledge: a 10-question electrical engineering quiz drawn from a bank of 50 diploma-level questions, with explanations.">
+    <meta name="description" content="Take a 10-question electrical quiz with instant explanations.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/tailwind.css">
@@ -80,7 +80,7 @@
 <style>body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}.app-nav{position:fixed;left:0;right:0;bottom:0}</style>
 <link rel="stylesheet" href="css/mobile.css"><script src="js/mobile.js"></script>
 <link rel="stylesheet" href="css/fx.css"><script src="js/sky.js" defer></script><script src="js/fx.js" defer></script>
-</head>
+<link rel="stylesheet" href="css/glass.css"><script src="js/vx.js" defer></script></head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
 
     <!-- TOP HEADER -->
@@ -92,10 +92,8 @@
                 </div>
                 <div>
                     <h1 class="text-sm sm:text-base font-bold tracking-wide text-white flex items-center gap-2">
-                        Diploma EE Quiz Master
-                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30">10 per round</span>
+                        Quiz
                     </h1>
-                    <p class="text-[11px] text-slate-400">Electrical Engineering Fundamentals & Numerical Practice</p>
                 </div>
             </div>
 
@@ -164,18 +162,15 @@
 
             <!-- Greeting Speech Bubble -->
             <div class="relative bg-slate-900/90 border border-sky-500/40 p-4 rounded-2xl max-w-md mx-auto shadow-lg animate-bubble">
-                <p class="text-sm sm:text-base font-medium text-slate-200">"Hello future engineer! Want to test your knowledge? Take a quick 10-question round and see how much you remember."</p>
+                <p class="text-sm sm:text-base font-medium text-slate-200">"Ready? 10 questions, one round."</p>
             </div>
 
             <div class="space-y-3 pt-2 max-w-md mx-auto">
                 <button id="btn-start-game" class="w-full glass-btn py-3.5 px-6 rounded-2xl text-base font-bold text-white bg-sky-600 hover:bg-sky-500 border border-sky-400/50 shadow-lg shadow-sky-500/20 touch-target flex items-center justify-center gap-2">
                     <i class="fa-solid fa-play"></i> Start Quiz Game
                 </button>
-                <div class="text-[11px] text-slate-400 flex items-center justify-center gap-4">
-                    <span><i class="fa-solid fa-shuffle text-sky-400 mr-1"></i> 50 Questions, No Repeats</span>
-                    <span><i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Diploma Level EE</span>
-                </div>
-                <p id="bank-progress" class="text-[11px] text-slate-400"></p>
+                <div class="text-[11px] text-slate-300">10 questions &bull; tap an answer to see the explanation</div>
+<p id="bank-progress" class="hidden"></p>
                 <button id="btn-reset-bank" type="button" class="hidden text-[11px] text-sky-400 underline">Start the bank again</button>
             </div>
         </section>
@@ -277,12 +272,9 @@
         </section>
 
     </main>
-    <nav class="app-nav" aria-label="Main"><a href="index.html" class="nav-tab"><svg class="vn-mark" aria-hidden="true"><use href="#vn-mark"/></svg><span>Home</span></a><a href="quiz.html" class="nav-tab" aria-current="page"><i class="fa-solid fa-graduation-cap"></i><span>Quiz</span></a><a href="index.html#library" class="nav-tab"><i class="fa-solid fa-layer-group"></i><span>Library</span></a></nav>
+    <nav class="app-nav" aria-label="Main"><a href="index.html" class="nav-tab"><svg class="vn-mark" aria-hidden="true"><use href="#vn-mark"/></svg><span>Home</span></a><a href="quiz.html" class="nav-tab" aria-current="page"><i class="fa-solid fa-graduation-cap"></i><span>Quiz</span></a></nav>
 
     <!-- FOOTER -->
-    <footer class="w-full border-t border-slate-900 bg-slate-950/80 py-3 text-center text-[11px] text-slate-400">
-        <p>Electrical Diploma Interactive Learning Portal &bull; 50-Question Bank</p>
-    </footer>
 
     <script src="js/quiz-data.js"></script>
     <script src="js/quiz.js"></script>

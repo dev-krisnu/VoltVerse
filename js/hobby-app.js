@@ -43,8 +43,9 @@
   function table(rows, a, b) { return '<table class="w-full text-sm"><thead><tr class="text-left text-slate-400 text-xs uppercase tracking-wider"><th class="py-1 pr-3 font-semibold">' + a + '</th><th class="py-1 font-semibold">' + b + '</th></tr></thead><tbody>' + rows.map(function (r) { return '<tr class="border-t border-slate-800 align-top"><td class="py-1.5 pr-3 font-mono text-cyan-300 whitespace-nowrap">' + esc(r[0]) + '</td><td class="py-1.5 text-slate-300">' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>'; }
   function card(h, body, c) { return '<section class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4"><h3 class="text-xs font-bold uppercase tracking-widest ' + (c || 'text-cyan-300') + ' mb-2">' + h + '</h3>' + body + '</section>'; }
   function list(a) { return '<ul class="space-y-1 text-sm text-slate-300 list-disc pl-5">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  function price(p) { var v = window.HOBBY_PRICE && window.HOBBY_PRICE[p.id]; return v ? '<p class="hobby-price"><i class="fa-solid fa-tag"></i> <b>\u20b9' + v[0] + '\u2013' + v[1] + '</b> <span>about $' + v[2] + '\u2013' + v[3] + '</span></p>' : ''; }
   function partHtml(p) {
-    return '<p class="text-slate-200 leading-relaxed mb-4">' + esc(p.summary) + '</p><div class="grid gap-3 md:grid-cols-2">' +
+    return price(p) + '<p class="text-slate-200 leading-relaxed mb-4">' + esc(p.summary) + '</p><div class="grid gap-3 md:grid-cols-2">' +
       card('Key specs', table(p.specs, 'Spec', 'Value')) + card('Anatomy', table(p.anatomy, 'Part', 'What it does'), 'text-amber-300') +
       card('Pins and connections', table(p.pins, 'Pin', 'Function'), 'text-emerald-300') + card('Good for', list(p.uses), 'text-violet-300') + '</div>' +
       '<p class="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200"><i class="fa-solid fa-triangle-exclamation mr-2"></i>' + esc(p.tip) + '</p>';
@@ -61,7 +62,7 @@
   function renderList() {
     var items = mode === 'parts' ? D.parts : D.projects;
     var lastG = null; $('hobby-list').innerHTML = items.map(function (i) { var hd = ''; if (mode === 'parts' && i.group && i.group !== lastG) { lastG = i.group; hd = '<p class="hobby-grp">' + esc(i.group) + '</p>'; } return hd + '<button type="button" data-item="' + i.id + '" class="hobby-item"><i class="fa-solid ' + i.icon + '"></i><span><strong>' + esc(i.name) + '</strong><small>' + esc(mode === 'parts' ? i.tag : i.level + ' | ' + i.time) + '</small></span></button>'; }).join('');
-    document.querySelectorAll('[data-item]').forEach(function (b) { b.addEventListener('click', function () { show(items.filter(function (x) { return x.id === b.dataset.item; })[0]); window.scrollTo({ top: 0, behavior: 'smooth' }); }); });
+    document.querySelectorAll('[data-item]').forEach(function (b) { b.addEventListener('click', function () { show(items.filter(function (x) { return x.id === b.dataset.item; })[0]); var mn = document.querySelector('main'); if (mn) mn.scrollTo({ top: 0 }); var dv = $('hobby-details'); if (dv && dv.parentElement) dv.parentElement.scrollTo({ top: 0 }); }); });
     document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === mode); });
   }
   function setMode(m, id) { mode = m; renderList(); var items = m === 'parts' ? D.parts : D.projects; show(items.filter(function (x) { return x.id === id; })[0] || items[0]); }

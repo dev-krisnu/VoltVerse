@@ -1,0 +1,60 @@
+/* V-NODE 3.0 glass theme. Loaded last on every page. */
+:root{--vx-a:#050b1f;--vx-b:#0b3a5c;--vx-c:#00c6ff;--vx-d:#7c3aed;--vx-glass:rgba(255,255,255,.075);--vx-glass2:rgba(255,255,255,.12);--vx-line:rgba(255,255,255,.2);--vx-blur:18px}
+@media (pointer:coarse){:root{--vx-blur:12px}}
+html{background:var(--vx-a);overscroll-behavior:none;scroll-behavior:auto!important;transition:background-color 3s}
+body,body.vk{background:transparent!important}
+#vx-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:linear-gradient(165deg,var(--vx-a) 0%,var(--vx-b) 120%);transition:background 3s;contain:strict;transform:translateZ(0)}
+#vx-bg .vx-o{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform;transition:background-color 3s}
+#vx-bg .o1{width:62vmax;height:62vmax;left:-18vmax;top:-20vmax;background:var(--vx-c);animation:vx-d1 38s ease-in-out infinite alternate}
+#vx-bg .o2{width:55vmax;height:55vmax;right:-20vmax;bottom:-18vmax;background:var(--vx-d);animation:vx-d2 46s ease-in-out infinite alternate}
+#vx-bg .o3{width:36vmax;height:36vmax;left:30%;top:35%;background:var(--vx-b);opacity:.55;animation:vx-d3 52s ease-in-out infinite alternate}
+@keyframes vx-d1{to{transform:translate3d(18vmax,14vmax,0) scale(1.15)}}
+@keyframes vx-d2{to{transform:translate3d(-16vmax,-12vmax,0) scale(1.1)}}
+@keyframes vx-d3{to{transform:translate3d(-10vmax,10vmax,0) scale(.85)}}
+#vx-bg .vx-grain{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.05),transparent 60%),linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.42))}
+#vn-sky{z-index:-1!important;opacity:.85}
+
+/* glass surfaces (never put backdrop blur on something that holds a WebGL canvas: that is what made phones flash black) */
+.glass-panel,.app-nav,header,.vk-head,.home-bar,.cat,.vk-pill,[class*="bg-slate-9"],[class*="bg-gray-9"],[class*="bg-slate-8"],[class*="bg-gray-8"],.faq-item,.faq-tools,.mode-btn{
+  background-color:var(--vx-glass)!important;background-image:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%,rgba(255,255,255,.05))!important;
+  border-color:var(--vx-line)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.28)}
+.glass-panel:not(:has(canvas)),.app-nav,header:not(:has(canvas)),.vk-head,.home-bar,.cat:not(:has(canvas)),.faq-item,.faq-tools,[class*="bg-slate-9"]:not(:has(canvas)),[class*="bg-gray-9"]:not(:has(canvas)){-webkit-backdrop-filter:blur(var(--vx-blur)) saturate(1.5);backdrop-filter:blur(var(--vx-blur)) saturate(1.5)}
+.viewport-container,#hobby-canvas,canvas{background-color:transparent}
+.viewport-container{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.06),rgba(0,0,0,.25) 90%)!important;border-radius:22px;overflow:hidden}
+.app-nav{border-radius:22px;margin:0 10px calc(8px + env(safe-area-inset-bottom));border:1px solid var(--vx-line)}
+.nav-tab{border-radius:16px}
+.nav-tab[aria-current="page"]{background:var(--vx-glass2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 18px rgba(0,242,254,.25)}
+button,a.cta,.nav-tab,.part-pill{transition:transform .35s cubic-bezier(.3,1.5,.5,1),background-color .25s,box-shadow .25s}
+button:active,a.cta:active,.nav-tab:active{transform:scale(.94)}
+.cta,.part-pill.active,.mode-btn[aria-pressed="true"],.mode-btn.active{position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:vx-sheen 5s ease-in-out infinite}
+@keyframes vx-sheen{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.glass-panel,.cat,.faq-item{animation:vx-rise .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vx-rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+
+/* tools: info + music */
+#vx-tools{display:flex;gap:8px;z-index:60}
+#vx-tools.in-head{margin-left:auto;flex-shrink:0}
+#vx-tools:not(.in-head){position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px}
+#vx-tools button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#e0f7ff;background:var(--vx-glass2);border:1px solid var(--vx-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer}
+#vx-tools button.on{color:#06202a;background:#00f2fe;box-shadow:0 0 16px rgba(0,242,254,.55)}
+#vx-info{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(2,6,16,.55);opacity:0;transition:opacity .22s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#vx-info.on{opacity:1}
+#vx-info .vx-card{width:100%;max-width:440px;max-height:80dvh;overflow:auto;border-radius:26px;padding:18px 20px 20px;color:#e8f6ff;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 30px 80px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);transform:scale(.92) translateY(10px);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#vx-info.on .vx-card{transform:none}
+#vx-info .vx-ch{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+#vx-info .vx-ch button{width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+#vx-info ul{margin:12px 0 0;padding-left:18px;font-size:14px;line-height:1.55;color:#cfe8f5}
+#vx-info li{margin:7px 0}
+
+/* scroll safety on phones */
+@media (pointer:coarse){.glass-panel,.cat,.faq-item{animation:none}#vx-bg .vx-o{filter:blur(46px)}}
+@media (prefers-reduced-motion:reduce){#vx-bg .vx-o,.cta::after{animation:none}}
+
+body[class*="bg-"],html body{background-color:transparent!important;background-image:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important}
+main,section,#app{background-color:transparent}
+
+#vx-tools.in-head.abs{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;margin:0}
+body>header:has(#vx-tools.abs) h1,body>header:has(#vx-tools.abs)>div:first-child{padding-right:84px}
+.faq-search,.faq-chips button{background:var(--vx-glass)!important;border-color:var(--vx-line)!important;-webkit-backdrop-filter:blur(var(--vx-blur));backdrop-filter:blur(var(--vx-blur))}
+.faq-chips button[aria-pressed=true]{background:rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}

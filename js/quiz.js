@@ -1,4 +1,4 @@
-/* Diploma EE quiz: 10-question rounds from a 50-question bank. No repeats inside a round, and none across rounds until the whole bank has been seen. */
+/* Quiz: 10-question rounds from a 50-question bank. No repeats inside a round, and none across rounds until the whole bank has been seen. */
 (function () {
   'use strict';
   var BANK = window.QUIZ_BANK || [], ROUND = 10, KEY = 'voltverse_quiz_seen_v1';
@@ -23,8 +23,8 @@
 
   function updateBankInfo() {
     var n = seen.length;
-    $('bank-progress').textContent = n === 0 ? 'Every round gives you 10 new questions from the bank of ' + BANK.length + '.' : 'You have answered ' + n + ' of ' + BANK.length + ' questions in this cycle. Questions only repeat after you have seen them all.';
-    $('btn-reset-bank').classList.toggle('hidden', n === 0);
+    $('bank-progress').textContent = '';
+    $('btn-reset-bank').classList.add('hidden');
   }
 
   function start() {
