@@ -1,0 +1,10 @@
+{
+  "name": "voltverse",
+  "private": true,
+  "version": "3.1.0",
+  "scripts": {
+    "validate:content": "node tools/validate-content.js",
+    "lint": "node --check js/vk-engine.js && node --check js/cat-app.js && node --check content/modules/registry.js && node --check tools/validate-content.js",
+    "build": "npm run validate:content && npm run lint"
+  }
+}

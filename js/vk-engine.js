@@ -76,8 +76,9 @@
       /* keep tall models in frame on narrow screens */
       cam.fov = w / h < .85 ? o.fov * (1 + (.85 - w / h) * .55) : o.fov; if (o.shiftY) cam.setViewOffset(w, h, 0, Math.round(h * o.shiftY), w, h); cam.updateProjectionMatrix();
     }
-    new ResizeObserver(resize).observe(box); resize();
-    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }, { threshold: 0 }).observe(box);
+    /* Keep observer handles: catalogue pages are frequently entered and left. */
+    var resizeObserver = new ResizeObserver(resize); resizeObserver.observe(box); resize();
+    var intersectionObserver = new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }, { threshold: 0 }); intersectionObserver.observe(box);
     var interacting = false, idle;
     ctl.addEventListener('start', function () { interacting = true; ctl.autoRotate = false; tween = null; clearTimeout(idle); });
     ctl.addEventListener('end', function () { interacting = false; clearTimeout(idle); if (api.autoWanted && !V.reduced) idle = setTimeout(function () { ctl.autoRotate = true; }, 3500); });
@@ -163,7 +164,24 @@
       if (!api.ready) { api.ready = true; box.classList.add('vk-ready'); window.dispatchEvent(new Event('vk:ready')); }
     }
     loop();
-    api.dispose = function () { alive = false; r.dispose(); };
+    api.dispose = function () {
+      if (!alive) return;
+      alive = false;
+      clearTimeout(idle); resizeObserver.disconnect(); intersectionObserver.disconnect();
+      ctl.dispose();
+      scene.traverse(function (node) {
+        if (node.geometry) node.geometry.dispose();
+        var materials = node.material ? (Array.isArray(node.material) ? node.material : [node.material]) : [];
+        materials.forEach(function (material) {
+          Object.keys(material).forEach(function (key) { var value = material[key]; if (value && value.isTexture) value.dispose(); });
+          material.dispose();
+        });
+      });
+      if (scene.environment) scene.environment.dispose();
+      if (r.domElement.parentNode) r.domElement.parentNode.removeChild(r.domElement);
+      if (lab.parentNode) lab.parentNode.removeChild(lab);
+      r.dispose(); r.forceContextLoss();
+    };
     return api;
   };
 

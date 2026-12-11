@@ -3,7 +3,15 @@
 (function () {
   'use strict';
   var C = window.CAT, V = VK, T = THREE, $ = function (i) { return document.getElementById(i); };
-  var view = V.viewer($('cv'), Object.assign({ pos: [4, 3, 5], target: [0, 1, 0], min: .6, max: 40, size: 40, fog: .02, auto: false, exposure: 1.1, warm: true, shiftY: .05, shadows: false }, C.viewer || {}));
+  function fail(message) {
+    var stage = document.querySelector('.vk-stage');
+    if (stage) stage.innerHTML = '<div class="vk-fallback" role="alert"><b>3D viewer unavailable</b><p>' + message + '</p><button type="button" onclick="location.reload()">Reload viewer</button></div>';
+    console.error('[VoltVerse]', message);
+  }
+  if (!C || !V || !T || !$('cv')) { fail('The module configuration could not be loaded.'); return; }
+  var view;
+  try { view = V.viewer($('cv'), Object.assign({ pos: [4, 3, 5], target: [0, 1, 0], min: .6, max: 40, size: 40, fog: .02, auto: false, exposure: 1.1, warm: true, shiftY: .05, shadows: false }, C.viewer || {})); }
+  catch (error) { fail('WebGL could not be initialized. Use a browser with hardware acceleration enabled.'); return; }
   window.__view = view;
   var cache = {}, cur = null, curId = null, tT = 0, aT = 0, tab = 0, mode = null, chartDirty = true, cdpr = 1;
   function curMode() { var d = C.models[curId]; return mode || (d && d.modes ? d.modes[0][0] : null); }
@@ -88,5 +96,6 @@
   V.setProgress(.3);
   V.nextFrame().then(function () { show(start, true); V.setProgress(1, 'Ready'); V.nextFrame().then(V.nextFrame).then(function () { setTimeout(V.loaderDone, 250); }); });
   window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (C.models[h] && h !== curId) show(h); });
+  window.addEventListener('pagehide', function () { view.dispose(); }, { once: true });
   window.CATAPI = { view: view, show: show, cur: function () { return cur; }, mode: curMode, t: function () { return aT; } };
 })();
