@@ -44,6 +44,18 @@ pages.forEach(p => {
   if (!libRoutes.has(p) && !linkedFromPages.has(p) && !jsLinks.includes(p)) warnings.push(`${p}: not reachable from the library or any page`);
 });
 
+
+/* 4. Every Font Awesome icon used on a page or in a data file is defined in css/fa/fa.css (a missing one renders as an empty box). */
+const faCss = fs.readFileSync(path.join(root, 'css', 'fa', 'fa.css'), 'utf8');
+const faDefined = new Set([...faCss.matchAll(/\.(fa-[a-z0-9-]+)::before/g)].map(m => m[1]));
+const scan = pages.concat(fs.readdirSync(path.join(root, 'js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f));
+scan.forEach(f => {
+  const src = fs.readFileSync(path.join(root, f), 'utf8');
+  const used = new Set([...src.matchAll(/fa-(?:solid|regular|brands)\s+(fa-[a-z0-9-]+)/g)].map(m => m[1])
+    .concat([...src.matchAll(/icon:\s*['"](fa-[a-z0-9-]+)/g)].map(m => m[1])));
+  used.forEach(i => { if (!['fa-solid', 'fa-regular', 'fa-brands'].includes(i) && !faDefined.has(i)) errors.push(`${f}: icon ${i} is not defined in css/fa/fa.css`); });
+});
+
 warnings.forEach(w => console.warn('warning: ' + w));
 if (errors.length) { console.error('Site validation failed:\n- ' + errors.join('\n- ')); process.exit(1); }
 console.log(`Site validation passed: ${pages.length} pages, ${jsFiles.length} scripts, ${libRoutes.size} library routes (${warnings.length} warnings).`);

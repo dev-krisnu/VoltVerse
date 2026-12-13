@@ -43,3 +43,15 @@ Base revision: `b6fae9d` (main). Audit date: 2026-12-13. Scope of this pass: sta
 | Medium (phones) | Equation text hidden for screen readers escaped its scroll box and widened `dc-motor-types.html` at 320 px; found only after the browser test began emulating touch | `.katex{position:relative}` (`css/mobile.css`) | 320 px |
 | Medium | Earlier tests ran without touch emulation, so rules that apply to touch screens were never exercised | `tests/responsive.mjs` now emulates touch and 2x pixel ratio up to 1024 px wide | Run on all 49 pages at 320 and 390 px |
 | High (visual) | PIR sensor was a plain white sphere on a flat board | Rebuilt (`js/hobby2-models.js`) | Screenshots, not checked against a datasheet |
+
+## Third pass (from real-phone screenshots)
+
+| Severity | Problem | Fix | Verified |
+|----------|---------|-----|----------|
+| High | 27 icons used by pages and data files were missing from the cut-down icon font, so they rendered as blank squares (Fuses, Cables, Meters, Circuit Breakers, FAQ button, most new hobby parts) | Full Font Awesome 6.5.2 solid font (156 KB) and CSS for the 27 icons (`css/fa/`) | `tools/validate-site.js` now fails when a used icon is undefined |
+| High | `rectifier.html` title broke letter by letter at phone width; partly caused by an earlier rule of mine (`overflow-wrap:anywhere`) | Removed that rule; title rows wrap; badges stay on one line | 320 and 360 px, screenshots |
+| Medium | Tab rows squeezed their labels (`switch-mcb.html`) | Tab rows scroll sideways with no-wrap labels | 360 px |
+| Medium | Sticky headers and the bottom bar showed page content through them | Opaque on touch screens | Screenshot |
+| Process | Tests could not see squeezed text or blank icons | `tests/responsive.mjs` checks both and adds a 360 px viewport | All 49 pages pass at 360 px |
+
+Known remaining: circuit and wiring diagrams (for example the rectifier schematic) are scaled to fit and become too small to read on phones. They need horizontal pan/zoom or a phone-specific layout. Not done.

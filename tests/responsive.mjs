@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(import.meta.url), '..', '..');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
-const VIEWPORTS = { 'mobile-s': [320, 640], mobile: [390, 844], tablet: [768, 1024], laptop: [1280, 720], desktop: [1920, 1080], 'desktop-xl': [2560, 1440] };
+const VIEWPORTS = { 'mobile-s': [320, 640], 'mobile-m': [360, 780], mobile: [390, 844], tablet: [768, 1024], laptop: [1280, 720], desktop: [1920, 1080], 'desktop-xl': [2560, 1440] };
 const wantVp = arg('viewports', Object.keys(VIEWPORTS).join(',')).split(',');
 const timeout = +arg('timeout', 90000);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
@@ -52,10 +52,22 @@ for (const vp of wantVp) {
           for (let a = e; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a); if (s.position === 'fixed' || s.overflowX !== 'visible') return; }
           if (bad.length < 3) bad.push(`${e.tagName.toLowerCase()}.${String(e.className).slice(0, 30)} right=${Math.round(b.right)}`);
         });
-        return { sw: document.documentElement.scrollWidth, w, bad, canvases: document.querySelectorAll('canvas').length };
+        const squeezed = [], emptyIcons = [];
+        document.querySelectorAll('h1,h2,h3,h4,p,button,a,label,span,div').forEach(e => {
+          if (e.children.length) return;
+          const tx = (e.textContent || '').trim(), b = e.getBoundingClientRect(), cs = getComputedStyle(e);
+          if (tx.length >= 12 && b.width > 0 && b.width < 70 && cs.display !== 'none' && cs.visibility !== 'hidden' && b.height > 36 && squeezed.length < 3) squeezed.push(`"${tx.slice(0, 24)}" is ${Math.round(b.width)}px wide`);
+        });
+        document.querySelectorAll('i[class*="fa-"]').forEach(e => {
+          const b = e.getBoundingClientRect(), c = getComputedStyle(e, '::before').content;
+          if (b.width > 0 && getComputedStyle(e).display !== 'none' && (c === 'none' || c === 'normal' || c === '""') && emptyIcons.length < 3) emptyIcons.push(e.className);
+        });
+        return { sw: document.documentElement.scrollWidth, w, bad, squeezed, emptyIcons, canvases: document.querySelectorAll('canvas').length };
       });
       if (r.sw > r.w + 1) problems.push(`horizontal scroll: page ${r.sw}px in ${r.w}px viewport`);
       if (r.bad.length) problems.push('content past right edge: ' + r.bad.join('; '));
+      if (r.squeezed.length) problems.push('text squeezed into a narrow column: ' + r.squeezed.join('; '));
+      if (r.emptyIcons.length) problems.push('icon renders empty: ' + r.emptyIcons.join('; '));
     } catch (e) { problems.push('did not finish loading: ' + String(e.message).split('\n')[0]); }
     console.log(`${problems.length ? 'FAIL' : 'ok  '} ${vp.padEnd(10)} ${page}${problems.length ? '\n     ' + [...new Set(problems)].slice(0, 5).join('\n     ') : ''}`);
     if (problems.length) failures.push(`${vp} ${page}`);
