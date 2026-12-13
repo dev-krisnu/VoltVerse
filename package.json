@@ -2,9 +2,16 @@
   "name": "voltverse",
   "private": true,
   "version": "3.1.0",
+  "type": "commonjs",
   "scripts": {
     "validate:content": "node tools/validate-content.js",
-    "lint": "node --check js/vk-engine.js && node --check js/cat-app.js && node --check content/modules/registry.js && node --check tools/validate-content.js",
-    "build": "npm run validate:content && npm run lint"
+    "validate:site": "node tools/validate-site.js",
+    "lint": "node --check js/vk-engine.js && node --check js/cat-app.js && node --check content/modules/registry.js && node --check tools/validate-content.js && node --check tools/validate-site.js",
+    "build": "npm run validate:content && npm run validate:site && npm run lint",
+    "test:smoke": "node tests/responsive.mjs --viewports mobile,laptop --pages index.html,transformer-explorer.html,dc-motor.html,breakers.html,hobby-electronics.html,quiz.html,switches.html,faq.html",
+    "test:responsive": "node tests/responsive.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
   }
 }

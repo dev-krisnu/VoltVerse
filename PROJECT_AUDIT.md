@@ -1,0 +1,34 @@
+# Project audit
+
+Base revision: `b6fae9d` (main). Audit date: 2026-12-13. Scope of this pass: static checks over all 49 pages and 75 scripts, and automated layout/runtime checks in headless Chromium. Everything below says what was actually checked.
+
+## Fixed in this pass
+
+| # | Severity | Problem | Cause | Fix | Verified |
+|---|----------|---------|-------|-----|----------|
+| 1 | High (mobile) | `transformer-explorer.html` scrolled sideways on phones (page 402 px in a 390 px viewport) | The info/music buttons that `js/vx.js` injects into the header made the header wider than the viewport | Header title group may shrink; cutaway label hidden below 480 px (`css/glass.css`) | 320, 360, 390, 768 px; test fails again when the rule is removed |
+| 2 | Medium (mobile) | `dc-motor-types.html` overflowed at 320 px (337 px) and `hobby-electronics.html` at 320 px (400 px) | Non-wrapping `h1` inside headers that receive the injected tools | Headers with injected tools let the `h1` wrap (`css/glass.css`) | 320 and 390 px |
+| 3 | Low (mobile) | `ppe.html` overflowed at 320 px (340 px) | Slider in `.vk-slide` could not shrink (flex child without `min-width: 0`) | `css/vk.css` | 320 and 768 px |
+| 4 | Process | The build checked 6 registry modules and syntax-checked 4 of 73 scripts | Validation covered only the registry | `tools/validate-site.js` checks every page and script; `tests/responsive.mjs` runs in a browser | Negative test: a broken script path is reported |
+| 5 | Process | No CI, no `.gitignore` | Missing | `.github/workflows/ci.yml`, `.gitignore` | CI workflow not yet run on GitHub |
+| 6 | Docs | README said "no build step" and described only part of the site | Out of date | README updated; guidelines and architecture/testing docs added | n/a |
+
+## Checked and found sound
+
+- No missing local files referenced from HTML; no duplicate element ids within a page; no banned promotional phrases in HTML; all 31 library routes exist.
+- No console errors, script errors or HTTP 4xx/5xx during the crawl on the pages that finished loading (see limits).
+- The 14 `switch-*.html` pages looked overflowing at 390 px in a first crawl. This was a false positive: an off-screen drawer menu (`position: fixed`, translated). The test ignores fixed-position subtrees.
+- No horizontal overflow at 768 px and 1280 px on any of the 49 pages. 320 px: all pages after the fixes above. 390 px: all pages (crawled before fix 1; only the explorer failed).
+
+## Open issues
+
+| Severity | Issue | Notes |
+|----------|-------|-------|
+| Unknown | `ac-dc.html`, `isolators.html`, `starters.html` took about 9-10 s to finish loading on desktop and timed out at 60 s at 390 px | Measured with software WebGL on one CPU core. Could be heavy procedural model construction or only the sandbox. Needs measurement on a real device (Chrome performance panel). |
+| Unknown | 1920 px and 2560 px viewports not crawled | Supported by the test script; not run in this pass. |
+| Unknown | `MeshBasicMaterial` appears in about 30 places across model files (for example `js/hobby3-models.js`, `js/breakers-models.js`) | `AI_CONTENT_RULES.md` forbids it for physical parts. Each use needs a look; many may be glow or label effects. Not reviewed. |
+| Medium | The module registry (`content/modules/registry.js`) lists 6 modules, while the site has about 49 pages | `js/library.js` is the real catalogue. The two sources should be merged into one schema. Not done. |
+| Medium | Remote CDN resources | `validate-site.js` warns on any remote script or stylesheet; it reported none. |
+| Unknown | 3D model accuracy and educational content | Not audited. No model was compared against real equipment, and no equation, rating or explanation was verified against a reference. Automated tests cannot do this. Review model by model with a subject expert. |
+| Unknown | Accessibility | Not audited (contrast, keyboard use of 3D controls, screen-reader labels). |
+| Unknown | Touch interaction | Tests load pages but do not drag, pinch or press controls. No end-to-end journeys (open topic, load model, take a quiz) are automated yet. |

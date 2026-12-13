@@ -1,5 +1,5 @@
 # V-NODE – the 3D Electrical Component Library
-Static site, no build step needed.
+Static site. No bundler; `npm run build` validates the site (registry, every page's local references, script syntax). See `docs/TESTING.md`, `docs/ARCHITECTURE.md` and `AI_DEVELOPMENT_GUIDELINES.md`.
 
 ## Pages
 - `index.html` – library home (cards come from `js/library.js`)

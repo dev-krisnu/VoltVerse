@@ -62,8 +62,8 @@
 .vk-parts button[aria-pressed=true]{border-color:var(--cy);background:rgba(8,145,178,.22);color:#fff}
 .vk-slide{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 14px;background:#0b111c;border:1px solid var(--line);border-radius:14px}
 .vk-slide label{font-size:12px;font-weight:600;color:#cbd5e1;white-space:nowrap}
-.vk-slide input{flex:1;accent-color:#22d3ee;height:28px}
-.vk-slide output{font:600 12px "JetBrains Mono",monospace;color:#67e8f9;min-width:42px;text-align:right}
+.vk-slide input{flex:1;min-width:0;accent-color:#22d3ee;height:28px}
+.vk-slide output{font:600 12px "JetBrains Mono",monospace;color:#67e8f9;min-width:42px;white-space:nowrap;text-align:right}
 .vk-fade{animation:vk-up .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes vk-up{from{opacity:0;transform:translateY(12px)}}
 @media (min-width:1024px){

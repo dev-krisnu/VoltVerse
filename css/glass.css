@@ -58,3 +58,9 @@ main,section,#app{background-color:transparent}
 body>header:has(#vx-tools.abs) h1,body>header:has(#vx-tools.abs)>div:first-child{padding-right:84px}
 .faq-search,.faq-chips button{background:var(--vx-glass)!important;border-color:var(--vx-line)!important;-webkit-backdrop-filter:blur(var(--vx-blur));backdrop-filter:blur(var(--vx-blur))}
 .faq-chips button[aria-pressed=true]{background:rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* Headers that receive the injected tools: let the title group shrink instead of pushing the page wider than the viewport. */
+header:has(#vx-tools.in-head){gap:8px;min-width:0}
+header:has(#vx-tools.in-head)>div{min-width:0}
+header:has(#vx-tools.in-head) h1{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:480px){#cutaway-lbl{display:none}}
