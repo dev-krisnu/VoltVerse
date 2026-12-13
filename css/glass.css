@@ -64,3 +64,20 @@ header:has(#vx-tools.in-head){gap:8px;min-width:0}
 header:has(#vx-tools.in-head)>div{min-width:0}
 header:has(#vx-tools.in-head) h1{white-space:normal;overflow-wrap:anywhere}
 @media (max-width:480px){#cutaway-lbl{display:none}}
+
+/* Phones and touch screens: no animated backdrops, no backdrop blur, no large shadows.
+   Blur over an animating layer is recomposited every frame, which is what made scrolling and dragging stutter. */
+@media (pointer:coarse),(max-width:767px){
+  :root{--vx-glass:rgba(12,20,36,.9);--vx-glass2:rgba(20,30,50,.94)}
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  #vx-bg{transition:none;background:radial-gradient(90% 55% at 15% 0,rgba(0,198,255,.2),transparent 60%),radial-gradient(80% 55% at 90% 100%,rgba(124,58,237,.2),transparent 60%),linear-gradient(165deg,var(--vx-a),var(--vx-b) 120%)}
+  #vx-bg .vx-o{display:none}
+  html{transition:none}
+  .glass-panel,.app-nav,header,.vk-head,.home-bar,.cat,.vk-pill,[class*="bg-slate-9"],[class*="bg-gray-9"],[class*="bg-slate-8"],[class*="bg-gray-8"],.faq-item,.faq-tools,.mode-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important}
+}
+/* Header tools collapse to one button on narrow screens so they never cover a page title or its controls. */
+#vx-tools.compact:not(.abs){position:relative}
+#vx-tools.compact>button:not(#vx-more){display:none}
+#vx-tools.compact.open>button:not(#vx-more){display:grid;position:absolute;right:0;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#vx-tools.compact.open>#vx-music{top:calc(100% + 8px)}
+#vx-tools.compact.open>#vx-i{top:calc(100% + 52px)}

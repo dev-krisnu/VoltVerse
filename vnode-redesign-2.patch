@@ -1,0 +1,207 @@
+From 5635a534d0663b1e1fdeecd8b6d1d866cd7b14a6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 13 Dec 2026 17:01:35 +0000
+Subject: [PATCH] Phones: remove animated blur layers, compact header tools,
+ static sky, touch-emulated tests; rebuild PIR sensor model
+
+---
+ PROJECT_AUDIT.md       | 11 +++++++++++
+ css/glass.css          | 17 +++++++++++++++++
+ css/mobile.css         |  1 +
+ docs/TESTING.md        |  2 ++
+ hobby-electronics.html |  2 +-
+ js/hobby2-models.js    | 32 ++++++++++++++++++++++++++++----
+ js/sky.js              |  2 +-
+ js/vk-engine.js        |  2 ++
+ js/vx.js               |  8 ++++++++
+ tests/responsive.mjs   |  3 ++-
+ 10 files changed, 73 insertions(+), 7 deletions(-)
+
+diff --git a/PROJECT_AUDIT.md b/PROJECT_AUDIT.md
+index 2bee2dc..d569fad 100644
+--- a/PROJECT_AUDIT.md
++++ b/PROJECT_AUDIT.md
+@@ -32,3 +32,14 @@ Base revision: `b6fae9d` (main). Audit date: 2026-12-13. Scope of this pass: sta
+ | Unknown | 3D model accuracy and educational content | Not audited. No model was compared against real equipment, and no equation, rating or explanation was verified against a reference. Automated tests cannot do this. Review model by model with a subject expert. |
+ | Unknown | Accessibility | Not audited (contrast, keyboard use of 3D controls, screen-reader labels). |
+ | Unknown | Touch interaction | Tests load pages but do not drag, pinch or press controls. No end-to-end journeys (open topic, load model, take a quiz) are automated yet. |
++
++## Second pass (base `80b5896`)
++
++| Severity | Problem | Fix | Verified |
++|----------|---------|-----|----------|
++| High (phones) | Every page stacked animated layers: three large blurred colour blobs, a full-screen animated star canvas, and blurred glass panels on top of both. Blur over a layer that changes every frame is recomposited every frame. Suspected main cause of stutter on touch devices | On touch screens and below 768 px: blobs hidden, backdrop blur removed, panels made near-opaque with small shadows, sky drawn once (`css/glass.css`, `js/sky.js`) | Rendered and compared by eye. **Frame rate was not measured**: the sandbox has no GPU, so the improvement on a real phone is expected, not proven |
++| Medium (phones) | 3D label positions recomputed every frame (bounding box per label) | On touch screens labels update every third frame (`js/vk-engine.js`) | Not measured |
++| Medium (phones) | Two header buttons (music, info) covered page titles and controls | One menu button on screens up to 560 px wide that opens the two (`js/vx.js`, `css/glass.css`) | Screenshots at 390 px |
++| Medium (phones) | Equation text hidden for screen readers escaped its scroll box and widened `dc-motor-types.html` at 320 px; found only after the browser test began emulating touch | `.katex{position:relative}` (`css/mobile.css`) | 320 px |
++| Medium | Earlier tests ran without touch emulation, so rules that apply to touch screens were never exercised | `tests/responsive.mjs` now emulates touch and 2x pixel ratio up to 1024 px wide | Run on all 49 pages at 320 and 390 px |
++| High (visual) | PIR sensor was a plain white sphere on a flat board | Rebuilt (`js/hobby2-models.js`) | Screenshots, not checked against a datasheet |
+diff --git a/css/glass.css b/css/glass.css
+index 37fc57f..cc12cc7 100644
+--- a/css/glass.css
++++ b/css/glass.css
+@@ -64,3 +64,20 @@ header:has(#vx-tools.in-head){gap:8px;min-width:0}
+ header:has(#vx-tools.in-head)>div{min-width:0}
+ header:has(#vx-tools.in-head) h1{white-space:normal;overflow-wrap:anywhere}
+ @media (max-width:480px){#cutaway-lbl{display:none}}
++
++/* Phones and touch screens: no animated backdrops, no backdrop blur, no large shadows.
++   Blur over an animating layer is recomposited every frame, which is what made scrolling and dragging stutter. */
++@media (pointer:coarse),(max-width:767px){
++  :root{--vx-glass:rgba(12,20,36,.9);--vx-glass2:rgba(20,30,50,.94)}
++  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
++  #vx-bg{transition:none;background:radial-gradient(90% 55% at 15% 0,rgba(0,198,255,.2),transparent 60%),radial-gradient(80% 55% at 90% 100%,rgba(124,58,237,.2),transparent 60%),linear-gradient(165deg,var(--vx-a),var(--vx-b) 120%)}
++  #vx-bg .vx-o{display:none}
++  html{transition:none}
++  .glass-panel,.app-nav,header,.vk-head,.home-bar,.cat,.vk-pill,[class*="bg-slate-9"],[class*="bg-gray-9"],[class*="bg-slate-8"],[class*="bg-gray-8"],.faq-item,.faq-tools,.mode-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important}
++}
++/* Header tools collapse to one button on narrow screens so they never cover a page title or its controls. */
++#vx-tools.compact:not(.abs){position:relative}
++#vx-tools.compact>button:not(#vx-more){display:none}
++#vx-tools.compact.open>button:not(#vx-more){display:grid;position:absolute;right:0;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.45)}
++#vx-tools.compact.open>#vx-music{top:calc(100% + 8px)}
++#vx-tools.compact.open>#vx-i{top:calc(100% + 52px)}
+diff --git a/css/mobile.css b/css/mobile.css
+index c7b3020..bd23e63 100644
+--- a/css/mobile.css
++++ b/css/mobile.css
+@@ -23,6 +23,7 @@ canvas{touch-action:none}
+ /* wide tables and math scroll inside their own box instead of widening the page */
+ .vk-xwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+ .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
++.katex{position:relative}
+ @media (max-width:1023px){
+   /* min touch target */
+   button,.nav-tab,select,input[type=range]{min-height:40px}
+diff --git a/docs/TESTING.md b/docs/TESTING.md
+index ed73506..37b50a3 100644
+--- a/docs/TESTING.md
++++ b/docs/TESTING.md
+@@ -12,6 +12,8 @@ Example: `node tests/responsive.mjs --viewports mobile-s --pages ppe.html,faq.ht
+ 
+ Viewport names: `mobile-s` 320x640, `mobile` 390x844, `tablet` 768x1024, `laptop` 1280x720, `desktop` 1920x1080, `desktop-xl` 2560x1440.
+ 
++Browser tests emulate a touch device (touch input, 2x pixel ratio) for viewports up to 1024 px wide, so touch-only CSS is exercised.
++
+ ## What the checks prove
+ 
+ - `validate-site.js`: every script compiles; every local `src`/`href` exists; no duplicate ids per page; library routes exist; no banned promotional phrases; no remote code (warning).
+diff --git a/hobby-electronics.html b/hobby-electronics.html
+index 6a493b5..18d3148 100644
+--- a/hobby-electronics.html
++++ b/hobby-electronics.html
+@@ -30,7 +30,7 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-ove
+ <link rel="stylesheet" href="css/fx.css"><script src="js/sky.js" defer></script><script src="js/fx.js" defer></script>
+ <link rel="stylesheet" href="css/glass.css"><script src="js/vx.js" defer></script></head>
+ <body class="bg-[#080c14] text-slate-200 min-h-screen">
+-<header class="px-4 py-4 max-w-6xl mx-auto"><h1 class="text-2xl md:text-3xl font-bold text-white"><i class="fa-solid fa-microchip text-cyan-400 mr-2"></i>Hobby Electronics Lab</h1>
++<header class="w-full px-4 py-4 max-w-6xl mx-auto"><h1 class="text-2xl md:text-3xl font-bold text-white"><i class="fa-solid fa-microchip text-cyan-400 mr-2"></i>Hobby Electronics Lab</h1>
+ <p class="text-sm text-slate-400 mt-1">Twenty-one boards and parts in 3D with labelled pins, and seventeen projects with wiring diagrams. Drag to rotate, scroll or pinch to zoom.</p></header>
+ <main class="max-w-6xl mx-auto px-4 pb-6 grid gap-4 lg:grid-cols-[280px_1fr]">
+ <aside class="min-w-0 space-y-3"><div class="flex gap-2" role="group" aria-label="Section"><button class="mode-btn" data-mode="parts" type="button">Components</button><button class="mode-btn" data-mode="projects" type="button">Projects</button></div>
+diff --git a/js/hobby2-models.js b/js/hobby2-models.js
+index 063af29..0b9b308 100644
+--- a/js/hobby2-models.js
++++ b/js/hobby2-models.js
+@@ -126,10 +126,34 @@
+     ['GND', 'VCC', 'SDA', 'SCL'].forEach(function (n, i) { var s = tag(g, n, 4.35, 1.3 + (i % 2) * .4, 1.1 + (i - 1.5) * .254 * 1.0); s.scale.set(.6, .17, 1); s.position.set(4.6, 1.1 + (i % 2) * .4, 1.55 + (i - 1.5) * .3); }); return g;
+   };
+   B.pir = function () {
+-    var g = withLabels(new T.Group()), y = .08; pcb(3.2, 2.4, 0x2e7d32, g); var dome = new T.Mesh(new T.SphereGeometry(1.1, 36, 20, 0, Math.PI * 2, 0, Math.PI / 2), M(0xf5f5f0, 0, .35, { transparent: true, opacity: .95 })); dome.scale.y = .8; dome.position.set(.3, y + .55, 0); g.add(dome); box(.9, .3, .9, 0xb8c0cc, .3, y + .2, 0, g, .8, .3);
+-    for (var i = 0; i < 12; i++) { var a = i / 12 * Math.PI * 2; box(.04, .6, .04, 0xe5e7eb, .3 + Math.cos(a) * .75, y + .62, Math.sin(a) * .75, g, 0, .5).rotation.y = a; }
+-    cyl(.22, .3, 0xf59e0b, -1.2, y + .15, -.7, g); cyl(.22, .3, 0xf59e0b, -1.2, y + .15, .7, g); box(.5, .2, .35, 0x15171c, -1.2, y + .1, 0, g); pins(3, .254, 1.4, y, 0, g, 'z'); smd(g, [[-.6, .9], [-.6, -.9], [.9, .9]]);
+-    ['VCC', 'OUT', 'GND'].forEach(function (n, i) { var s = tag(g, n, 2.0, 1.2 + (i % 2) * .4, (i - 1) * .254); s.scale.set(.6, .17, 1); s.position.set(2.1, 1.2 + (i % 2) * .4, (i - 1) * .3); }); return g;
++    /* HC-SR501: 32 x 24 mm board, faceted Fresnel dome over a TO-5 pyroelectric sensor, BISS0001 controller,
++       two trimmers (time delay, sensitivity), retrigger jumper and a 3-pin header. 1 unit = 1 cm. */
++    var g = withLabels(new T.Group()), y = .08;
++    pcb(3.2, 2.4, 0x1f7a3a, g);
++    /* faceted lens: low segment count + flat shading gives the real lens its separate facets */
++    var lens = new T.Mesh(new T.SphereGeometry(1.12, 20, 6, 0, Math.PI * 2, 0, Math.PI / 2), new T.MeshStandardMaterial({ color: 0xf4f4ee, roughness: .38, metalness: 0, flatShading: true, transparent: true, opacity: .86, side: T.DoubleSide }));
++    lens.scale.y = .8; lens.position.set(-.05, y + .42, 0); lens.renderOrder = 2; g.add(lens);
++    cyl(1.14, .14, 0xe9e9e2, -.05, y + .09 + .04, 0, g, null, 0, .5, 40);            /* skirt the lens clips into */
++    /* sensor under the lens */
++    cyl(.34, .3, 0xc4cad3, -.05, y + .23, 0, g, null, .9, .3, 32);
++    cyl(.28, .02, 0x1a1d22, -.05, y + .39, 0, g, null, .2, .6, 32);
++    box(.2, .02, .2, 0x2b3340, -.05, y + .41, 0, g, .1, .3);
++    /* controller and passives, kept clear of the lens footprint */
++    box(.75, .12, .36, 0x15171c, -.85, y + .08, -.82, g, .2, .5); for (var i = 0; i < 8; i++) { box(.05, .03, .08, 0xc0c8d4, -1.15 + i * .1, y + .035, -1.03, g, .9, .3); box(.05, .03, .08, 0xc0c8d4, -1.15 + i * .1, y + .035, -.61, g, .9, .3); }
++    function trim(x, z, ang) { var t = new T.Group(); box(.5, .3, .5, 0x2a62b0, 0, .15, 0, t, .1, .45); cyl(.17, .06, 0xe8e6df, 0, .32, 0, t, null, .2, .4, 24); box(.2, .03, .04, 0x3a3a3a, 0, .36, 0, t).rotation.y = ang; t.position.set(x, y, z); g.add(t); return t; }
++    trim(-1.3, -.78, .6); trim(-1.3, .78, 2.2);                                      /* delay time, sensitivity */
++    cyl(.2, .5, 0x1b2540, .95, y + .25, .82, g, null, .2, .5, 20); cyl(.2, .02, 0xb7bcc6, .95, y + .51, .82, g, null, .8, .3, 20);  /* electrolytic cap */
++    box(.34, .12, .3, 0x15171c, 1.0, y + .08, -.62, g, .2, .5);                      /* regulator */
++    smd(g, [[.45, .95], [.2, 1.0], [.7, -1.0], [-.45, .98], [.4, -.98]]);
++    /* retrigger jumper: 3 pins in a row with a cap on two of them */
++    pins(3, .254, .6, y, -.98, g, 'x'); box(.52, .3, .26, 0x15171c, .5, y + .3, -.98, g, 0, .6);
++    /* power / output header */
++    pins(3, .254, 1.42, y, 0, g, 'z');
++    txt('HC-SR501', 1.0, .28, 1.0, y + .011, .35, g, '#e8f5e9', 36);
++    pinTags(g, ['VCC', 'OUT', 'GND'], 1.42, 0, .254, 'z', .2, y);
++    function note(text, x, z, ly) { tag(g, text, x, ly, z).scale.set(.95, .26, 1); }
++    note('DELAY', -1.3, -.78, 1.35); note('SENS', -1.3, .78, 1.35);
++    return g;
+   };
+   B.soil = function () {
+     var g = withLabels(new T.Group()), y = .08; var pr = new T.Group(); g.add(pr); box(2.2, .12, 6.0, 0x1b1d22, 0, 0, -3.0, pr, .1, .5); [-.5, .5].forEach(function (x) { box(.5, .02, 5.2, 0xd4af37, x, .08, -3.3, pr, .9, .3); }); var tip = new T.Mesh(new T.CylinderGeometry(1.1, 0, .12, 4), M(0x1b1d22, .1, .5)); tip.rotation.y = Math.PI / 4; tip.scale.set(1, 1, 1); tip.position.set(0, 0, -6.4); tip.rotation.x = 0;
+diff --git a/js/sky.js b/js/sky.js
+index 66a8d19..c03a02a 100644
+--- a/js/sky.js
++++ b/js/sky.js
+@@ -3,7 +3,7 @@
+ (function () {
+   'use strict';
+   if (window.__vnSky) return; window.__vnSky = 1;
+-  var D = document, coarse = matchMedia('(pointer:coarse)').matches, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
++  var D = document, coarse = matchMedia('(pointer:coarse)').matches, still = matchMedia('(prefers-reduced-motion:reduce)').matches || coarse;
+   var cv, cx, W = 0, H = 0, dpr = 1, stars = [], shoots = [], aur, moon, mx = 0, my = 0, tx = 0, ty = 0, scroll = 0, nextShoot = 2.5, last = 0, t = 0, heavy = false, fpsGap = coarse ? 1000 / 30 : 1000 / 40;
+   var PAL = ['#ffffff', '#dff6ff', '#bfe8ff', '#fff1d6', '#c9d4ff'];
+   function mk() { var c = D.createElement('canvas'); return c; }
+diff --git a/js/vk-engine.js b/js/vk-engine.js
+index 6764d39..b5bfd07 100644
+--- a/js/vk-engine.js
++++ b/js/vk-engine.js
+@@ -133,7 +133,9 @@
+     };
+     api.setLabels = function (on) { api.labelsOn = on; lab.classList.toggle('on', on); };
+     var tv = new T.Vector3(), bb = new T.Box3();
++    var lblTick = 0;
+     function placeLabels() {
++      if (V.coarse && (++lblTick % 3)) return;
+       var w = box.clientWidth, h = box.clientHeight;
+       Object.keys(labEls).forEach(function (id) {
+         var el = labEls[id], p = api.parts[id], show = api.labelsOn || api.sel === id;
+diff --git a/js/vx.js b/js/vx.js
+index 3f6dee7..1838ac4 100644
+--- a/js/vx.js
++++ b/js/vx.js
+@@ -88,6 +88,14 @@
+     var hd = D.querySelector('.vk-head') || D.querySelector('header');
+     if (hd && getComputedStyle(hd).position !== 'fixed') { var dsp = getComputedStyle(hd).display; t.className = 'in-head' + (/flex|grid/.test(dsp) ? '' : ' abs'); if (t.className.indexOf('abs') > 0 && getComputedStyle(hd).position === 'static') hd.style.position = 'relative'; hd.appendChild(t); } else { D.body.appendChild(t); }
+     t.querySelector('#vx-i').addEventListener('click', openInfo);
++    if (matchMedia('(max-width:560px)').matches) {
++      t.classList.add('compact');
++      var more = D.createElement('button'); more.type = 'button'; more.id = 'vx-more'; more.setAttribute('aria-label', 'Page tools'); more.setAttribute('aria-expanded', 'false');
++      more.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
++      t.insertBefore(more, t.firstChild);
++      more.addEventListener('click', function (e) { e.stopPropagation(); more.setAttribute('aria-expanded', t.classList.toggle('open') ? 'true' : 'false'); });
++      D.addEventListener('click', function (e) { if (!t.contains(e.target)) { t.classList.remove('open'); more.setAttribute('aria-expanded', 'false'); } });
++    }
+     var mb = t.querySelector('#vx-music');
+     function paint() { mb.setAttribute('aria-pressed', running ? 'true' : 'false'); mb.classList.toggle('on', running); }
+     mb.addEventListener('click', function () { if (running) { stopMusic(); musicPref = '0'; } else { startMusic(); musicPref = '1'; } try { localStorage.setItem('vx:music', musicPref); } catch (e) {} paint(); });
+diff --git a/tests/responsive.mjs b/tests/responsive.mjs
+index 18a4797..f273b7e 100644
+--- a/tests/responsive.mjs
++++ b/tests/responsive.mjs
+@@ -33,7 +33,8 @@ const IGNORE = /GL Driver Message|GPU stall|Failed to load resource.*favicon/i;
+ 
+ for (const vp of wantVp) {
+   const [width, height] = VIEWPORTS[vp];
+-  const ctx = await browser.newContext({ viewport: { width, height } });
++  const touch = width <= 1024;
++  const ctx = await browser.newContext({ viewport: { width, height }, isMobile: touch, hasTouch: touch, deviceScaleFactor: touch ? 2 : 1 });
+   for (const page of pages) {
+     const pg = await ctx.newPage(); const problems = [];
+     pg.on('pageerror', e => problems.push('script error: ' + String(e).slice(0, 160)));
+-- 
+2.43.0
+

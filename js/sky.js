@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.__vnSky) return; window.__vnSky = 1;
-  var D = document, coarse = matchMedia('(pointer:coarse)').matches, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var D = document, coarse = matchMedia('(pointer:coarse)').matches, still = matchMedia('(prefers-reduced-motion:reduce)').matches || coarse;
   var cv, cx, W = 0, H = 0, dpr = 1, stars = [], shoots = [], aur, moon, mx = 0, my = 0, tx = 0, ty = 0, scroll = 0, nextShoot = 2.5, last = 0, t = 0, heavy = false, fpsGap = coarse ? 1000 / 30 : 1000 / 40;
   var PAL = ['#ffffff', '#dff6ff', '#bfe8ff', '#fff1d6', '#c9d4ff'];
   function mk() { var c = D.createElement('canvas'); return c; }

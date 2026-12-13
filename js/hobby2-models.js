@@ -126,10 +126,34 @@
     ['GND', 'VCC', 'SDA', 'SCL'].forEach(function (n, i) { var s = tag(g, n, 4.35, 1.3 + (i % 2) * .4, 1.1 + (i - 1.5) * .254 * 1.0); s.scale.set(.6, .17, 1); s.position.set(4.6, 1.1 + (i % 2) * .4, 1.55 + (i - 1.5) * .3); }); return g;
   };
   B.pir = function () {
-    var g = withLabels(new T.Group()), y = .08; pcb(3.2, 2.4, 0x2e7d32, g); var dome = new T.Mesh(new T.SphereGeometry(1.1, 36, 20, 0, Math.PI * 2, 0, Math.PI / 2), M(0xf5f5f0, 0, .35, { transparent: true, opacity: .95 })); dome.scale.y = .8; dome.position.set(.3, y + .55, 0); g.add(dome); box(.9, .3, .9, 0xb8c0cc, .3, y + .2, 0, g, .8, .3);
-    for (var i = 0; i < 12; i++) { var a = i / 12 * Math.PI * 2; box(.04, .6, .04, 0xe5e7eb, .3 + Math.cos(a) * .75, y + .62, Math.sin(a) * .75, g, 0, .5).rotation.y = a; }
-    cyl(.22, .3, 0xf59e0b, -1.2, y + .15, -.7, g); cyl(.22, .3, 0xf59e0b, -1.2, y + .15, .7, g); box(.5, .2, .35, 0x15171c, -1.2, y + .1, 0, g); pins(3, .254, 1.4, y, 0, g, 'z'); smd(g, [[-.6, .9], [-.6, -.9], [.9, .9]]);
-    ['VCC', 'OUT', 'GND'].forEach(function (n, i) { var s = tag(g, n, 2.0, 1.2 + (i % 2) * .4, (i - 1) * .254); s.scale.set(.6, .17, 1); s.position.set(2.1, 1.2 + (i % 2) * .4, (i - 1) * .3); }); return g;
+    /* HC-SR501: 32 x 24 mm board, faceted Fresnel dome over a TO-5 pyroelectric sensor, BISS0001 controller,
+       two trimmers (time delay, sensitivity), retrigger jumper and a 3-pin header. 1 unit = 1 cm. */
+    var g = withLabels(new T.Group()), y = .08;
+    pcb(3.2, 2.4, 0x1f7a3a, g);
+    /* faceted lens: low segment count + flat shading gives the real lens its separate facets */
+    var lens = new T.Mesh(new T.SphereGeometry(1.12, 20, 6, 0, Math.PI * 2, 0, Math.PI / 2), new T.MeshStandardMaterial({ color: 0xf4f4ee, roughness: .38, metalness: 0, flatShading: true, transparent: true, opacity: .86, side: T.DoubleSide }));
+    lens.scale.y = .8; lens.position.set(-.05, y + .42, 0); lens.renderOrder = 2; g.add(lens);
+    cyl(1.14, .14, 0xe9e9e2, -.05, y + .09 + .04, 0, g, null, 0, .5, 40);            /* skirt the lens clips into */
+    /* sensor under the lens */
+    cyl(.34, .3, 0xc4cad3, -.05, y + .23, 0, g, null, .9, .3, 32);
+    cyl(.28, .02, 0x1a1d22, -.05, y + .39, 0, g, null, .2, .6, 32);
+    box(.2, .02, .2, 0x2b3340, -.05, y + .41, 0, g, .1, .3);
+    /* controller and passives, kept clear of the lens footprint */
+    box(.75, .12, .36, 0x15171c, -.85, y + .08, -.82, g, .2, .5); for (var i = 0; i < 8; i++) { box(.05, .03, .08, 0xc0c8d4, -1.15 + i * .1, y + .035, -1.03, g, .9, .3); box(.05, .03, .08, 0xc0c8d4, -1.15 + i * .1, y + .035, -.61, g, .9, .3); }
+    function trim(x, z, ang) { var t = new T.Group(); box(.5, .3, .5, 0x2a62b0, 0, .15, 0, t, .1, .45); cyl(.17, .06, 0xe8e6df, 0, .32, 0, t, null, .2, .4, 24); box(.2, .03, .04, 0x3a3a3a, 0, .36, 0, t).rotation.y = ang; t.position.set(x, y, z); g.add(t); return t; }
+    trim(-1.3, -.78, .6); trim(-1.3, .78, 2.2);                                      /* delay time, sensitivity */
+    cyl(.2, .5, 0x1b2540, .95, y + .25, .82, g, null, .2, .5, 20); cyl(.2, .02, 0xb7bcc6, .95, y + .51, .82, g, null, .8, .3, 20);  /* electrolytic cap */
+    box(.34, .12, .3, 0x15171c, 1.0, y + .08, -.62, g, .2, .5);                      /* regulator */
+    smd(g, [[.45, .95], [.2, 1.0], [.7, -1.0], [-.45, .98], [.4, -.98]]);
+    /* retrigger jumper: 3 pins in a row with a cap on two of them */
+    pins(3, .254, .6, y, -.98, g, 'x'); box(.52, .3, .26, 0x15171c, .5, y + .3, -.98, g, 0, .6);
+    /* power / output header */
+    pins(3, .254, 1.42, y, 0, g, 'z');
+    txt('HC-SR501', 1.0, .28, 1.0, y + .011, .35, g, '#e8f5e9', 36);
+    pinTags(g, ['VCC', 'OUT', 'GND'], 1.42, 0, .254, 'z', .2, y);
+    function note(text, x, z, ly) { tag(g, text, x, ly, z).scale.set(.95, .26, 1); }
+    note('DELAY', -1.3, -.78, 1.35); note('SENS', -1.3, .78, 1.35);
+    return g;
   };
   B.soil = function () {
     var g = withLabels(new T.Group()), y = .08; var pr = new T.Group(); g.add(pr); box(2.2, .12, 6.0, 0x1b1d22, 0, 0, -3.0, pr, .1, .5); [-.5, .5].forEach(function (x) { box(.5, .02, 5.2, 0xd4af37, x, .08, -3.3, pr, .9, .3); }); var tip = new T.Mesh(new T.CylinderGeometry(1.1, 0, .12, 4), M(0x1b1d22, .1, .5)); tip.rotation.y = Math.PI / 4; tip.scale.set(1, 1, 1); tip.position.set(0, 0, -6.4); tip.rotation.x = 0;

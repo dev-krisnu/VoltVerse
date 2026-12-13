@@ -23,6 +23,7 @@ canvas{touch-action:none}
 /* wide tables and math scroll inside their own box instead of widening the page */
 .vk-xwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.katex{position:relative}
 @media (max-width:1023px){
   /* min touch target */
   button,.nav-tab,select,input[type=range]{min-height:40px}

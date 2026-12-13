@@ -88,6 +88,14 @@
     var hd = D.querySelector('.vk-head') || D.querySelector('header');
     if (hd && getComputedStyle(hd).position !== 'fixed') { var dsp = getComputedStyle(hd).display; t.className = 'in-head' + (/flex|grid/.test(dsp) ? '' : ' abs'); if (t.className.indexOf('abs') > 0 && getComputedStyle(hd).position === 'static') hd.style.position = 'relative'; hd.appendChild(t); } else { D.body.appendChild(t); }
     t.querySelector('#vx-i').addEventListener('click', openInfo);
+    if (matchMedia('(max-width:560px)').matches) {
+      t.classList.add('compact');
+      var more = D.createElement('button'); more.type = 'button'; more.id = 'vx-more'; more.setAttribute('aria-label', 'Page tools'); more.setAttribute('aria-expanded', 'false');
+      more.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+      t.insertBefore(more, t.firstChild);
+      more.addEventListener('click', function (e) { e.stopPropagation(); more.setAttribute('aria-expanded', t.classList.toggle('open') ? 'true' : 'false'); });
+      D.addEventListener('click', function (e) { if (!t.contains(e.target)) { t.classList.remove('open'); more.setAttribute('aria-expanded', 'false'); } });
+    }
     var mb = t.querySelector('#vx-music');
     function paint() { mb.setAttribute('aria-pressed', running ? 'true' : 'false'); mb.classList.toggle('on', running); }
     mb.addEventListener('click', function () { if (running) { stopMusic(); musicPref = '0'; } else { startMusic(); musicPref = '1'; } try { localStorage.setItem('vx:music', musicPref); } catch (e) {} paint(); });

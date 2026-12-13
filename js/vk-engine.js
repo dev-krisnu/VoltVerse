@@ -133,7 +133,9 @@
     };
     api.setLabels = function (on) { api.labelsOn = on; lab.classList.toggle('on', on); };
     var tv = new T.Vector3(), bb = new T.Box3();
+    var lblTick = 0;
     function placeLabels() {
+      if (V.coarse && (++lblTick % 3)) return;
       var w = box.clientWidth, h = box.clientHeight;
       Object.keys(labEls).forEach(function (id) {
         var el = labEls[id], p = api.parts[id], show = api.labelsOn || api.sel === id;

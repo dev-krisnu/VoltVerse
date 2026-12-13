@@ -12,6 +12,8 @@ Example: `node tests/responsive.mjs --viewports mobile-s --pages ppe.html,faq.ht
 
 Viewport names: `mobile-s` 320x640, `mobile` 390x844, `tablet` 768x1024, `laptop` 1280x720, `desktop` 1920x1080, `desktop-xl` 2560x1440.
 
+Browser tests emulate a touch device (touch input, 2x pixel ratio) for viewports up to 1024 px wide, so touch-only CSS is exercised.
+
 ## What the checks prove
 
 - `validate-site.js`: every script compiles; every local `src`/`href` exists; no duplicate ids per page; library routes exist; no banned promotional phrases; no remote code (warning).

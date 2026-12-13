@@ -33,7 +33,8 @@ const IGNORE = /GL Driver Message|GPU stall|Failed to load resource.*favicon/i;
 
 for (const vp of wantVp) {
   const [width, height] = VIEWPORTS[vp];
-  const ctx = await browser.newContext({ viewport: { width, height } });
+  const touch = width <= 1024;
+  const ctx = await browser.newContext({ viewport: { width, height }, isMobile: touch, hasTouch: touch, deviceScaleFactor: touch ? 2 : 1 });
   for (const page of pages) {
     const pg = await ctx.newPage(); const problems = [];
     pg.on('pageerror', e => problems.push('script error: ' + String(e).slice(0, 160)));

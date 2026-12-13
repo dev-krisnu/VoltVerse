@@ -32,3 +32,14 @@ Base revision: `b6fae9d` (main). Audit date: 2026-12-13. Scope of this pass: sta
 | Unknown | 3D model accuracy and educational content | Not audited. No model was compared against real equipment, and no equation, rating or explanation was verified against a reference. Automated tests cannot do this. Review model by model with a subject expert. |
 | Unknown | Accessibility | Not audited (contrast, keyboard use of 3D controls, screen-reader labels). |
 | Unknown | Touch interaction | Tests load pages but do not drag, pinch or press controls. No end-to-end journeys (open topic, load model, take a quiz) are automated yet. |
+
+## Second pass (base `80b5896`)
+
+| Severity | Problem | Fix | Verified |
+|----------|---------|-----|----------|
+| High (phones) | Every page stacked animated layers: three large blurred colour blobs, a full-screen animated star canvas, and blurred glass panels on top of both. Blur over a layer that changes every frame is recomposited every frame. Suspected main cause of stutter on touch devices | On touch screens and below 768 px: blobs hidden, backdrop blur removed, panels made near-opaque with small shadows, sky drawn once (`css/glass.css`, `js/sky.js`) | Rendered and compared by eye. **Frame rate was not measured**: the sandbox has no GPU, so the improvement on a real phone is expected, not proven |
+| Medium (phones) | 3D label positions recomputed every frame (bounding box per label) | On touch screens labels update every third frame (`js/vk-engine.js`) | Not measured |
+| Medium (phones) | Two header buttons (music, info) covered page titles and controls | One menu button on screens up to 560 px wide that opens the two (`js/vx.js`, `css/glass.css`) | Screenshots at 390 px |
+| Medium (phones) | Equation text hidden for screen readers escaped its scroll box and widened `dc-motor-types.html` at 320 px; found only after the browser test began emulating touch | `.katex{position:relative}` (`css/mobile.css`) | 320 px |
+| Medium | Earlier tests ran without touch emulation, so rules that apply to touch screens were never exercised | `tests/responsive.mjs` now emulates touch and 2x pixel ratio up to 1024 px wide | Run on all 49 pages at 320 and 390 px |
+| High (visual) | PIR sensor was a plain white sphere on a flat board | Rebuilt (`js/hobby2-models.js`) | Screenshots, not checked against a datasheet |
