@@ -1,4 +1,4 @@
-/* V-NODE living night sky: twinkling parallax stars, a slow aurora, a soft moon and shooting stars.
+/* Simulate-X Electrical living night sky: twinkling parallax stars, a slow aurora, a soft moon and shooting stars.
    One fixed canvas behind every page. Cheap on phones (capped fps and pixel ratio), paused when hidden, static with reduced motion. */
 (function () {
   'use strict';

@@ -1,4 +1,4 @@
-/* V-NODE FAQ: short, checked answers. c = category. */
+/* Simulate-X Electrical FAQ: short, checked answers. c = category. */
 window.FAQ = [
   /* ---- Basics ---- */
   { c: 'Basics', q: 'Why don’t birds get electrocuted when they sit on a high-voltage line?', a: 'A bird sits on one wire, so its whole body is at the same voltage as the wire. Current flows only when there is a voltage difference across a path.' },
@@ -66,9 +66,9 @@ window.FAQ = [
   { c: 'Electronics', q: 'Why put a small capacitor next to a chip’s power pins?', a: 'A chip draws brief bursts of current as it switches, and the wires have some inductance, so the supply voltage dips. A 100 nF ceramic capacitor next to the pins supplies those bursts locally, which is called decoupling.' },
   { c: 'Electronics', q: 'Why does a diode drop 0.7 V?', a: 'The built-in field in the depletion region of a silicon junction must be overcome before the diode conducts. For silicon this is about 0.6 to 0.7 V.' },
   { c: 'Electronics', q: 'Why do my multimeter readings show a different voltage than the label?', a: 'A battery or supply labelled 9 V gives that only at its rated load. Without a load, a fresh battery reads higher, and a tired battery reads lower.' },
-  /* ---- About V-NODE ---- */
-  { c: 'About V-NODE', q: 'How do I use the 3D viewers?', a: 'Drag to rotate, scroll or pinch to zoom, and use two fingers (or a right-click drag) to move the model. Tap a part name in the list to highlight it and fly the camera to it.' },
-  { c: 'About V-NODE', q: 'What do the colours of the pin labels mean?', a: 'On the hobby boards, grey tags are ground, red tags are power, yellow tags are analog inputs, green tags are communication pins such as SDA, SCL, TX and RX, purple tags are reset and enable pins, and cyan tags are general-purpose pins.' },
-  { c: 'About V-NODE', q: 'Are the values on this site exact?', a: 'They are typical values from common standards and datasheets, given for learning. Real ratings depend on the maker, the standard and the conditions.' },
-  { c: 'About V-NODE', q: 'What is the difference between an MCB, an MCCB and an ACB?', a: 'All three are low-voltage breakers, but they differ in size. An MCB is up to about 125 A and is fixed in size.' }
+  /* ---- About Simulate-X Electrical ---- */
+  { c: 'About Simulate-X Electrical', q: 'How do I use the 3D viewers?', a: 'Drag to rotate, scroll or pinch to zoom, and use two fingers (or a right-click drag) to move the model. Tap a part name in the list to highlight it and fly the camera to it.' },
+  { c: 'About Simulate-X Electrical', q: 'What do the colours of the pin labels mean?', a: 'On the hobby boards, grey tags are ground, red tags are power, yellow tags are analog inputs, green tags are communication pins such as SDA, SCL, TX and RX, purple tags are reset and enable pins, and cyan tags are general-purpose pins.' },
+  { c: 'About Simulate-X Electrical', q: 'Are the values on this site exact?', a: 'They are typical values from common standards and datasheets, given for learning. Real ratings depend on the maker, the standard and the conditions.' },
+  { c: 'About Simulate-X Electrical', q: 'What is the difference between an MCB, an MCCB and an ACB?', a: 'All three are low-voltage breakers, but they differ in size. An MCB is up to about 125 A and is fixed in size.' }
 ];

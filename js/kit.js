@@ -1,4 +1,4 @@
-/* V-NODE model kit: small shared helpers for the procedural 3D models of the catalogue pages.
+/* Simulate-X Electrical model kit: small shared helpers for the procedural 3D models of the catalogue pages.
    Units differ per page (see each models file). All helpers return THREE objects and add them to `p` when given. */
 window.KIT = (function () {
   'use strict';

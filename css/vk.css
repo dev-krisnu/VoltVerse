@@ -1,4 +1,4 @@
-/* VoltVerse 3D section pages (supports, isolators, PPE): phone-first layout.
+/* Simulate-X Electrical 3D section pages (supports, isolators, PPE): phone-first layout.
    Phone: header, sticky 3D stage, then content scrolls under it. Desktop: stage left, content right. */
 :root{--hd:56px;--stage-h:clamp(290px,44svh,440px);--bg:#080c14;--card:#0f1623;--line:#1e2a3b;--cy:#22d3ee;--am:#f59e0b}
 .vk-fallback{position:absolute;inset:0;display:grid;place-content:center;gap:10px;padding:24px;text-align:center;background:#0a1018;color:#dbeafe;z-index:30}.vk-fallback b{font-size:18px;color:#fff}.vk-fallback p{margin:0;max-width:34ch;line-height:1.5;color:#9fb1c6}.vk-fallback button{min-height:44px;padding:0 16px;border:1px solid #22d3ee;border-radius:10px;background:#083344;color:#cffafe;font-weight:700}

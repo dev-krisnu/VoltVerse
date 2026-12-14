@@ -1,4 +1,4 @@
-/* V-NODE global mobile helpers: DPR cap, scroll reveal, viewport units. Safe on every page. */
+/* Simulate-X Electrical global mobile helpers: DPR cap, scroll reveal, viewport units. Safe on every page. */
 (function () {
   'use strict';
   var coarse = matchMedia('(pointer:coarse)').matches;

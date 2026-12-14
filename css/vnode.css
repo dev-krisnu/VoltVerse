@@ -1,4 +1,4 @@
-/* V-NODE brand layer: splash/loader (cinematic visuals + neon-glass text), page curtain, logo mark. */
+/* Simulate-X Electrical brand layer: splash/loader (cinematic visuals + neon-glass text), page curtain, logo mark. */
 @font-face{font-family:"Orbitron";font-style:normal;font-weight:400 900;font-display:swap;src:url(../vendor/fonts/orbitron-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"Share Tech Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../vendor/fonts/share-tech-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Rajdhani";font-style:normal;font-weight:500;font-display:swap;src:url(../vendor/fonts/rajdhani-latin-500-normal.woff2) format("woff2")}
@@ -24,7 +24,7 @@
 .vn-flare{position:absolute;top:22%;left:0;width:100%;height:190px;background:linear-gradient(90deg,transparent,rgba(79,172,254,.14),rgba(0,242,254,.24),transparent);animation:vn-flare 5.5s cubic-bezier(.4,0,.2,1) infinite .8s;pointer-events:none;opacity:0}
 .vn-aura{position:absolute;width:min(560px,120vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(0,242,254,.18),rgba(0,114,255,.1) 45%,transparent 70%);filter:blur(40px);pointer-events:none;animation:vn-aura 4s ease-in-out infinite alternate}
 .vn-stage{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px;width:100%;max-width:460px;text-align:center;will-change:transform}
-.vn-logo{width:min(58vw,250px);aspect-ratio:1;overflow:visible;margin-bottom:-6px}
+.vn-logo{width:min(78vw,360px);height:auto;display:block;margin-bottom:6px;filter:drop-shadow(0 0 18px rgba(0,190,255,.35))}
 /* logo drawing (from the cinematic intro) */
 .vn-trace{stroke-dasharray:1400;stroke-dashoffset:1400;animation:vn-trace calc(1.9s*var(--k)) cubic-bezier(.77,0,.175,1) forwards}
 .vn-acc{stroke-dasharray:1400;stroke-dashoffset:1400;animation:vn-trace calc(1.9s*var(--k)) cubic-bezier(.77,0,.175,1) calc(.12s*var(--k)) forwards}
@@ -46,7 +46,7 @@
 .vn-skip{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:400 10px "Share Tech Mono",monospace;letter-spacing:.2em;color:rgba(103,232,249,.38);z-index:4;pointer-events:none;animation:vn-fadein .6s ease 1.2s both}
 #vn.vn-quick .vn-skip,#vn.vn-curtain .vn-skip{display:none}
 #vn.vn-quick .vn-glass .b1,#vn.vn-quick .vn-glass .b2{display:none}
-@media (max-height:560px){.vn-logo{width:120px}.vn-title{margin:2px 0 8px}.vn-tele{margin-top:6px}}
+@media (max-height:560px){.vn-logo{width:170px}.vn-title{margin:2px 0 8px}.vn-tele{margin-top:6px}}
 @keyframes vn-trace{0%{stroke-dashoffset:1400;opacity:.1}30%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 @keyframes vn-node{0%{transform:scale(0) rotate(-45deg);opacity:0}50%{transform:scale(1.4) rotate(0);opacity:1;filter:brightness(2.4) drop-shadow(0 0 30px #00f2fe)}100%{transform:scale(1);opacity:1;filter:brightness(1.2) drop-shadow(0 0 16px #00f2fe)}}
 @keyframes vn-shock{0%{transform:scale(.2);opacity:1;stroke-width:5px}100%{transform:scale(4.2);opacity:0;stroke-width:.5px}}

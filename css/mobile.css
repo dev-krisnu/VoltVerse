@@ -1,4 +1,4 @@
-/* VoltVerse global mobile + motion layer (loaded on every page) */
+/* Simulate-X Electrical global mobile + motion layer (loaded on every page) */
 html{-webkit-tap-highlight-color:transparent;scroll-padding-top:72px}
 body{overflow-x:clip;overscroll-behavior-y:none}
 img,svg,video,canvas{max-width:100%}

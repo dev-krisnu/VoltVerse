@@ -1,4 +1,4 @@
-# V-NODE – the 3D Electrical Component Library
+# Simulate-X Electrical – the 3D Electrical Component Library
 Static site. No bundler; `npm run build` validates the site (registry, every page's local references, script syntax). See `docs/TESTING.md`, `docs/ARCHITECTURE.md` and `AI_DEVELOPMENT_GUIDELINES.md`.
 
 ## Pages
@@ -33,19 +33,19 @@ CSS is prebuilt in `css/tailwind.css`. After adding new classes in HTML or `js/`
 - Fonts: Space Grotesk (headings) + Inter (text) + JetBrains Mono (data), all self-hosted. Icon font subset extended.
 - Rebuild CSS after adding classes: `npx tailwindcss@3.4.17 -c tailwind.config.js -i css/tailwind.src.css -o css/tailwind.css --minify`
 
-## V-NODE 2.0 additions
-- **Brand**: the site is now V-NODE. `js/vnode.js` + `css/vnode.css` draw the splash/loader (cinematic logo, grid and sparks with the neon-glass title, progress and telemetry). First visit per session plays the full intro (tap to skip); later pages and internal links use a short branded curtain.
+## Simulate-X Electrical 2.0 additions
+- **Brand**: the site is now Simulate-X Electrical. `js/vnode.js` + `css/vnode.css` draw the splash/loader (cinematic logo, grid and sparks with the neon-glass title, progress and telemetry). First visit per session plays the full intro (tap to skip); later pages and internal links use a short branded curtain.
 - **Line Supports** (`supports.html`): 15 structures (wooden, steel, RCC/PCC, six lattice types). Models are generated in `js/supports-models.js` and `js/supports-lattice.js`, content in `js/supports-data.js`. Deep links: `supports.html#lat_delta`.
 - **Isolators** (`isolators.html`): six working HV isolators with earth-switch interlock (`js/isolators-*.js`).
 - **Arc-flash PPE** (`ppe.html`): animated 3D worker for categories 1 to 4 (`js/ppe-human.js`, `js/ppe-person.js`), arc-flash test, garment inspector. **Safety guide** (`safety-guide.html`, Alpine vendored in `vendor/alpine.min.js`).
 - **Mobile**: `css/mobile.css` + `js/mobile.js` (pixel-ratio cap, sticky 3D stage layouts, scroll reveal), `css/vk.css` for the new pages, shared engine `js/vk-engine.js`.
 
-## V-NODE 2.1 additions
+## Simulate-X Electrical 2.1 additions
 - **Library** is now seven categories (Transformer, Motors, Generator, Basic Electrical, Electrical Safety, Transmission & Switchgear, Power Electronics) in `js/library.js`. `js/home.js` renders them as tap-to-open cards: category, then tool, then Open. Hobby Electronics and the Quiz sit as chips beside the hero buttons.
 - **Night sky** (`js/sky.js`): one fixed canvas behind every page with twinkling stars, aurora, moon and shooting stars. Pauses when hidden, static with reduced motion.
 - **Interaction layer** (`css/fx.css`, `js/fx.js`): hover lift and pointer spotlight, tap ripple, shimmer, floating hero, unified header icon tile on every page.
 
-## V-NODE 2.3 additions
+## Simulate-X Electrical 2.3 additions
 New pages, all built on the catalogue engine (`js/cat-app.js` + `js/vk-engine.js`) with the shared model helpers in `js/kit.js`:
 - **Circuit Breakers** (`breakers.html`): MCB, MCCB, RCCB/ELCB, ACB, VCB with overload and short-circuit modes and time-current curves (`js/breakers-*.js`, `js/tcchart.js`).
 - **Synchronous Motor** (`sync-motor.html`): rotor locking onto the field, slip-ring and damper-bar cutaway, why it is not self-starting, V-curve and power factor (`js/syncmotor-*.js`).

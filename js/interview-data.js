@@ -1,4 +1,4 @@
-/* V-NODE interview questions (72, 9 subjects). c = subject, m = memory trick. */
+/* Simulate-X Electrical interview questions (72, 9 subjects). c = subject, m = memory trick. */
 window.INTERVIEW = [
 {
 "c": "Basic Electrical Engineering",

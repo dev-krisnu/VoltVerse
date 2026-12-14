@@ -1,4 +1,4 @@
-/* V-NODE 3.0 glass theme. Loaded last on every page. */
+/* Simulate-X Electrical 3.0 glass theme. Loaded last on every page. */
 :root{--vx-a:#050b1f;--vx-b:#0b3a5c;--vx-c:#00c6ff;--vx-d:#7c3aed;--vx-glass:rgba(255,255,255,.075);--vx-glass2:rgba(255,255,255,.12);--vx-line:rgba(255,255,255,.2);--vx-blur:18px}
 @media (pointer:coarse){:root{--vx-blur:12px}}
 html{background:var(--vx-a);overscroll-behavior:none;scroll-behavior:auto!important;transition:background-color 3s}

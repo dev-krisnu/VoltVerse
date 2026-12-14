@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a V-NODE catalogue page: make_cat_page.py <file.html> "<Title>" "<description>" "<subtitle>" "<act label or ''>" "<data js>" "<models js>" "<nav spec>"
+"""Generate a Simulate-X Electrical catalogue page: make_cat_page.py <file.html> "<Title>" "<description>" "<subtitle>" "<act label or ''>" "<data js>" "<models js>" "<nav spec>"
 nav spec: comma list of href|icon|label ; current page is detected from file name."""
 import sys
 f,title,desc,sub,act,data,models,nav=sys.argv[1:9]
@@ -18,9 +18,9 @@ html=f'''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="css/vnode.css"><script src="js/vnode.js"></script>
-<title>{title} | V-NODE</title>
+<title>{title} | Simulate-X Electrical</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#080c14"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#080c14"><link rel="icon" href="assets/brand/favicon.png" type="image/png"><link rel="apple-touch-icon" href="assets/brand/favicon-192.png">
 <link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tailwind.css"><link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/fa/fa.css"><link rel="stylesheet" href="css/mobile.css"><link rel="stylesheet" href="css/vk.css">
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="js/mobile.js"></script>

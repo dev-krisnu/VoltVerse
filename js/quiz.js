@@ -1,7 +1,7 @@
 /* Quiz: 10-question rounds from a 50-question bank. No repeats inside a round, and none across rounds until the whole bank has been seen. */
 (function () {
   'use strict';
-  var BANK = window.QUIZ_BANK || [], ROUND = 10, KEY = 'voltverse_quiz_seen_v1';
+  var BANK = window.QUIZ_BANK || [], ROUND = 10, KEY = 'simulatex_quiz_seen_v1';
   var $ = function (id) { return document.getElementById(id); };
   var round = [], idx = 0, score = 0, answered = false, missed = [], seen = loadSeen();
 

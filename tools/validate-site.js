@@ -56,6 +56,15 @@ scan.forEach(f => {
   used.forEach(i => { if (!['fa-solid', 'fa-regular', 'fa-brands'].includes(i) && !faDefined.has(i)) errors.push(`${f}: icon ${i} is not defined in css/fa/fa.css`); });
 });
 
+
+/* 5. Brand: no leftover old names, and every page title carries the product name. */
+pages.forEach(page => {
+  const html = fs.readFileSync(path.join(root, page), 'utf8');
+  if (/V-NODE|VoltVerse/i.test(html)) errors.push(`${page}: old product name found`);
+  const t = html.match(/<title>([\s\S]*?)<\/title>/);
+  if (!t || !/Simulate-X/.test(t[1])) errors.push(`${page}: title does not contain "Simulate-X"`);
+});
+
 warnings.forEach(w => console.warn('warning: ' + w));
 if (errors.length) { console.error('Site validation failed:\n- ' + errors.join('\n- ')); process.exit(1); }
 console.log(`Site validation passed: ${pages.length} pages, ${jsFiles.length} scripts, ${libRoutes.size} library routes (${warnings.length} warnings).`);

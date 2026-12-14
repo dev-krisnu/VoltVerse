@@ -1,4 +1,4 @@
-/* V-NODE 3.0 shared runtime: rotating glass backgrounds, page info (i) button, ambient music toggle, scroll-safety. Loaded on every page. */
+/* Simulate-X Electrical 3.0 shared runtime: rotating glass backgrounds, page info (i) button, ambient music toggle, scroll-safety. Loaded on every page. */
 (function () {
   'use strict';
   var D = document, R = D.documentElement, W = window;

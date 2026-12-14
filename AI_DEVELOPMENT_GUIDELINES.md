@@ -33,3 +33,7 @@ Read `AI_CONTENT_RULES.md` (3D standards, copy rules, files you must not edit) a
 ## Before you finish
 
 `npm run build`, the browser test for every page you touched, and a short note listing what was verified, what was not, and any open problems.
+
+## Brand
+
+The product is **Simulate-X Electrical**. In running text write "Simulate-X Electrical"; in the header and footer wordmark text write SIMULATE-X with the ELECTRICAL tag. Logo files are in `assets/brand/`. Never reintroduce the earlier names. Every page title ends with " | Simulate-X Electrical".

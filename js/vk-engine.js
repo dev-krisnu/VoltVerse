@@ -1,4 +1,4 @@
-/* V-NODE shared 3D engine (three.js r128). Mobile-first: DPR cap, pause when off-screen,
+/* Simulate-X Electrical shared 3D engine (three.js r128). Mobile-first: DPR cap, pause when off-screen,
    procedural studio lighting, camera tweening, part picking, optional labels, merged geometry helpers. */
 (function () {
   'use strict';

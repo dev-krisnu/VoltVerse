@@ -1,4 +1,4 @@
-# VoltVerse content authoring rules
+# Simulate-X Electrical content authoring rules
 
 This file is the contract for contributors and automated agents. Follow it before adding an electrical-engineering module.
 

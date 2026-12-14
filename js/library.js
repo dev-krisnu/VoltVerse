@@ -1,4 +1,4 @@
-/* V-NODE library registry, organised in the seven categories of the home screen.
+/* Simulate-X Electrical library registry, organised in the seven categories of the home screen.
    To add a tool: add it to a category below, then create its page and add its tab to that page's nav. */
 window.VOLTVERSE_LIBRARY = [
   { id: 'transformer', title: 'Transformer', color: '#22d3ee', icon: 'fa-bolt', key: 'Step voltage up or down',

@@ -1,4 +1,4 @@
-/* V-NODE interaction helpers: pointer spotlight, tap ripple, unified header tile. Safe on every page. */
+/* Simulate-X Electrical interaction helpers: pointer spotlight, tap ripple, unified header tile. Safe on every page. */
 (function () {
   'use strict';
   var D = document;

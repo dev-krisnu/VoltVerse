@@ -1,4 +1,4 @@
-/* V-NODE brand runtime: cinematic visuals + neon-glass text.
+/* Simulate-X Electrical brand runtime: cinematic visuals + neon-glass text.
    - First visit in a session: full intro (about 3s, tap to skip).
    - Every later page: a short branded loader. Internal links fade in a curtain first, so moving between pages feels continuous.
    Runs in <head>, so the overlay covers the page before first paint. */
@@ -11,21 +11,11 @@
   var mode = (reduced || seen) ? 'quick' : 'full', minMs = mode === 'full' ? 3100 : 420;
   var VN = W.VNode = { mode: mode };
 
-  var LOGO = '<svg class="vn-logo" viewBox="0 0 400 400" fill="none" aria-hidden="true"><defs>' +
-    '<linearGradient id="vnG" x1="60" y1="60" x2="340" y2="340" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#00f2fe"/><stop offset=".8" stop-color="#4facfe"/><stop offset="1" stop-color="#00c6ff"/></linearGradient>' +
-    '<radialGradient id="vnC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#00f2fe"/><stop offset=".75" stop-color="#4facfe"/><stop offset="1" stop-color="#030611"/></radialGradient>' +
-    '<filter id="vnF" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="a"/><feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b"/><feGaussianBlur in="SourceGraphic" stdDeviation="22" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="b"/><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
-    '<g class="vn-ring" opacity=".4"><circle cx="200" cy="245" r="92" stroke="url(#vnG)" stroke-width="1.2" stroke-dasharray="8 24 4 12"/></g><g class="vn-ring r2" opacity=".25"><circle cx="200" cy="245" r="116" stroke="#00f2fe" stroke-width="1.2" stroke-dasharray="15 40"/></g>' +
-    '<circle class="vn-shock" cx="200" cy="245" r="26" stroke="#00f2fe"/>' +
-    '<path d="M105 80 174 235A30 30 0 0 0 226 235L295 80 255 80 200 202 145 80Z" stroke="rgba(0,242,254,.09)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<path class="vn-trace" d="M105 80 174 235A30 30 0 0 0 226 235L295 80 255 80 200 202 145 80Z" stroke="url(#vnG)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" filter="url(#vnF)"/>' +
-    '<path class="vn-acc" d="M125 90 185 225A18 18 0 0 0 215 225L275 90" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"/>' +
-    '<path class="vn-pulse" d="M125 90 185 225A18 18 0 0 0 215 225L275 90" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>' +
-    '<g class="vn-node"><circle cx="200" cy="245" r="26" fill="#030611" stroke="url(#vnG)" stroke-width="6" filter="url(#vnF)"/><circle cx="200" cy="245" r="14" fill="url(#vnC)"/><circle cx="200" cy="245" r="5" fill="#fff"/></g></svg>';
+  var LOGO = '<img class="vn-logo" src="assets/brand/simulate-x-logo.png" alt="Simulate-X Electrical" width="900" height="315">';
 
   /* static mark (sprite) used for the Home tab, headers and in-stage loaders */
   var SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="vmG" x1="95" y1="70" x2="305" y2="270" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a5f3fc"/><stop offset=".5" stop-color="#00f2fe"/><stop offset="1" stop-color="#4facfe"/></linearGradient>' +
-    '<symbol id="vn-mark" viewBox="60 50 280 250"><path d="M105 80 174 235A30 30 0 0 0 226 235L295 80 255 80 200 202 145 80Z" fill="none" stroke="url(#vmG)" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/><circle cx="200" cy="248" r="17" fill="#030611" stroke="url(#vmG)" stroke-width="9"/><circle cx="200" cy="248" r="6" fill="#fff"/></symbol></defs></svg>';
+    '<symbol id="vn-mark" viewBox="0 0 420 306"><image href="assets/brand/simulate-x-mark.png" width="420" height="306"/></symbol></defs></svg>';
   VN.mark = function (cls) { return '<svg class="vn-mark ' + (cls || '') + '" aria-hidden="true"><use href="#vn-mark"/></svg>'; };
   VN.sprite = SPRITE;
 
@@ -34,7 +24,7 @@
   function build(curtain) {
     el = D.createElement('div'); el.id = 'vn'; el.setAttribute('aria-hidden', 'true'); el.className = (mode === 'quick' || curtain ? 'vn-quick' : '') + (curtain ? ' vn-curtain' : '');
     el.innerHTML = (curtain ? '' : '<canvas class="vn-cv"></canvas>') + '<div class="vn-vig"></div>' + (curtain ? '' : '<div class="vn-scan"></div><div class="vn-flare"></div>') + '<div class="vn-aura"></div>' +
-      '<div class="vn-stage">' + LOGO + '<div class="vn-glass"><span class="b1">SYS.NODE // 01</span><span class="b2">ONLINE</span><h1 class="vn-title" id="vn-t"></h1><div class="vn-bar"><i id="vn-b"></i></div><p class="vn-sub">Electrical Visualizers</p></div>' +
+      '<div class="vn-stage">' + LOGO + '<div class="vn-glass"><span class="b1">SYS.NODE // 01</span><span class="b2">ONLINE</span><h1 class="vn-title" id="vn-t"></h1><div class="vn-bar"><i id="vn-b"></i></div><p class="vn-sub">Electrical</p></div>' +
       '<div class="vn-tele"><span class="dot"></span><span class="msg" id="vn-m">SYSTEM: INITIALIZING... 0%</span></div></div>' + (mode === 'full' && !curtain ? '<div class="vn-skip">TAP TO SKIP</div>' : '');
     R.appendChild(el);
   }
@@ -88,7 +78,7 @@
     if (D.getElementById('vn')) return;
     build(false); t0 = performance.now();
     cv = el.querySelector('canvas'); if (cv) { ctx = cv.getContext('2d'); sizeCv(); W.addEventListener('resize', sizeCv); var c = Math.min(60, Math.round(W0 * H0 / (coarse ? 26000 : 18000))); for (var i = 0; i < c; i++) parts.push(spark()); raf = requestAnimationFrame(draw); }
-    var T = D.getElementById('vn-t'); scramble(T, 'V-NODE', 700 * (mode === 'full' ? 1 : .35), 1500 * (mode === 'full' ? 1 : .3));
+    var T = D.getElementById('vn-t'); scramble(T, 'ELECTRICAL', 700 * (mode === 'full' ? 1 : .35), 1500 * (mode === 'full' ? 1 : .3));
     if (mode === 'full') { setTimeout(burst, 1650); setTimeout(burst, 2250); }
     tick();
     el.addEventListener('pointerdown', function () { if (mode === 'full' && performance.now() - t0 > 700) { hidden = true; out(); } });

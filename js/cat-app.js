@@ -6,7 +6,7 @@
   function fail(message) {
     var stage = document.querySelector('.vk-stage');
     if (stage) stage.innerHTML = '<div class="vk-fallback" role="alert"><b>3D viewer unavailable</b><p>' + message + '</p><button type="button" onclick="location.reload()">Reload viewer</button></div>';
-    console.error('[VoltVerse]', message);
+    console.error('[SimulateX]', message);
   }
   if (!C || !V || !T || !$('cv')) { fail('The module configuration could not be loaded.'); return; }
   var view;
