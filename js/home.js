@@ -1,6 +1,6 @@
 /* Home library: seven categories. Tap a category to see its tools, tap a tool to read about it, tap Open to go inside. */
 (function () {
-  var lib = window.VOLTVERSE_LIBRARY || [], root = document.getElementById('library-root'); if (!root) return;
+  var lib = window.SIMULATEX_LIBRARY || [], root = document.getElementById('library-root'); if (!root) return;
   var html = '<div class="lib-grid">', tools = 0, n = 0;
   function e(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   lib.forEach(function (f) {

@@ -1,6 +1,6 @@
 # Migration plan: vanilla JS to React + TypeScript + Vite + React Three Fiber
 
-Status: **plan only. No application code has been migrated.** The audit data is in `MIGRATION_INVENTORY.md` (generated; regenerate before each phase). Nothing in the current site is deleted until its replacement is verified.
+Status: **Phase 1 (audit) and Phase 2 (foundation) done. No old page is migrated yet.** The foundation lives in `app/` (see `app/README.md`): Vite, React 19, TypeScript strict, Tailwind, React Router with lazy routes, Zustand, Zod, Vitest and Playwright set up; header, bottom navigation, error handling and the library home page rebuilt from the real library data. React Three Fiber and Drei are installed but no 3D is migrated yet. The audit data is in `MIGRATION_INVENTORY.md` (generated; regenerate before each phase). Nothing in the current site is deleted until its replacement is verified.
 
 ## What the audit found
 
