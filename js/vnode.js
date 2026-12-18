@@ -11,11 +11,11 @@
   var mode = (reduced || seen) ? 'quick' : 'full', minMs = mode === 'full' ? 3100 : 420;
   var VN = W.VNode = { mode: mode };
 
-  var LOGO = '<img class="vn-logo" src="assets/brand/simulate-x-logo.png" alt="Simulate-X Electrical" width="900" height="315">';
+  var LOGO = '<img class="vn-logo" src="assets/brand/simulate-x-crystal.png" alt="Simulate-X Electrical" width="206" height="221">';
 
   /* static mark (sprite) used for the Home tab, headers and in-stage loaders */
   var SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="vmG" x1="95" y1="70" x2="305" y2="270" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a5f3fc"/><stop offset=".5" stop-color="#00f2fe"/><stop offset="1" stop-color="#4facfe"/></linearGradient>' +
-    '<symbol id="vn-mark" viewBox="0 0 420 306"><image href="assets/brand/simulate-x-mark.png" width="420" height="306"/></symbol></defs></svg>';
+    '<symbol id="vn-mark" viewBox="0 0 206 221"><image href="assets/brand/simulate-x-mark.png" width="206" height="221"/></symbol></defs></svg>';
   VN.mark = function (cls) { return '<svg class="vn-mark ' + (cls || '') + '" aria-hidden="true"><use href="#vn-mark"/></svg>'; };
   VN.sprite = SPRITE;
 
@@ -60,6 +60,7 @@
   function tick() {
     if (gone) return; var e = performance.now() - t0, target = finishing ? 100 : Math.min(92, e / minMs * 92);
     pct += (target - pct) * (finishing ? .25 : .12); if (finishing && pct > 99.2) pct = 100; tele(pct);
+    if (el && el.classList.contains('vn-sx')) return;
     if (pct < 100 || !finishing) requestAnimationFrame(tick);
   }
   function out() {
@@ -76,6 +77,15 @@
   }
   function start() {
     if (D.getElementById('vn')) return;
+    if (mode === 'full' && W.SXIntro) {
+      var sx = W.SXIntro.mount(R);
+      if (sx) {
+        el = sx.el; minMs = sx.seconds * 1000; t0 = performance.now();
+        sx.skipBtn.addEventListener('click', function () { if (!hidden) { hidden = true; out(); } });
+        setTimeout(function () { if (!hidden) { hidden = true; out(); } }, 10000);
+        return;
+      }
+    }
     build(false); t0 = performance.now();
     cv = el.querySelector('canvas'); if (cv) { ctx = cv.getContext('2d'); sizeCv(); W.addEventListener('resize', sizeCv); var c = Math.min(60, Math.round(W0 * H0 / (coarse ? 26000 : 18000))); for (var i = 0; i < c; i++) parts.push(spark()); raf = requestAnimationFrame(draw); }
     var T = D.getElementById('vn-t'); scramble(T, 'ELECTRICAL', 700 * (mode === 'full' ? 1 : .35), 1500 * (mode === 'full' ? 1 : .3));

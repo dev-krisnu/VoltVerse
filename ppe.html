@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="css/vnode.css"><script src="js/vnode.js"></script>
+<link rel="stylesheet" href="css/vnode.css"><script src="js/sx-theme.js"></script><script src="js/sx-assets.js"></script><script src="js/sx-intro.js"></script><script src="js/vnode.js"></script>
 <title>Arc-Flash PPE in 3D | Simulate-X Electrical</title>
 <meta name="description" content="A lifelike animated 3D worker wearing NFPA 70E arc-flash PPE categories 1 to 4, with an arc-flash test, every garment explained.">
 <meta name="theme-color" content="#080c14"><link rel="icon" href="assets/brand/favicon.png" type="image/png"><link rel="apple-touch-icon" href="assets/brand/favicon-192.png">
@@ -21,8 +21,16 @@
 .res.ok{border-color:#22c55e;background:rgba(34,197,94,.08)}.res.bad{border-color:#ef4444;background:rgba(239,68,68,.1)}
 .meter{height:10px;border-radius:6px;background:#1b2535;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);transition:width .8s cubic-bezier(.2,.7,.2,1)}
 </style>
-<link rel="stylesheet" href="css/fx.css"><script src="js/sky.js" defer></script><script src="js/fx.js" defer></script>
-<link rel="stylesheet" href="css/glass.css"><script src="js/vx.js" defer></script></head>
+<link rel="stylesheet" href="css/fx.css"><script src="js/sx-backdrop.js" defer></script><script src="js/fx.js" defer></script>
+<link rel="stylesheet" href="css/glass.css"><link rel="stylesheet" href="css/sx.css"><link rel="stylesheet" href="css/sx-light.css"><script src="js/vx.js" defer></script><style id="sx-light-page">html[data-theme=light] .ppe-tabs button{background:rgb(244,246,249);color:rgb(63,73,89)}
+html[data-theme=light] .ppe-tabs button[aria-selected=true]{color:rgb(18,18,18)}
+html[data-theme=light] .flash{background:radial-gradient(circle at 50% 45%,rgb(255,255,255),rgb(228,201,149) 40%,transparent 75%)}
+html[data-theme=light] .res{background:rgb(246,248,250)}
+html[data-theme=light] .res.ok{border-color:rgb(175,223,193);background:rgba(67,164,103,0.08)}
+html[data-theme=light] .res.bad{border-color:rgb(205,102,102);background:rgba(205,102,102,0.1)}
+html[data-theme=light] .meter{background:rgb(238,240,244)}
+html[data-theme=light] .meter i{background:linear-gradient(90deg,rgb(67,164,103),rgb(204,177,67),rgb(205,102,102))}</style>
+</head>
 <body class="vk">
 <header class="vk-head">
   <a class="back" href="index.html#library" aria-label="Back to library"><i class="fa-solid fa-arrow-left"></i></a>

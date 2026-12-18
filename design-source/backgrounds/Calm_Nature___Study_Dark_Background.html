@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calm Nature & Study Dark Background</title>
+  <!-- Tailwind CSS utility script -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ========================================================================
+       1. LOW-GLARE DARK STUDY & BOTANICAL COLOR TOKENS
+       Designed to minimize harsh contrast and eye fatigue during long study hours.
+       ======================================================================== */
+    :root {
+      --bg-base-deep: #0b1311;      /* Deep forest slate */
+      --bg-base-mid: #101b18;       /* Muted dark pine */
+      --bg-base-low: #0c1512;       /* Soft shaded moss slate */
+      --accent-moss: rgba(108, 148, 126, 0.14);
+      --accent-sage: rgba(132, 169, 154, 0.18);
+      --accent-amber: rgba(214, 173, 108, 0.14);
+      --canopy-far: #12201b;
+      --canopy-mid: #0d1814;
+      --canopy-near: #08100d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-base-deep);
+    }
+
+    /* Pure non-interactive full-screen background layer */
+    #study-nature-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      overflow: hidden;
+      background:
+        radial-gradient(
+          circle at 26% 24%,
+          rgba(214, 173, 108, 0.065) 0%,
+          rgba(11, 19, 17, 0) 42%
+        ),
+        radial-gradient(
+          circle at 76% 32%,
+          rgba(114, 158, 142, 0.07) 0%,
+          rgba(11, 19, 17, 0) 48%
+        ),
+        linear-gradient(
+          180deg,
+          var(--bg-base-deep) 0%,
+          var(--bg-base-mid) 56%,
+          var(--bg-base-low) 100%
+        );
+    }
+
+    /* Fullscreen canvas for organic study geometry, waves, canopies & motes */
+    #study-nature-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Subtle SVG drafting & botanical overlay */
+    .drafting-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .drafting-stroke {
+      fill: none;
+      stroke: rgba(132, 169, 154, 0.065);
+      stroke-width: 1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .drafting-dashed {
+      fill: none;
+      stroke: rgba(214, 173, 108, 0.065);
+      stroke-width: 0.9;
+      stroke-dasharray: 4 7;
+    }
+
+    .slow-drift {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gentleArcDrift 34s ease-in-out infinite alternate;
+    }
+
+    .slow-drift-reverse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gentleArcDriftReverse 42s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleArcDrift {
+      0% {
+        transform: translate3d(0px, 0px, 0px) rotate(0deg);
+      }
+      100% {
+        transform: translate3d(-12px, 8px, 0px) rotate(1.6deg);
+      }
+    }
+
+    @keyframes gentleArcDriftReverse {
+      0% {
+        transform: translate3d(0px, 0px, 0px) rotate(0deg);
+      }
+      100% {
+        transform: translate3d(12px, -8px, 0px) rotate(-1.4deg);
+      }
+    }
+
+    /* Soft outer edge vignette to keep eyes relaxed */
+    .edge-softener {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 50% 46%,
+        transparent 56%,
+        rgba(5, 10, 8, 0.48) 100%
+      );
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================================================================
+       PURE BACKGROUND CONTAINER (NO TEXT, NO CONTROLS, POINTER-EVENTS NONE)
+       ====================================================================== -->
+  <div id="study-nature-backdrop" aria-hidden="true">
+
+    <!-- Subtle SVG Compass, Protractor & Botanical Veining Overlay -->
+    <svg class="drafting-overlay" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <!-- Top-left compass & protractor study arcs -->
+      <g class="slow-drift">
+        <circle cx="230" cy="210" r="145" class="drafting-stroke" />
+        <circle cx="230" cy="210" r="112" class="drafting-dashed" />
+        <path d="M 85 210 A 145 145 0 0 1 375 210" class="drafting-stroke" />
+        <line x1="70" y1="210" x2="390" y2="210" class="drafting-stroke" />
+        <line x1="230" y1="50" x2="230" y2="370" class="drafting-stroke" />
+        <line x1="127" y1="107" x2="333" y2="313" class="drafting-dashed" />
+        <line x1="333" y1="107" x2="127" y2="313" class="drafting-dashed" />
+      </g>
+
+      <!-- Upper-right botanical leaf-vein & geometric study ring -->
+      <g class="slow-drift-reverse">
+        <circle cx="1185" cy="245" r="130" class="drafting-stroke" />
+        <circle cx="1185" cy="245" r="92" class="drafting-dashed" />
+        <!-- Delicate symmetrical leaf rib lines -->
+        <path d="M 1110 320 Q 1185 245 1260 170" class="drafting-stroke" />
+        <path d="M 1145 285 Q 1122 268 1112 246" class="drafting-stroke" />
+        <path d="M 1165 265 Q 1148 242 1145 218" class="drafting-stroke" />
+        <path d="M 1185 245 Q 1175 218 1180 192" class="drafting-stroke" />
+        <path d="M 1205 225 Q 1228 242 1242 265" class="drafting-stroke" />
+        <path d="M 1225 205 Q 1252 220 1268 244" class="drafting-stroke" />
+      </g>
+    </svg>
+
+    <!-- Main Canvas: Honeycomb/Botanical Lattice, Sine/Root Traces, Lamp Glows & Forest Canopies -->
+    <canvas id="study-nature-canvas"></canvas>
+
+    <!-- Gentle Peripheral Vignette -->
+    <div class="edge-softener"></div>
+  </div>
+
+  <!-- ======================================================================
+       ANIMATION & PATTERN RENDERING SCRIPT
+       ====================================================================== -->
+  <script>
+    (function () {
+      const canvas = document.getElementById('study-nature-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+
+      // Soothing dark nature & study colors
+      const PALETTE = {
+        hexLine: 'rgba(116, 154, 138, 0.045)',
+        veinLine: 'rgba(138, 174, 156, 0.055)',
+        waveLine: 'rgba(214, 173, 108, 0.085)',
+        waveSecondary: 'rgba(118, 162, 146, 0.075)',
+        lampGlow: 'rgba(214, 173, 108, 0.055)',
+        canopyFar: '#12201b',
+        canopyMid: '#0d1814',
+        canopyNear: '#08100d',
+        leafMote: 'rgba(122, 162, 142, 0.24)',
+        amberMote: 'rgba(224, 184, 118, 0.42)'
+      };
+
+      let floatingMotes = [];
+      let driftingLeaves = [];
+
+      // Adjust canvas resolution cleanly across screen sizes and DPIs
+      function handleResize() {
+        try {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          initAmbientParticles();
+        } catch (err) {
+          // Fail gracefully without breaking page rendering
+        }
+      }
+
+      // Initialize slow-moving motes and botanical leaf drift items
+      function initAmbientParticles() {
+        const moteCount = Math.max(14, Math.floor((width * height) / 52000));
+        floatingMotes = Array.from({ length: moteCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * (height * 0.84),
+          r: 1.2 + Math.random() * 1.8,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: -0.05 - Math.random() * 0.11,
+          phase: Math.random() * Math.PI * 2,
+          pulseRate: 0.0008 + Math.random() * 0.001
+        }));
+
+        const leafCount = Math.max(8, Math.floor(width / 150));
+        driftingLeaves = Array.from({ length: leafCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * (height * 0.78),
+          length: 8 + Math.random() * 7,
+          speedX: 0.12 + Math.random() * 0.16,
+          speedY: 0.08 + Math.random() * 0.12,
+          swaySeed: Math.random() * Math.PI * 2,
+          tilt: (Math.random() - 0.5) * 0.5
+        }));
+      }
+
+      // 1. Draw soft isometric / honeycomb study cells blended into the dark background
+      function drawHoneycombStudyGrid(time) {
+        const radius = Math.max(38, Math.min(58, width / 28));
+        const dx = radius * 1.5;
+        const dy = radius * Math.sqrt(3);
+
+        const cols = Math.ceil(width / dx) + 2;
+        const rows = Math.ceil((height * 0.86) / dy) + 2;
+
+        ctx.save();
+        ctx.strokeStyle = PALETTE.hexLine;
+        ctx.lineWidth = 0.85;
+
+        const driftOffsetX = Math.sin(time * 0.00018) * 6;
+        const driftOffsetY = Math.cos(time * 0.00015) * 4;
+
+        for (let col = -1; col < cols; col++) {
+          for (let row = -1; row < rows; row++) {
+            const cx = col * dx + driftOffsetX;
+            const cy = row * dy + (col % 2 === 0 ? 0 : dy * 0.5) + driftOffsetY;
+
+            // Keep grid lightest toward upper & mid study field
+            const verticalFade = Math.max(0, 1 - cy / (height * 0.88));
+            if (verticalFade <= 0.05) continue;
+
+            ctx.globalAlpha = verticalFade * 0.75;
+            ctx.beginPath();
+            for (let side = 0; side < 6; side++) {
+              const angle = (Math.PI / 3) * side;
+              const px = cx + radius * 0.86 * Math.cos(angle);
+              const py = cy + radius * 0.86 * Math.sin(angle);
+              if (side === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.stroke();
+
+            // Subtle fern/leaf vein accent inside every third cell
+            if ((col + row) % 3 === 0) {
+              ctx.strokeStyle = PALETTE.veinLine;
+              ctx.beginPath();
+              ctx.moveTo(cx - radius * 0.35, cy + radius * 0.25);
+              ctx.quadraticCurveTo(cx, cy, cx + radius * 0.35, cy - radius * 0.25);
+              ctx.stroke();
+              ctx.strokeStyle = PALETTE.hexLine;
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      // 2. Draw gentle warm study-lamp glow pockets in the background
+      function drawStudyLampGlows(time) {
+        const pockets = [
+          {
+            x: width * 0.24,
+            y: height * 0.28,
+            baseR: Math.min(width, height) * 0.34,
+            phase: 0
+          },
+          {
+            x: width * 0.74,
+            y: height * 0.36,
+            baseR: Math.min(width, height) * 0.3,
+            phase: 2.1
+          }
+        ];
+
+        pockets.forEach((p) => {
+          const breathe = 1 + Math.sin(time * 0.00045 + p.phase) * 0.06;
+          const r = p.baseR * breathe;
+
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+          grad.addColorStop(0, PALETTE.lampGlow);
+          grad.addColorStop(0.65, 'rgba(214, 173, 108, 0.018)');
+          grad.addColorStop(1, 'rgba(11, 19, 17, 0)');
+
+          ctx.save();
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      // 3. Draw subtle sinusoidal & organic root/vine wave lines
+      function drawOrganicStudyWaves(time) {
+        const baseY = height * 0.56;
+        const step = 12;
+
+        // Primary gentle amber-tinted wave
+        ctx.save();
+        ctx.strokeStyle = PALETTE.waveLine;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        for (let x = 0; x <= width + step; x += step) {
+          const normX = x / width;
+          const envelope = Math.sin(normX * Math.PI); // Taper softly at screen edges
+          const y =
+            baseY +
+            Math.sin(x * 0.0045 + time * 0.00035) * 26 * envelope +
+            Math.cos(x * 0.011 - time * 0.00022) * 10 * envelope;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Secondary sage harmonic trace
+        ctx.strokeStyle = PALETTE.waveSecondary;
+        ctx.lineWidth = 0.95;
+        ctx.beginPath();
+        for (let x = 0; x <= width + step; x += step) {
+          const normX = x / width;
+          const envelope = Math.sin(normX * Math.PI);
+          const y =
+            baseY +
+            28 +
+            Math.sin(x * 0.0055 - time * 0.00028 + 1.4) * 20 * envelope;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 4. Draw calm layered forest canopy, pine & reed silhouettes along the lower edge
+      function getCanopyHeight(layer, x) {
+        if (layer === 0) {
+          return (
+            height * 0.74 +
+            Math.sin(x * 0.004 + 0.5) * 24 +
+            Math.cos(x * 0.013) * 12
+          );
+        }
+        if (layer === 1) {
+          return (
+            height * 0.81 +
+            Math.sin(x * 0.006 + 1.9) * 18 +
+            Math.cos(x * 0.021) * 9
+          );
+        }
+        return (
+          height * 0.88 +
+          Math.cos(x * 0.008 + 0.3) * 14 +
+          Math.sin(x * 0.027) * 7
+        );
+      }
+
+      function drawForestCanopyLayer(layerIdx, color) {
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+
+        const step = 14;
+        for (let x = 0; x <= width + step; x += step) {
+          const baseH = getCanopyHeight(layerIdx, x);
+          // Gentle scalloped crown peaks evoking calm foliage & reeds
+          const crown =
+            Math.abs(Math.sin(x * (0.022 + layerIdx * 0.007) + layerIdx)) *
+            (11 - layerIdx * 2.5);
+          ctx.lineTo(x, baseH - crown);
+        }
+
+        ctx.lineTo(width, height);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 5. Draw delicate drifting leaves & soft warm light motes
+      function drawFloatingElements(time) {
+        // Drifting botanical leaves
+        driftingLeaves.forEach((leaf) => {
+          leaf.x += leaf.speedX + Math.sin(time * 0.0005 + leaf.swaySeed) * 0.14;
+          leaf.y += leaf.speedY;
+
+          if (leaf.x > width + 24) leaf.x = -24;
+          if (leaf.y > height * 0.85) {
+            leaf.y = -20;
+            leaf.x = Math.random() * width;
+          }
+
+          const angle = leaf.tilt + Math.sin(time * 0.0008 + leaf.swaySeed) * 0.25;
+
+          ctx.save();
+          ctx.translate(leaf.x, leaf.y);
+          ctx.rotate(angle);
+          ctx.strokeStyle = PALETTE.leafMote;
+          ctx.fillStyle = 'rgba(108, 148, 126, 0.09)';
+          ctx.lineWidth = 0.9;
+
+          ctx.beginPath();
+          ctx.moveTo(-leaf.length * 0.5, 0);
+          ctx.quadraticCurveTo(0, -leaf.length * 0.36, leaf.length * 0.5, 0);
+          ctx.quadraticCurveTo(0, leaf.length * 0.36, -leaf.length * 0.5, 0);
+          ctx.fill();
+          ctx.stroke();
+
+          // Central leaf vein
+          ctx.beginPath();
+          ctx.moveTo(-leaf.length * 0.42, 0);
+          ctx.lineTo(leaf.length * 0.42, 0);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Slow-moving warm study motes
+        floatingMotes.forEach((mote) => {
+          mote.x += mote.vx + Math.sin(time * 0.0004 + mote.phase) * 0.08;
+          mote.y += mote.vy;
+
+          if (mote.y < -12) {
+            mote.y = height * 0.8;
+            mote.x = Math.random() * width;
+          }
+          if (mote.x < -12) mote.x = width + 12;
+          if (mote.x > width + 12) mote.x = -12;
+
+          const alpha = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(time * mote.pulseRate + mote.phase));
+
+          ctx.save();
+          ctx.globalAlpha = alpha * 0.65;
+          const grad = ctx.createRadialGradient(
+            mote.x,
+            mote.y,
+            0,
+            mote.x,
+            mote.y,
+            mote.r * 5
+          );
+          grad.addColorStop(0, PALETTE.amberMote);
+          grad.addColorStop(1, 'rgba(214, 173, 108, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(mote.x, mote.y, mote.r * 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      // Main animation loop
+      function renderFrame(time) {
+        try {
+          ctx.clearRect(0, 0, width, height);
+
+          drawStudyLampGlows(time);
+          drawHoneycombStudyGrid(time);
+          drawOrganicStudyWaves(time);
+          drawForestCanopyLayer(0, PALETTE.canopyFar);
+          drawForestCanopyLayer(1, PALETTE.canopyMid);
+          drawForestCanopyLayer(2, PALETTE.canopyNear);
+          drawFloatingElements(time);
+        } catch (err) {
+          // Keep loop resilient across frames
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      window.addEventListener('resize', handleResize);
+      window.onload = function () {
+        handleResize();
+        requestAnimationFrame(renderFrame);
+      };
+    })();
+  </script>
+</body>
+</html>

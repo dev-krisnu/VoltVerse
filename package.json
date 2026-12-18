@@ -9,7 +9,10 @@
     "lint": "node --check js/vk-engine.js && node --check js/cat-app.js && node --check content/modules/registry.js && node --check tools/validate-content.js && node --check tools/validate-site.js",
     "build": "npm run validate:content && npm run validate:site && npm run lint",
     "test:smoke": "node tests/responsive.mjs --viewports mobile,laptop --pages index.html,transformer-explorer.html,dc-motor.html,breakers.html,hobby-electronics.html,quiz.html,switches.html,faq.html",
-    "test:responsive": "node tests/responsive.mjs"
+    "test:responsive": "node tests/responsive.mjs",
+    "test:contrast": "node tests/contrast.mjs",
+    "build:assets": "python3 tools/build_sx_assets.py && python3 tools/render_sx_posters.py",
+    "build:light": "python3 tools/build_sx_light_css.py"
   },
   "devDependencies": {
     "playwright": "1.63.0"

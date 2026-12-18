@@ -55,3 +55,12 @@ Base revision: `b6fae9d` (main). Audit date: 2026-12-13. Scope of this pass: sta
 | Process | Tests could not see squeezed text or blank icons | `tests/responsive.mjs` checks both and adds a 360 px viewport | All 49 pages pass at 360 px |
 
 Known remaining: circuit and wiring diagrams (for example the rectifier schematic) are scaled to fit and become too small to read on phones. They need horizontal pan/zoom or a phone-specific layout. Not done.
+
+## Fourth pass: themes, backgrounds, opening animations
+
+- Added dark and light themes with a header toggle (default dark), 14 rotating night-scene backgrounds and 6 shuffled opening animations from the supplied files. All were made self-contained (no CDN), audio removed, pixel ratio capped.
+- Light theme is generated from the existing classes and CSS (`tools/build_sx_light_css.py`): measured with the new contrast tool, 14 low-contrast items remain across all 49 pages in light mode. Known: white text on amber buttons in `wire-directory.html` (3.2:1, also in dark), small counters in `faq.html`, one dim label in `isolators.html`, `rectifier.html` slider labels, `earthing.html` one line using an inline colour.
+- Found and fixed: a selector bug in my first generator version leaked light rules into dark mode.
+- Not measured: frame rate of animated backgrounds. Phones default to still images for this reason. The opening animation plays inside an iframe above the page.
+- The three logo files differ: the supplied wordmark with swoosh (loader curtain no longer uses it) and the crystal X from the animations, now the header mark and favicon.
+- The two "landing view" files contained a full fictional landing page (simulator claims); only their opening sequences were used, with the status lines reworded so they do not mention features that do not exist.

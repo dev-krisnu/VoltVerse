@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/vnode.css"><script src="js/vnode.js"></script>
+  <link rel="stylesheet" href="css/vnode.css"><script src="js/sx-theme.js"></script><script src="js/sx-assets.js"></script><script src="js/sx-intro.js"></script><script src="js/vnode.js"></script>
 <title>3D Electrical Insulator Explorer | Simulate-X Electrical</title>
     <link rel="icon" href="assets/brand/favicon.png" type="image/png"><link rel="apple-touch-icon" href="assets/brand/favicon-192.png"><meta name="theme-color" content="#080c14"><link rel="stylesheet" href="css/tailwind.css"><link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/fa/fa.css"><script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="vendor/lucide.min.js"></script>
   <!-- Tailwind CSS -->
@@ -62,8 +62,11 @@
 #lblBtn[aria-pressed=true]{border-color:#22d3ee;color:#67e8f9}
 #activeModelTitle{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="css/fx.css"><script src="js/sky.js" defer></script><script src="js/fx.js" defer></script>
-<link rel="stylesheet" href="css/glass.css"><script src="js/vx.js" defer></script></head>
+<link rel="stylesheet" href="css/fx.css"><script src="js/sx-backdrop.js" defer></script><script src="js/fx.js" defer></script>
+<link rel="stylesheet" href="css/glass.css"><link rel="stylesheet" href="css/sx.css"><link rel="stylesheet" href="css/sx-light.css"><script src="js/vx.js" defer></script><style id="sx-light-page">html[data-theme=light] #canvasContainer{border-bottom:1px solid rgb(207,213,223)}
+html[data-theme=light] #lblBtn{background:rgba(249,250,251,0.78);border:1px solid rgba(155,164,177,0.3);color:rgb(14,18,24)}
+html[data-theme=light] #lblBtn[aria-pressed=true]{border-color:rgb(75,181,197);color:rgb(14,108,120)}</style>
+</head>
 <body class="h-full flex flex-col overflow-hidden bg-slate-950 text-slate-100 selection:bg-cyan-500 selection:text-slate-950">
 
   <!-- TOP HEADER -->

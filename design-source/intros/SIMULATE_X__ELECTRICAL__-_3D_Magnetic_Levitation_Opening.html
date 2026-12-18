@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMULATE X (ELECTRICAL) — 3D Magnetic Phase-Lock Opening</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-alabaster: #F3F2EE;
+      --navy-deep: #173766;
+      --navy-royal: #1E4D82;
+      --teal-rich: #22959E;
+      --cyan-luminous: #41B8B9;
+      --cyan-bright: #6BD0CE;
+      --amber-warm: #C59A4B;
+      --ink-black: #0D0E10;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-alabaster);
+      font-family: 'Montserrat', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Warm Alabaster Stage with Subtle Radial Depth */
+    .alabaster-stage {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.94) 0%, rgba(243, 242, 238, 0.95) 50%, rgba(233, 231, 224, 1) 100%);
+      perspective: 1200px;
+    }
+
+    /* Stage 1: Concentric Electromagnetic Field Rings */
+    .mag-ring {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(1.65) rotateX(62deg);
+      transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mag-ring.contracted {
+      opacity: 1;
+      transform: scale(1) rotateX(62deg);
+    }
+
+    .mag-ring.dissolved {
+      opacity: 0;
+      transform: scale(0.75) rotateX(62deg);
+      transition:
+        opacity 0.8s ease,
+        transform 0.9s ease;
+    }
+
+    /* Stage 2: Magnetic Lock Shockwave Ripple */
+    .phase-shockwave {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 9999px;
+      border: 2px solid rgba(65, 184, 185, 0.75);
+      box-shadow: 0 0 28px rgba(65, 184, 185, 0.45), inset 0 0 18px rgba(197, 154, 75, 0.25);
+      opacity: 0;
+      transform: scale(0.35);
+      pointer-events: none;
+    }
+
+    .phase-shockwave.pulse {
+      animation: magneticShockwave 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes magneticShockwave {
+      0% {
+        opacity: 0.95;
+        transform: scale(0.35);
+        border-width: 2.5px;
+      }
+      60% {
+        opacity: 0.45;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(3.15);
+        border-width: 0.5px;
+      }
+    }
+
+    /* 3D Emblem Container */
+    .emblem-stage {
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Stage 2: 3D Scattered Facet Shards that Magnetically Snap into Place */
+    .shard-facet {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      /* Initial 3D scattered offset driven by inline CSS variables --sx, --sy, --srot, --sscale */
+      transform:
+        translate3d(var(--sx, 0px), var(--sy, 0px), 0)
+        rotate(var(--srot, 0deg))
+        scale(var(--sscale, 0.68));
+      filter: drop-shadow(0 16px 20px rgba(23, 55, 102, 0.26)) brightness(1.18);
+      transition:
+        transform 0.88s cubic-bezier(0.19, 1.12, 0.28, 1),
+        opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.75s ease-out;
+    }
+
+    .shard-facet.locked {
+      opacity: 1;
+      transform: translate3d(0px, 0px, 0px) rotate(0deg) scale(1);
+      filter: drop-shadow(0 0px 0px rgba(23, 55, 102, 0)) brightness(1);
+    }
+
+    /* Subtle Idle Breathing Shimmer across Facets */
+    .idle-live .shard-facet[data-shimmer="cool"] {
+      animation: facetBreatheCool 4.2s ease-in-out infinite;
+    }
+
+    .idle-live .shard-facet[data-shimmer="warm"] {
+      animation: facetBreatheWarm 4.8s ease-in-out infinite;
+    }
+
+    @keyframes facetBreatheCool {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.09); }
+    }
+
+    @keyframes facetBreatheWarm {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.12) saturate(1.1); }
+    }
+
+    /* Stage 3: Sequential Capacitor Nodes (Top, Right, Bottom, Left + Inner Square) */
+    .cap-node {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.2);
+      transition:
+        opacity 0.22s ease,
+        transform 0.38s cubic-bezier(0.34, 1.65, 0.64, 1);
+    }
+
+    .cap-node.charged {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Stage 3: Internal Geometric Wireframe Veins (Center -> 4 Outer Tips) */
+    .vein-trace {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      opacity: 0;
+      transition:
+        stroke-dashoffset 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+
+    .vein-trace.energized {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+
+    /* Stage 3: Central Heartbeat Waveform (—/\/—) Discharge */
+    .heartbeat-wave {
+      stroke-dasharray: 290;
+      stroke-dashoffset: 290;
+      opacity: 0;
+      transition:
+        stroke-dashoffset 0.46s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.16s ease;
+    }
+
+    .heartbeat-wave.discharged {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+
+    /* Stage 4: Periodic Idle Energy Pulse Traveling Through Waveform */
+    .wave-idle-pulse {
+      stroke-dasharray: 56 240;
+      stroke-dashoffset: 296;
+      opacity: 0;
+    }
+
+    .idle-live .wave-idle-pulse {
+      opacity: 1;
+      animation: idleWaveSurge 3.1s cubic-bezier(0.35, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes idleWaveSurge {
+      0% {
+        stroke-dashoffset: 296;
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      72% {
+        stroke-dashoffset: -240;
+        opacity: 0.95;
+      }
+      85%, 100% {
+        stroke-dashoffset: -240;
+        opacity: 0;
+      }
+    }
+
+    /* Central Core Glow */
+    .core-halo {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .core-halo.active {
+      opacity: 0.9;
+    }
+
+    .idle-live .core-halo {
+      animation: coreHaloPulse 3.1s ease-in-out infinite;
+    }
+
+    @keyframes coreHaloPulse {
+      0%, 100% { opacity: 0.72; }
+      45% { opacity: 1; }
+    }
+
+    /* Stage 4: Mechanical Split-Flap / Electromagnetic 3D Flip Typography */
+    .flap-row {
+      perspective: 750px;
+      transform-style: preserve-3d;
+    }
+
+    .flap-char {
+      display: inline-block;
+      opacity: 0;
+      transform-origin: 50% 55%;
+      transform: rotateX(-95deg) translateY(10px) scale(0.92);
+      transition:
+        transform 0.56s cubic-bezier(0.19, 1.15, 0.32, 1),
+        opacity 0.28s ease;
+      will-change: transform, opacity;
+    }
+
+    .flap-char.slotted {
+      opacity: 1;
+      transform: rotateX(0deg) translateY(0px) scale(1);
+    }
+
+    .subtitle-slot {
+      opacity: 0;
+      transform: translateY(14px) rotateX(-35deg);
+      transform-origin: top center;
+      letter-spacing: 0.32em;
+      transition:
+        opacity 0.58s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+        letter-spacing 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .subtitle-slot.slotted {
+      opacity: 1;
+      transform: translateY(0px) rotateX(0deg);
+      letter-spacing: 0.25em;
+    }
+  </style>
+</head>
+<body class="alabaster-stage relative w-screen h-screen flex items-center justify-center overflow-hidden">
+
+  <!-- Stage 1: Subtle Concentric Electromagnetic Field Rings -->
+  <div id="fieldRingsContainer" class="absolute inset-0 flex items-center justify-center pointer-events-none z-10 -translate-y-7">
+    <div id="magRing1" class="mag-ring w-[270px] sm:w-[340px] h-[270px] sm:h-[340px] border border-[#22959E]/25"></div>
+    <div id="magRing2" class="mag-ring w-[410px] sm:w-[520px] h-[410px] sm:h-[520px] border border-dashed border-[#173766]/18"></div>
+    <div id="magRing3" class="mag-ring w-[560px] sm:w-[720px] h-[560px] sm:h-[720px] border border-[#C59A4B]/20"></div>
+    <!-- Stage 2: Magnetic Phase-Lock Shockwave -->
+    <div id="phaseShockwave" class="phase-shockwave"></div>
+  </div>
+
+  <!-- High-DPI Canvas for Orbital Quantum Charge Spiral & Magnetic Flux Particles -->
+  <canvas id="quantumCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+  <!-- Centered Emblem & Typography Lockup -->
+  <main id="splashStage" class="relative z-30 flex flex-col items-center justify-center px-6 w-full max-w-2xl">
+
+    <!-- Interactive 3D Parallax Emblem Wrapper -->
+    <div
+      id="emblemWrapper"
+      role="button"
+      tabindex="0"
+      aria-label="SIMULATE X (ELECTRICAL) Logo — Click to replay opening animation"
+      title="Click to replay animation"
+      class="emblem-stage relative w-[248px] sm:w-[304px] md:w-[340px] aspect-square flex items-center justify-center cursor-pointer focus:outline-none"
+    >
+      <svg
+        id="simulateXSvg"
+        viewBox="0 0 500 500"
+        class="w-full h-full overflow-visible drop-shadow-[0_20px_36px_rgba(23,55,102,0.11)]"
+      >
+        <defs>
+          <!-- Crystalline Royal Navy, Cyan-Teal & Warm Amber-Gold Gradients -->
+          <linearGradient id="shardNavyTL" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#173766" />
+            <stop offset="100%" stop-color="#11284B" />
+          </linearGradient>
+
+          <linearGradient id="shardRoyalTL" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1E4D82" />
+            <stop offset="100%" stop-color="#22959E" />
+          </linearGradient>
+
+          <linearGradient id="shardCyanTR" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#6BD0CE" />
+            <stop offset="48%" stop-color="#41B8B9" />
+            <stop offset="100%" stop-color="#22959E" />
+          </linearGradient>
+
+          <linearGradient id="shardDeepTealTR" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1E4D82" />
+            <stop offset="100%" stop-color="#22959E" />
+          </linearGradient>
+
+          <linearGradient id="shardAmberLeft" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#264D78" />
+            <stop offset="50%" stop-color="#C59A4B" />
+            <stop offset="100%" stop-color="#D8AF63" />
+          </linearGradient>
+
+          <linearGradient id="shardAmberRight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C59A4B" />
+            <stop offset="48%" stop-color="#D8AF63" />
+            <stop offset="100%" stop-color="#41B8B9" />
+          </linearGradient>
+
+          <linearGradient id="shardNavyBL" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#22959E" />
+            <stop offset="52%" stop-color="#1E4D82" />
+            <stop offset="100%" stop-color="#173766" />
+          </linearGradient>
+
+          <linearGradient id="shardTealBR" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22959E" />
+            <stop offset="62%" stop-color="#41B8B9" />
+            <stop offset="100%" stop-color="#6BD0CE" />
+          </linearGradient>
+
+          <!-- Central Luminous Aura -->
+          <radialGradient id="centerCoreAura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+            <stop offset="34%" stop-color="#6BD0CE" stop-opacity="0.58" />
+            <stop offset="68%" stop-color="#22959E" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#173766" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Luminous Glow Filters -->
+          <filter id="dischargeGlow" x="-45%" y="-45%" width="190%" height="190%">
+            <feGaussianBlur stdDeviation="3.0" result="blurA" />
+            <feGaussianBlur stdDeviation="7.5" result="blurB" />
+            <feMerge>
+              <feMergeNode in="blurB" />
+              <feMergeNode in="blurA" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- STAGE 2: 3D Scattered Triangular Crystalline Facet Shards -->
+        <g id="facetShardGroup">
+          <!-- Center Core Diamond Facets -->
+          <polygon class="shard-facet" data-ring="0" data-shimmer="cool"
+            style="--sx: -54px; --sy: -42px; --srot: -18deg; --sscale: 0.72;"
+            points="250,152 198,218 250,218" fill="#1E4D82" />
+          <polygon class="shard-facet" data-ring="0" data-shimmer="cool"
+            style="--sx: 54px; --sy: -42px; --srot: 18deg; --sscale: 0.72;"
+            points="250,152 302,218 250,218" fill="#22959E" />
+          <polygon class="shard-facet" data-ring="0" data-shimmer="cool"
+            style="--sx: -54px; --sy: 42px; --srot: 18deg; --sscale: 0.72;"
+            points="198,218 250,284 250,218" fill="#238896" />
+          <polygon class="shard-facet" data-ring="0" data-shimmer="cool"
+            style="--sx: 54px; --sy: 42px; --srot: -18deg; --sscale: 0.72;"
+            points="302,218 250,284 250,218" fill="#183E6E" />
+
+          <!-- Warm Amber-Gold Waist Facets -->
+          <polygon class="shard-facet" data-ring="1" data-shimmer="warm"
+            style="--sx: -108px; --sy: -24px; --srot: -26deg; --sscale: 0.65;"
+            points="146,140 173,114 198,218" fill="url(#shardAmberLeft)" />
+          <polygon class="shard-facet" data-ring="1" data-shimmer="warm"
+            style="--sx: 108px; --sy: 24px; --srot: -26deg; --sscale: 0.65;"
+            points="302,218 354,296 327,322" fill="url(#shardAmberRight)" />
+
+          <!-- Inner Structural Folds -->
+          <polygon class="shard-facet" data-ring="1" data-shimmer="cool"
+            style="--sx: -68px; --sy: -82px; --srot: -14deg; --sscale: 0.7;"
+            points="173,114 250,152 198,218" fill="#142F59" />
+          <polygon class="shard-facet" data-ring="1" data-shimmer="cool"
+            style="--sx: 68px; --sy: -82px; --srot: 14deg; --sscale: 0.7;"
+            points="250,152 327,114 302,218" fill="#289CA4" />
+          <polygon class="shard-facet" data-ring="1" data-shimmer="cool"
+            style="--sx: -68px; --sy: 82px; --srot: 14deg; --sscale: 0.7;"
+            points="198,218 250,284 173,322" fill="#2698A1" />
+          <polygon class="shard-facet" data-ring="1" data-shimmer="cool"
+            style="--sx: 68px; --sy: 82px; --srot: -14deg; --sscale: 0.7;"
+            points="302,218 327,322 250,284" fill="#173766" />
+
+          <!-- Top-Left Royal Navy Wing Shards -->
+          <polygon class="shard-facet" data-ring="2" data-shimmer="cool"
+            style="--sx: -92px; --sy: -124px; --srot: -22deg; --sscale: 0.62;"
+            points="192,64 250,152 173,114" fill="url(#shardRoyalTL)" />
+          <polygon class="shard-facet" data-ring="2" data-shimmer="cool"
+            style="--sx: -142px; --sy: -136px; --srot: -32deg; --sscale: 0.58;"
+            points="96,64 192,64 173,114" fill="url(#shardNavyTL)" />
+          <polygon class="shard-facet" data-ring="2" data-shimmer="cool"
+            style="--sx: -148px; --sy: -86px; --srot: 24deg; --sscale: 0.62;"
+            points="96,64 173,114 146,140" fill="#1B4272" />
+
+          <!-- Top-Right Luminous Cyan-Teal Crown Shards -->
+          <polygon class="shard-facet" data-ring="2" data-shimmer="cool"
+            style="--sx: 92px; --sy: -124px; --srot: 22deg; --sscale: 0.62;"
+            points="308,64 327,114 250,152" fill="#6BD0CE" />
+          <polygon class="shard-facet" data-ring="2" data-shimmer="cool"
+            style="--sx: 142px; --sy: -136px; --srot: 32deg; --sscale: 0.58;"
+            points="308,64 404,64 327,114" fill="url(#shardCyanTR)" />
+          <polygon class="shard-facet" data-ring="2" data-shimmer="cool"
+            style="--sx: 148px; --sy: -86px; --srot: -24deg; --sscale: 0.62;"
+            points="404,64 327,114 302,218" fill="url(#shardDeepTealTR)" />
+
+          <!-- Bottom-Left Navy-Teal Wing Shards -->
+          <polygon class="shard-facet" data-ring="2" data-shimmer="cool"
+            style="--sx: -92px; --sy: 124px; --srot: 22deg; --sscale: 0.62;"
+            points="173,322 250,284 192,372" fill="#1E4D82" />
+          <polygon class="shard-facet" data-ring="2" data-shimmer="cool"
+            style="--sx: -148px; --sy: 86px; --srot: -24deg; --sscale: 0.62;"
+            points="198,218 173,322 96,372" fill="url(#shardNavyBL)" />
+          <polygon class="shard-facet" data-ring="2" data-shimmer="cool"
+            style="--sx: -142px; --sy: 136px; --srot: 32deg; --sscale: 0.58;"
+            points="96,372 173,322 192,372" fill="#142C54" />
+
+          <!-- Bottom-Right Vibrant Teal Wing Shards -->
+          <polygon class="shard-facet" data-ring="2" data-shimmer="cool"
+            style="--sx: 92px; --sy: 124px; --srot: -22deg; --sscale: 0.62;"
+            points="250,284 327,322 308,372" fill="#228694" />
+          <polygon class="shard-facet" data-ring="2" data-shimmer="cool"
+            style="--sx: 148px; --sy: 86px; --srot: 24deg; --sscale: 0.62;"
+            points="327,322 354,296 404,372" fill="url(#shardTealBR)" />
+          <polygon class="shard-facet" data-ring="2" data-shimmer="cool"
+            style="--sx: 142px; --sy: 136px; --srot: -32deg; --sscale: 0.58;"
+            points="327,322 404,372 308,372" fill="#32A9AE" />
+
+          <!-- Central Luminous Core Halo -->
+          <circle id="coreHalo" cx="250" cy="218" r="88" fill="url(#centerCoreAura)" class="core-halo" />
+        </g>
+
+        <!-- STAGE 3: Internal Geometric Wireframe Veins (Radiating from Center to 4 Outer Tips) -->
+        <g id="wireframeVeins" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Central Circuit Cage & Diamond -->
+          <rect class="vein-trace" data-vein="inner" stroke="#7AE8F5" stroke-width="1.35"
+            x="216" y="184" width="68" height="68" />
+          <polygon class="vein-trace" data-vein="inner" stroke="#AEF7FF" stroke-width="1.45"
+            points="250,164 304,218 250,272 196,218" />
+
+          <!-- Diagonal Veins shooting outward from the 4 corner nodes to the 4 X tips -->
+          <polyline class="vein-trace" data-vein="outer" stroke="#C4F8FF" stroke-width="1.95"
+            points="216,184 173,114 96,64" />
+          <polyline class="vein-trace" data-vein="outer" stroke="#EEFEFF" stroke-width="2.1"
+            points="284,184 327,114 404,64" />
+          <polyline class="vein-trace" data-vein="outer" stroke="#C4F8FF" stroke-width="1.95"
+            points="216,252 173,322 96,372" />
+          <polyline class="vein-trace" data-vein="outer" stroke="#C4F8FF" stroke-width="1.95"
+            points="284,252 327,322 404,372" />
+
+          <!-- Secondary Geometric Chevron & Gold Truss Veins -->
+          <polyline class="vein-trace" data-vein="truss" stroke="#9DF2FC" stroke-width="1.4"
+            points="198,218 173,114" />
+          <polyline class="vein-trace" data-vein="truss" stroke="#9DF2FC" stroke-width="1.4"
+            points="198,218 173,322" />
+          <polyline class="vein-trace" data-vein="truss" stroke="#9DF2FC" stroke-width="1.4"
+            points="302,218 327,114" />
+          <polyline class="vein-trace" data-vein="truss" stroke="#9DF2FC" stroke-width="1.4"
+            points="302,218 327,322" />
+          <polyline class="vein-trace" data-vein="truss" stroke="#E5C075" stroke-width="1.25"
+            points="250,152 173,114" />
+          <polyline class="vein-trace" data-vein="truss" stroke="#E5C075" stroke-width="1.25"
+            points="250,152 327,114" />
+          <polyline class="vein-trace" data-vein="truss" stroke="#E5C075" stroke-width="1.25"
+            points="250,284 173,322" />
+          <polyline class="vein-trace" data-vein="truss" stroke="#E5C075" stroke-width="1.25"
+            points="250,284 327,322" />
+        </g>
+
+        <!-- STAGE 3: Sequential Capacitor Nodes (Top, Right, Bottom, Left + 4 Corner Nodes) -->
+        <g id="capacitorNodes" filter="url(#nodeGlow)">
+          <!-- Diamond Cardinal Capacitor Nodes (Charged in Top -> Right -> Bottom -> Left sequence) -->
+          <circle id="capTop" class="cap-node" cx="250" cy="164" r="3.6" fill="#E8FEFF" />
+          <circle id="capRight" class="cap-node" cx="304" cy="218" r="3.6" fill="#E8FEFF" />
+          <circle id="capBottom" class="cap-node" cx="250" cy="272" r="3.6" fill="#E8FEFF" />
+          <circle id="capLeft" class="cap-node" cx="196" cy="218" r="3.6" fill="#E8FEFF" />
+
+          <!-- 4 Luminous Corner Circuit Nodes -->
+          <circle id="cornerTL" class="cap-node" cx="216" cy="184" r="4.8" fill="#BDF9FF" />
+          <circle id="cornerTR" class="cap-node" cx="284" cy="184" r="4.8" fill="#BDF9FF" />
+          <circle id="cornerBR" class="cap-node" cx="284" cy="252" r="4.8" fill="#BDF9FF" />
+          <circle id="cornerBL" class="cap-node" cx="216" cy="252" r="4.8" fill="#BDF9FF" />
+        </g>
+
+        <!-- STAGE 3: Central Electrical Heartbeat Waveform (—/\/—) -->
+        <g id="heartbeatGroup" filter="url(#dischargeGlow)">
+          <!-- Luminous Cyan Halo -->
+          <polyline
+            id="waveGlowTrace"
+            points="196,218 231,218 249,178 251,258 269,218 304,218"
+            fill="none"
+            stroke="#41B8B9"
+            stroke-width="7.0"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.65"
+            class="heartbeat-wave"
+          />
+          <!-- Crisp White Core Waveform -->
+          <polyline
+            id="waveMainTrace"
+            points="196,218 231,218 249,178 251,258 269,218 304,218"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="3.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="heartbeat-wave"
+          />
+          <!-- Stage 4: Periodic Idle Energy Surge -->
+          <polyline
+            id="waveIdlePulse"
+            points="196,218 231,218 249,178 251,258 269,218 304,218"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="4.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="wave-idle-pulse"
+          />
+        </g>
+      </svg>
+    </div>
+
+    <!-- STAGE 4: Mechanical Split-Flap / Electromagnetic 3D Flip Typography -->
+    <div class="mt-2 sm:mt-3 flex flex-col items-center text-center">
+      <h1
+        id="brandFlapTitle"
+        aria-label="SIMULATE X"
+        class="flap-row text-[#0D0E10] font-semibold text-2xl sm:text-3xl md:text-[34px] tracking-[0.22em] uppercase leading-none pl-[0.22em]"
+      >
+        <!-- Populated into individual 3D mechanical character cells by script -->
+      </h1>
+
+      <p
+        id="brandFlapSubtitle"
+        class="subtitle-slot mt-2 text-[#1A1D22] font-medium text-xs sm:text-sm md:text-[15px] uppercase leading-none pl-[0.25em]"
+      >
+        (ELECTRICAL)
+      </p>
+    </div>
+  </main>
+
+  <!-- Discreet Bottom-Right Replay Button -->
+  <div class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40">
+    <button
+      id="replayBtn"
+      type="button"
+      aria-label="Replay opening animation"
+      class="group flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/80 hover:bg-white active:scale-95 backdrop-blur-md border border-[#173766]/15 text-[#173766] text-[11px] font-semibold tracking-[0.16em] uppercase shadow-[0_4px_18px_rgba(23,55,102,0.06)] transition-all duration-200 cursor-pointer"
+    >
+      <svg
+        class="w-3.5 h-3.5 text-[#22959E] transition-transform duration-500 group-hover:-rotate-180"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>Replay</span>
+    </button>
+  </div>
+
+  <script>
+    /**
+     * SIMULATE X (ELECTRICAL) — "3D Magnetic Levitation & Quantum Phase-Lock Convergence"
+     * ------------------------------------------------------------------------------------
+     * Stage 1 (0.0s – 0.9s): Electromagnetic field rings contract in 3D perspective while
+     *                        glowing cyan & amber-gold quantum charge particles spiral
+     *                        inward along curved magnetic flux lines toward the center.
+     * Stage 2 (0.5s – 1.7s): Scattered 3D crystalline triangular facet shards levitate and
+     *                        magnetically snap together into the locked X emblem, emitting
+     *                        a crisp magnetic phase-lock shockwave ripple upon assembly.
+     * Stage 3 (1.5s – 2.2s): The 4 central diamond capacitor nodes charge in sequence
+     *                        (top -> right -> bottom -> left), triggering a bright cyan
+     *                        discharge across the heartbeat waveform (—/\/—) and energizing
+     *                        the internal geometric wireframe veins out to the 4 X tips.
+     * Stage 4 (2.0s – 3.0s+): Mechanical 3D split-flap flip reveal for "SIMULATE X" followed
+     *                         by "(ELECTRICAL)", entering a live interactive idle state
+     *                         with pointer 3D parallax, facet shimmer, and periodic pulses.
+     */
+
+    (function () {
+      const canvas = document.getElementById('quantumCanvas');
+      const ctx = canvas.getContext('2d');
+      const splashStage = document.getElementById('splashStage');
+      const emblemWrapper = document.getElementById('emblemWrapper');
+      const replayBtn = document.getElementById('replayBtn');
+
+      // Stage 1 & 2 Field Elements
+      const magRings = [
+        document.getElementById('magRing1'),
+        document.getElementById('magRing2'),
+        document.getElementById('magRing3')
+      ];
+      const phaseShockwave = document.getElementById('phaseShockwave');
+
+      // SVG Elements
+      const shardFacets = Array.from(document.querySelectorAll('.shard-facet'));
+      const coreHalo = document.getElementById('coreHalo');
+      const veinTraces = Array.from(document.querySelectorAll('.vein-trace'));
+      const waveGlowTrace = document.getElementById('waveGlowTrace');
+      const waveMainTrace = document.getElementById('waveMainTrace');
+
+      // Sequential Capacitor Nodes (Top, Right, Bottom, Left + 4 Corners)
+      const cardinalCaps = [
+        document.getElementById('capTop'),
+        document.getElementById('capRight'),
+        document.getElementById('capBottom'),
+        document.getElementById('capLeft')
+      ];
+      const cornerCaps = [
+        document.getElementById('cornerTL'),
+        document.getElementById('cornerTR'),
+        document.getElementById('cornerBR'),
+        document.getElementById('cornerBL')
+      ];
+
+      // Typography Elements
+      const brandFlapTitle = document.getElementById('brandFlapTitle');
+      const brandFlapSubtitle = document.getElementById('brandFlapSubtitle');
+
+      // Build individual 3D mechanical split-flap characters for "SIMULATE X"
+      const TITLE_TEXT = 'SIMULATE X';
+      const flapChars = [];
+      TITLE_TEXT.split('').forEach((char) => {
+        const span = document.createElement('span');
+        span.className = 'flap-char';
+        span.innerHTML = char === ' ' ? '&nbsp;' : char;
+        brandFlapTitle.appendChild(span);
+        flapChars.push(span);
+      });
+
+      let timers = [];
+      let spiralCharges = [];
+      let magneticSparks = [];
+      let idleFluxParticles = [];
+      let width = 0;
+      let height = 0;
+      let isIdleLive = false;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Get live screen center of the X emblem
+      function getEmblemCenter() {
+        const rect = emblemWrapper.getBoundingClientRect();
+        return {
+          x: rect.left + rect.width * 0.5,
+          y: rect.top + rect.height * 0.436
+        };
+      }
+
+      // Stage 1: Spawn quantum charge particles orbiting and spiraling inward along magnetic flux lines
+      function spawnQuantumSpiral(count = 54) {
+        spiralCharges = [];
+        const maxRadius = Math.max(width, height) * 0.48;
+        const palette = ['#22959E', '#41B8B9', '#6BD0CE', '#C59A4B', '#1E4D82'];
+
+        for (let i = 0; i < count; i++) {
+          const startAngle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+          const startRadius = maxRadius * (0.55 + Math.random() * 0.55);
+          spiralCharges.push({
+            angle: startAngle,
+            radius: startRadius,
+            angularVel: (i % 2 === 0 ? 1 : -1) * (0.042 + Math.random() * 0.025),
+            radialPull: 0.942 + Math.random() * 0.018,
+            size: 1.4 + Math.random() * 2.1,
+            color: palette[i % palette.length],
+            alpha: 0,
+            trail: []
+          });
+        }
+      }
+
+      // Emit crisp phase-lock sparks when facets or capacitor nodes lock in
+      function emitLockSparks(cx, cy, count = 20) {
+        const colors = ['#41B8B9', '#6BD0CE', '#FFFFFF', '#C59A4B'];
+        for (let i = 0; i < count; i++) {
+          const angle = (i / count) * Math.PI * 2 + Math.random() * 0.3;
+          const speed = 1.6 + Math.random() * 4.2;
+          magneticSparks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 1.1 + Math.random() * 1.8,
+            alpha: 1,
+            decay: 0.024 + Math.random() * 0.02,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      // Stage 4: Subtle ambient magnetic flux particles drifting smoothly
+      function initIdleFlux() {
+        idleFluxParticles = [];
+        const colors = ['#22959E', '#41B8B9', '#C59A4B', '#173766'];
+        for (let i = 0; i < 24; i++) {
+          idleFluxParticles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.2,
+            vy: -0.1 - Math.random() * 0.22,
+            r: 1.0 + Math.random() * 1.5,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.016 + Math.random() * 0.02,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      initIdleFlux();
+
+      // 60fps Canvas Render Loop
+      function renderLoop() {
+        ctx.clearRect(0, 0, width, height);
+        const center = getEmblemCenter();
+
+        // 1. Stage 1: Spiral Quantum Charge Particles with Curved Flux Trails
+        for (let i = spiralCharges.length - 1; i >= 0; i--) {
+          const p = spiralCharges[i];
+          p.angle += p.angularVel;
+          p.radius *= p.radialPull;
+          p.alpha = Math.min(0.92, p.alpha + 0.06);
+
+          // Elliptical perspective compression matching the 3D magnetic field rings
+          const px = center.x + Math.cos(p.angle) * p.radius;
+          const py = center.y + Math.sin(p.angle) * p.radius * 0.62;
+
+          p.trail.push({ x: px, y: py });
+          if (p.trail.length > 9) p.trail.shift();
+
+          if (p.trail.length > 1) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(p.trail[0].x, p.trail[0].y);
+            for (let t = 1; t < p.trail.length; t++) {
+              ctx.lineTo(p.trail[t].x, p.trail[t].y);
+            }
+            ctx.strokeStyle = p.color;
+            ctx.globalAlpha = p.alpha * 0.42;
+            ctx.lineWidth = p.size * 0.9;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(px, py, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          if (p.radius < 12) {
+            spiralCharges.splice(i, 1);
+          }
+        }
+
+        // 2. Magnetic Lock Sparks
+        for (let i = magneticSparks.length - 1; i >= 0; i--) {
+          const s = magneticSparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vx *= 0.94;
+          s.vy *= 0.94;
+          s.alpha -= s.decay;
+
+          if (s.alpha <= 0) {
+            magneticSparks.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, s.alpha);
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 3. Stage 4: Subtle Ambient Flux Motes
+        if (isIdleLive) {
+          for (let i = 0; i < idleFluxParticles.length; i++) {
+            const m = idleFluxParticles[i];
+            m.x += m.vx;
+            m.y += m.vy;
+            m.phase += m.speed;
+
+            if (m.y < -12) m.y = height + 12;
+            if (m.x < -12) m.x = width + 12;
+            if (m.x > width + 12) m.x = -12;
+
+            const alpha = 0.14 + 0.22 * (0.5 + 0.5 * Math.sin(m.phase));
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = m.color;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(renderLoop);
+      }
+
+      function schedule(fn, delay) {
+        const id = setTimeout(fn, delay);
+        timers.push(id);
+        return id;
+      }
+
+      function clearAllTimers() {
+        timers.forEach(id => clearTimeout(id));
+        timers = [];
+      }
+
+      // Reset all layers cleanly
+      function resetAnimation() {
+        clearAllTimers();
+        isIdleLive = false;
+        spiralCharges = [];
+        magneticSparks = [];
+
+        splashStage.classList.remove('idle-live');
+
+        // Stage 1 reset
+        magRings.forEach(ring => ring.classList.remove('contracted', 'dissolved'));
+        phaseShockwave.classList.remove('pulse');
+        void phaseShockwave.offsetWidth;
+
+        // Stage 2 reset
+        shardFacets.forEach(shard => shard.classList.remove('locked'));
+        coreHalo.classList.remove('active');
+
+        // Stage 3 reset
+        cardinalCaps.forEach(node => node.classList.remove('charged'));
+        cornerCaps.forEach(node => node.classList.remove('charged'));
+        veinTraces.forEach(vein => vein.classList.remove('energized'));
+        waveGlowTrace.classList.remove('discharged');
+        waveMainTrace.classList.remove('discharged');
+
+        // Stage 4 reset
+        flapChars.forEach(ch => ch.classList.remove('slotted'));
+        brandFlapSubtitle.classList.remove('slotted');
+      }
+
+      // Execute the 4-Stage "3D Magnetic Levitation & Quantum Phase-Lock Convergence"
+      function playChoreography() {
+        resetAnimation();
+
+        // =====================================================================
+        // STAGE 1 — Electromagnetic Field & Orbital Particle Swirl (0.0s – 0.9s)
+        // =====================================================================
+        schedule(() => {
+          spawnQuantumSpiral(56);
+          magRings.forEach((ring, idx) => {
+            schedule(() => ring.classList.add('contracted'), idx * 90);
+          });
+        }, 30);
+
+        // =====================================================================
+        // STAGE 2 — 3D Facet Shards Fly-In & Magnetic Snap (0.5s – 1.7s)
+        // =====================================================================
+        schedule(() => {
+          // Pull shards in from outer wings -> inner folds -> center core diamond
+          shardFacets.forEach((shard, idx) => {
+            const ringLevel = parseInt(shard.getAttribute('data-ring') || '1', 10);
+            const ringOrder = ringLevel === 2 ? 0 : ringLevel === 1 ? 150 : 280;
+            schedule(() => {
+              shard.classList.add('locked');
+            }, ringOrder + (idx % 6) * 26);
+          });
+        }, 520);
+
+        // Magnetic Phase-Lock Shockwave upon full facet convergence (~1.42s)
+        schedule(() => {
+          const center = getEmblemCenter();
+          phaseShockwave.style.left = `${center.x - 90}px`;
+          phaseShockwave.style.top = `${center.y - 90}px`;
+          phaseShockwave.classList.add('pulse');
+          emitLockSparks(center.x, center.y, 26);
+          coreHalo.classList.add('active');
+
+          // Dissolve outer magnetic field rings cleanly
+          magRings.forEach(ring => ring.classList.add('dissolved'));
+        }, 1420);
+
+        // =====================================================================
+        // STAGE 3 — Central Capacitor Charge & Waveform Discharge (1.5s – 2.2s)
+        // =====================================================================
+        // Sequential charging of the 4 central diamond nodes: Top -> Right -> Bottom -> Left
+        schedule(() => {
+          cardinalCaps.forEach((node, idx) => {
+            schedule(() => {
+              node.classList.add('charged');
+            }, idx * 75);
+          });
+
+          // Charge the 4 corner circuit nodes simultaneously with the diamond cycle
+          cornerCaps.forEach((node, idx) => {
+            schedule(() => {
+              node.classList.add('charged');
+            }, 60 + idx * 65);
+          });
+        }, 1500);
+
+        // Bright cyan discharge across the central heartbeat waveform (—/\/—) & outward veins
+        schedule(() => {
+          waveGlowTrace.classList.add('discharged');
+          waveMainTrace.classList.add('discharged');
+
+          veinTraces.forEach((vein, idx) => {
+            const group = vein.getAttribute('data-vein');
+            const delay = group === 'inner' ? 0 : group === 'outer' ? 85 : 150;
+            schedule(() => {
+              vein.classList.add('energized');
+            }, delay + idx * 14);
+          });
+        }, 1780);
+
+        // =====================================================================
+        // STAGE 4 — Mechanical Flip/Slot-In Typography & Live Idle (2.0s – 3.0s+)
+        // =====================================================================
+        schedule(() => {
+          flapChars.forEach((charEl, idx) => {
+            schedule(() => {
+              charEl.classList.add('slotted');
+            }, idx * 42);
+          });
+        }, 2020);
+
+        schedule(() => {
+          brandFlapSubtitle.classList.add('slotted');
+        }, 2380);
+
+        schedule(() => {
+          isIdleLive = true;
+          splashStage.classList.add('idle-live');
+        }, 2950);
+      }
+
+      // Smooth Interactive Pointer-Driven 3D Parallax Tilt
+      function handlePointerTilt(e) {
+        if (!isIdleLive) return;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const nx = (clientX / width - 0.5) * 2;
+        const ny = (clientY / height - 0.5) * 2;
+
+        emblemWrapper.style.transform = `perspective(1000px) rotateY(${nx * 6.5}deg) rotateX(${-ny * 6.5}deg)`;
+      }
+
+      function resetPointerTilt() {
+        emblemWrapper.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+      }
+
+      window.addEventListener('mousemove', handlePointerTilt, { passive: true });
+      window.addEventListener('touchmove', handlePointerTilt, { passive: true });
+      window.addEventListener('mouseleave', resetPointerTilt);
+
+      function triggerReplay() {
+        resetPointerTilt();
+        playChoreography();
+      }
+
+      replayBtn.addEventListener('click', triggerReplay);
+      emblemWrapper.addEventListener('click', triggerReplay);
+      emblemWrapper.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerReplay();
+        }
+      });
+
+      window.addEventListener('load', () => {
+        requestAnimationFrame(renderLoop);
+        playChoreography();
+      });
+    })();
+  </script>
+</body>
+</html>

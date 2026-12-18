@@ -29,3 +29,9 @@ They do not show that a 3D model resembles real equipment, that a statement or e
 - 320 px: all 49 pages pass after fixes. 390 px: all pages crawled; only `transformer-explorer.html` failed (fixed). 768 px and 1280 px: all 49 pages pass.
 - Not run: 1920 px, 2560 px, full CI run on GitHub, touch or end-to-end journeys.
 - Environment note: three heavy pages did not finish loading within 60 s at 390 px on a single-core software-rendered sandbox (see `PROJECT_AUDIT.md`).
+
+## Contrast (both themes)
+
+`node tests/contrast.mjs --theme light|dark [--pages a.html,b.html] [--viewport 390x844] [--show 5]` measures every visible text element against its effective background (WCAG 4.5:1, 3:1 for large text). Text over images, canvases and text with a gradient fill cannot be measured and is reported as "unmeasured", not as a pass.
+
+Result on 2026-12-14 at 390 px wide, all 49 pages: light 14 low-contrast of about 3,350 measured; dark 16 of about 3,400 (before the dim-grey fix; not re-run after it). The remaining ones are listed by the tool.

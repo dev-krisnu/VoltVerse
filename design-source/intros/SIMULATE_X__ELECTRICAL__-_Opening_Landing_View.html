@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMULATE X (ELECTRICAL) | Next-Gen Electrical & Power System Simulation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp engineering icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0B1324',
+                            slate: '#111C33',
+                            cyan: '#38BDF8',
+                            teal: '#2DD4BF',
+                            gold: '#D97706',
+                            paper: '#F4F3EF',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom animations for SVG Logo Assembly & Electrical Waveforms */
+        @keyframes facetAssemble {
+            0% {
+                opacity: 0;
+                transform: scale(0.85) translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes drawWireframe {
+            0% {
+                stroke-dashoffset: 400;
+                opacity: 0;
+            }
+            40% {
+                opacity: 1;
+            }
+            100% {
+                stroke-dashoffset: 0;
+                opacity: 0.85;
+            }
+        }
+
+        @keyframes pulseFlow {
+            0% {
+                stroke-dashoffset: 600;
+            }
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes nodeGlow {
+            0%, 100% {
+                r: 3.5;
+                opacity: 0.75;
+            }
+            50% {
+                r: 5.5;
+                opacity: 1;
+            }
+        }
+
+        .logo-facet {
+            transform-origin: center;
+            opacity: 0;
+        }
+
+        .animate-intro .logo-facet {
+            animation: facetAssemble 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .logo-wireframe {
+            stroke-dasharray: 400;
+            stroke-dashoffset: 400;
+        }
+
+        .animate-intro .logo-wireframe {
+            animation: drawWireframe 1.2s ease-out 0.45s forwards;
+        }
+
+        .logo-pulse-wave {
+            stroke-dasharray: 600;
+            stroke-dashoffset: 0;
+            animation: pulseFlow 2.6s linear infinite;
+        }
+
+        .logo-node {
+            animation: nodeGlow 2.4s ease-in-out infinite;
+        }
+
+        /* Glassmorphism utilities */
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(56, 189, 248, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-[#F4F3EF] text-slate-900 dark:bg-[#070D19] dark:text-slate-100 transition-colors duration-500 antialiased overflow-x-hidden selection:bg-cyan-500/30 selection:text-cyan-300">
+
+    <!-- Interactive Background Canvas (Grid lines, floating nodes, mouse energy field) -->
+    <canvas id="bg-circuit-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- ===================================================================== -->
+    <!-- 1. ANIMATED SPLASH SCREEN / OPENING LOGO REVEAL OVERLAY               -->
+    <!-- ===================================================================== -->
+    <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F4F3EF] dark:bg-[#060B16] transition-all duration-1000 ease-in-out">
+        <!-- Subtle Radial Glow behind Logo -->
+        <div class="absolute w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] rounded-full bg-cyan-500/15 dark:bg-cyan-400/10 blur-3xl pointer-events-none animate-pulse-slow"></div>
+
+        <!-- Centerpiece Animated Logo Container -->
+        <div id="intro-logo-wrapper" class="relative flex flex-col items-center justify-center px-6">
+            <!-- Faithful Geometric Faceted Crystal 'X' SVG -->
+            <svg id="intro-svg-logo" viewBox="0 0 400 360" class="w-60 h-56 sm:w-72 sm:h-64 md:w-80 md:h-72 drop-shadow-2xl overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Deep Navy & Cobalt Gradients -->
+                    <linearGradient id="grad-navy-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#172A56"/>
+                        <stop offset="100%" stop-color="#25548F"/>
+                    </linearGradient>
+                    <linearGradient id="grad-teal-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1E6091"/>
+                        <stop offset="100%" stop-color="#2A9D8F"/>
+                    </linearGradient>
+                    <!-- Amber-Gold Accent Facet (Left & Right Inner Flanks) -->
+                    <linearGradient id="grad-amber-left" x1="0%" y1="20%" x2="100%" y2="80%">
+                        <stop offset="0%" stop-color="#D49B4B"/>
+                        <stop offset="55%" stop-color="#4A7C88"/>
+                        <stop offset="100%" stop-color="#1D3557"/>
+                    </linearGradient>
+                    <linearGradient id="grad-amber-right" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#E09F3E"/>
+                        <stop offset="50%" stop-color="#458B8E"/>
+                        <stop offset="100%" stop-color="#2EC4B6"/>
+                    </linearGradient>
+                    <!-- Cyan & Turquoise Gradients -->
+                    <linearGradient id="grad-cyan-tr" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#38D9D6"/>
+                        <stop offset="60%" stop-color="#2892B0"/>
+                        <stop offset="100%" stop-color="#1A4B7C"/>
+                    </linearGradient>
+                    <linearGradient id="grad-deep-bl" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#132247"/>
+                        <stop offset="65%" stop-color="#1F568D"/>
+                        <stop offset="100%" stop-color="#2892B0"/>
+                    </linearGradient>
+                    <linearGradient id="grad-center-core" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#16325C"/>
+                        <stop offset="50%" stop-color="#1F6E9C"/>
+                        <stop offset="100%" stop-color="#14365D"/>
+                    </linearGradient>
+
+                    <!-- Luminous Glow Filter for Oscilloscope Wave & Nodes -->
+                    <filter id="cyan-glow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- TOP-LEFT ARM FACETS -->
+                <g class="logo-arm-tl">
+                    <!-- Outer Dark Navy Facet -->
+                    <polygon points="88,45 148,45 142,92" fill="url(#grad-navy-tl)" class="logo-facet" style="animation-delay: 0.05s;"/>
+                    <!-- Upper Inner Teal-Blue Facet -->
+                    <polygon points="148,45 200,122 142,92" fill="url(#grad-teal-tl)" class="logo-facet" style="animation-delay: 0.12s;"/>
+                    <!-- Mid-Left Warm Amber-Gold Facet -->
+                    <polygon points="88,45 142,92 162,175" fill="url(#grad-amber-left)" class="logo-facet" style="animation-delay: 0.18s;"/>
+                    <!-- Inner Core Bridge Facet -->
+                    <polygon points="142,92 200,122 162,175" fill="#1B4370" class="logo-facet" style="animation-delay: 0.24s;"/>
+                </g>
+
+                <!-- TOP-RIGHT ARM FACETS -->
+                <g class="logo-arm-tr">
+                    <!-- Top-Right Bright Turquoise Facet -->
+                    <polygon points="252,45 312,45 258,92" fill="#46D6D2" class="logo-facet" style="animation-delay: 0.10s;"/>
+                    <!-- Upper-Inner Light Cyan Facet -->
+                    <polygon points="252,45 258,92 200,122" fill="#67C7D4" class="logo-facet" style="animation-delay: 0.16s;"/>
+                    <!-- Outer-Right Deep Blue/Teal Facet -->
+                    <polygon points="312,45 238,175 258,92" fill="url(#grad-cyan-tr)" class="logo-facet" style="animation-delay: 0.22s;"/>
+                    <!-- Inner-Right Crystal Facet -->
+                    <polygon points="258,92 238,175 200,122" fill="#2A7B9B" class="logo-facet" style="animation-delay: 0.28s;"/>
+                </g>
+
+                <!-- BOTTOM-LEFT ARM FACETS -->
+                <g class="logo-arm-bl">
+                    <!-- Upper-Outer Teal Facet -->
+                    <polygon points="162,175 142,258 88,305" fill="#28949E" class="logo-facet" style="animation-delay: 0.20s;"/>
+                    <!-- Inner-Left Deep Cobalt Facet -->
+                    <polygon points="162,175 200,228 142,258" fill="#1E5B94" class="logo-facet" style="animation-delay: 0.26s;"/>
+                    <!-- Bottom-Outer Deep Navy Facet -->
+                    <polygon points="88,305 142,258 148,305" fill="url(#grad-deep-bl)" class="logo-facet" style="animation-delay: 0.32s;"/>
+                    <!-- Bottom-Inner Steel Blue Facet -->
+                    <polygon points="142,258 200,228 148,305" fill="#26649E" class="logo-facet" style="animation-delay: 0.38s;"/>
+                </g>
+
+                <!-- BOTTOM-RIGHT ARM FACETS -->
+                <g class="logo-arm-br">
+                    <!-- Upper-Outer Amber-Gold to Teal Facet -->
+                    <polygon points="238,175 312,305 258,258" fill="url(#grad-amber-right)" class="logo-facet" style="animation-delay: 0.24s;"/>
+                    <!-- Inner-Right Deep Navy Facet -->
+                    <polygon points="238,175 258,258 200,228" fill="#163560" class="logo-facet" style="animation-delay: 0.30s;"/>
+                    <!-- Bottom-Inner Teal Facet -->
+                    <polygon points="200,228 258,258 252,305" fill="#247BA0" class="logo-facet" style="animation-delay: 0.36s;"/>
+                    <!-- Bottom-Outer Vibrant Turquoise Facet -->
+                    <polygon points="258,258 312,305 252,305" fill="#35B8B8" class="logo-facet" style="animation-delay: 0.42s;"/>
+                </g>
+
+                <!-- CENTER DIAMOND CORE -->
+                <polygon points="200,122 238,175 200,228 162,175" fill="url(#grad-center-core)" class="logo-facet" style="animation-delay: 0.35s;"/>
+
+                <!-- INTERNAL LUMINOUS WIREFRAME CIRCUIT LINES -->
+                <g stroke="#A5F3FC" stroke-width="1.3" fill="none" opacity="0.85" filter="url(#cyan-glow)">
+                    <!-- Arm Spine Ridge Lines -->
+                    <polyline points="96,52 142,92 162,175" class="logo-wireframe"/>
+                    <polyline points="304,52 258,92 238,175" class="logo-wireframe"/>
+                    <polyline points="96,298 142,258 162,175" class="logo-wireframe"/>
+                    <polyline points="304,298 258,258 238,175" class="logo-wireframe"/>
+
+                    <!-- Central Geometric Lattice Box & Diamond -->
+                    <polygon points="178,153 222,153 222,197 178,197" class="logo-wireframe" stroke-width="1.2"/>
+                    <polygon points="200,122 238,175 200,228 162,175" class="logo-wireframe" stroke-width="1.1"/>
+                    <line x1="142" y1="92" x2="178" y2="153" class="logo-wireframe" stroke-width="0.9"/>
+                    <line x1="258" y1="92" x2="222" y2="153" class="logo-wireframe" stroke-width="0.9"/>
+                    <line x1="142" y1="258" x2="178" y2="197" class="logo-wireframe" stroke-width="0.9"/>
+                    <line x1="258" y1="258" x2="222" y2="197" class="logo-wireframe" stroke-width="0.9"/>
+                </g>
+
+                <!-- GLOWING CIRCUIT NODES -->
+                <g fill="#CFFAFE" filter="url(#cyan-glow)">
+                    <circle cx="178" cy="153" r="3.5" class="logo-node" style="animation-delay: 0.1s;"/>
+                    <circle cx="222" cy="153" r="3.5" class="logo-node" style="animation-delay: 0.4s;"/>
+                    <circle cx="222" cy="197" r="3.5" class="logo-node" style="animation-delay: 0.7s;"/>
+                    <circle cx="178" cy="197" r="3.5" class="logo-node" style="animation-delay: 1.0s;"/>
+                    <circle cx="142" cy="92" r="2.5" opacity="0.8"/>
+                    <circle cx="258" cy="92" r="2.5" opacity="0.8"/>
+                    <circle cx="142" cy="258" r="2.5" opacity="0.8"/>
+                    <circle cx="258" cy="258" r="2.5" opacity="0.8"/>
+                </g>
+
+                <!-- CENTRAL ELECTRICAL OSCILLOSCOPE PULSE WAVEFORM -->
+                <g filter="url(#cyan-glow)">
+                    <!-- Subtle background trace -->
+                    <polyline points="162,175 186,175 200,145 200,205 214,175 238,175"
+                              fill="none" stroke="#22D3EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+                    <!-- Crisp Animated Electrical Pulse -->
+                    <polyline points="162,175 186,175 200,145 200,205 214,175 238,175"
+                              fill="none" stroke="#ECFEFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="logo-pulse-wave"/>
+                </g>
+            </svg>
+
+            <!-- Brand Typography matching 1000087969.png -->
+            <div id="intro-typography" class="mt-2 text-center opacity-0 translate-y-4 transition-all duration-700">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[0.22em] text-slate-900 dark:text-white uppercase">
+                    SIMULATE X
+                </h1>
+                <p class="mt-2 text-xs sm:text-sm md:text-base font-medium tracking-[0.28em] text-slate-600 dark:text-cyan-300/90 uppercase">
+                    (ELECTRICAL)
+                </p>
+            </div>
+
+            <!-- Initialization Telemetry Bar -->
+            <div class="mt-8 w-64 sm:w-80">
+                <div class="flex justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-1.5">
+                    <span id="intro-status-text">INITIALIZING SPICE SOLVER...</span>
+                    <span id="intro-percent">0%</span>
+                </div>
+                <div class="w-full h-1 bg-slate-300/70 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="intro-progress-bar" class="h-full w-0 bg-gradient-to-r from-blue-600 via-cyan-400 to-teal-400 rounded-full transition-all duration-150"></div>
+                </div>
+            </div>
+
+            <!-- Skip Intro Button -->
+            <button id="skip-intro-btn" class="mt-6 px-4 py-1.5 text-xs font-mono tracking-wider uppercase text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-cyan-300 border border-slate-300/60 dark:border-slate-700/80 rounded-full transition-colors">
+                Skip Intro <i class="fa-solid fa-forward-step ml-1.5 text-[10px]"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. MAIN HERO LANDING VIEW                                             -->
+    <!-- ===================================================================== -->
+    <div id="main-app" class="relative z-10 min-h-screen flex flex-col justify-between opacity-0 transition-opacity duration-1000">
+
+        <!-- NAVIGATION HEADER -->
+        <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-[#F4F3EF]/85 dark:bg-[#070D19]/80 glass-panel">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+                <!-- Compact SIMULATE X Mark -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-cyan-500/30 flex items-center justify-center shadow-sm group-hover:border-cyan-400 transition-colors">
+                        <!-- Mini SVG Mark -->
+                        <svg viewBox="80 35 240 280" class="w-6 h-6 sm:w-7 sm:h-7">
+                            <polygon points="88,45 148,45 200,122 162,175" fill="#1E6091"/>
+                            <polygon points="252,45 312,45 238,175 200,122" fill="#38D9D6"/>
+                            <polygon points="88,305 162,175 200,228 148,305" fill="#1F568D"/>
+                            <polygon points="238,175 312,305 252,305 200,228" fill="#2A9D8F"/>
+                            <polyline points="155,175 186,175 200,145 200,205 214,175 245,175" fill="none" stroke="#ECFEFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-sm sm:text-base tracking-[0.18em] text-slate-900 dark:text-white leading-none">SIMULATE X</span>
+                        <span class="text-[10px] font-mono tracking-[0.24em] text-cyan-700 dark:text-cyan-400 mt-0.5">(ELECTRICAL)</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#simulations" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Simulations</a>
+                    <a href="#circuit-lab" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Circuit Lab</a>
+                    <a href="#power-systems" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Power Systems</a>
+                    <a href="#documentation" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Documentation</a>
+                </nav>
+
+                <!-- Action Controls: Replay Intro, Theme Toggle, Launch CTA -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Replay Intro Button -->
+                    <button id="replay-intro-btn" title="Replay Opening Logo Reveal" class="p-2.5 sm:px-3 sm:py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800/80 border border-slate-300/70 dark:border-slate-700/80 flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-rotate-left text-cyan-600 dark:text-cyan-400"></i>
+                        <span class="hidden lg:inline">Replay Intro</span>
+                    </button>
+
+                    <!-- Dark / Light Mode Toggle -->
+                    <button id="theme-toggle-btn" aria-label="Toggle Color Theme" class="p-2.5 rounded-xl text-slate-700 dark:text-amber-300 bg-white/80 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-700 border border-slate-300/70 dark:border-slate-700 transition-all shadow-sm">
+                        <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+                    </button>
+
+                    <!-- Launch Simulator CTA -->
+                    <button id="launch-sim-btn" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600 hover:from-blue-500 hover:via-cyan-500 hover:to-teal-500 shadow-lg shadow-cyan-500/20 active:scale-[0.98] transition-all flex items-center gap-2">
+                        <span>Launch Simulator</span>
+                        <i class="fa-solid fa-bolt text-amber-200 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN HERO SECTION -->
+        <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- LEFT COLUMN: Hero Copy & Quick-Launch Presets (7 Cols) -->
+                <div class="lg:col-span-7 flex flex-col items-start text-left">
+                    <!-- Version / Engine Status Pill -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-800 dark:text-cyan-300 text-xs font-mono mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
+                        </span>
+                        <span>TRANSIENT & HARMONIC ENGINE v4.2 READY</span>
+                    </div>
+
+                    <!-- Headline -->
+                    <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                        Next-Generation <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-400">
+                            Electrical & Power
+                        </span> <br>
+                        System Simulation
+                    </h2>
+
+                    <!-- Subtitle -->
+                    <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300/90 max-w-2xl leading-relaxed">
+                        Model complex multi-phase power grids, high-frequency switching converters, and nonlinear transient circuits in real time with sub-microsecond numerical precision.
+                    </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="mt-8 flex flex-wrap items-center gap-4 w-full sm:w-auto">
+                        <button id="hero-start-btn" class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-slate-900 dark:bg-cyan-500 dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-cyan-400 shadow-xl shadow-cyan-500/15 transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-play text-xs"></i>
+                            <span>Open Interactive Workspace</span>
+                        </button>
+                        <button id="hero-schematic-btn" class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-800 dark:text-slate-200 bg-white/80 dark:bg-slate-900/70 hover:bg-white dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-diagram-project text-cyan-600 dark:text-cyan-400"></i>
+                            <span>Browse Reference Topologies</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick-Launch Simulation Presets -->
+                    <div class="mt-10 w-full">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Quick-Load Simulation Presets (Click to Preview Waveform)
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- Preset 1 -->
+                            <button data-preset="three-phase" class="preset-card active-preset text-left p-3.5 rounded-xl border border-cyan-500/60 bg-cyan-500/10 dark:bg-cyan-950/40 transition-all hover:border-cyan-400">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-mono font-semibold text-cyan-700 dark:text-cyan-300">50/60 Hz AC</span>
+                                    <i class="fa-solid fa-wave-square text-cyan-500 text-xs"></i>
+                                </div>
+                                <div class="font-semibold text-sm text-slate-900 dark:text-white">3-Phase AC Grid</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Balanced 400V RMS L-L</div>
+                            </button>
+
+                            <!-- Preset 2 -->
+                            <button data-preset="rlc-transient" class="preset-card text-left p-3.5 rounded-xl border border-slate-300/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/50 transition-all hover:border-cyan-400">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-mono font-semibold text-teal-600 dark:text-teal-400">STEP PULSE</span>
+                                    <i class="fa-solid fa-bolt-lightning text-teal-500 text-xs"></i>
+                                </div>
+                                <div class="font-semibold text-sm text-slate-900 dark:text-white">RLC Transient</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Underdamped Ringing</div>
+                            </button>
+
+                            <!-- Preset 3 -->
+                            <button data-preset="pwm-inverter" class="preset-card text-left p-3.5 rounded-xl border border-slate-300/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/50 transition-all hover:border-cyan-400">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-mono font-semibold text-amber-600 dark:text-amber-400">20 kHz PWM</span>
+                                    <i class="fa-solid fa-microchip text-amber-500 text-xs"></i>
+                                </div>
+                                <div class="font-semibold text-sm text-slate-900 dark:text-white">Power Inverter</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">SPWM H-Bridge Stage</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Hero Crystal Logo & Live Mini-Oscilloscope Card (5 Cols) -->
+                <div class="lg:col-span-5 flex flex-col items-center gap-6">
+
+                    <!-- Brand Emblem Card with Hover 3D Tilt & Pulse -->
+                    <div id="hero-logo-card" class="w-full rounded-2xl border border-slate-300/80 dark:border-slate-800/90 bg-white/80 dark:bg-[#0B1324]/85 glass-panel p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden shadow-xl">
+                        <!-- Subtle Corner Engineering Crosshairs -->
+                        <span class="absolute top-3 left-3 text-[10px] font-mono text-slate-400 dark:text-slate-600">+ NODE_01</span>
+                        <span class="absolute top-3 right-3 text-[10px] font-mono text-slate-400 dark:text-slate-600">Z = 50.0Ω +</span>
+
+                        <!-- Hero Crystal 'X' SVG -->
+                        <svg viewBox="0 0 400 350" class="w-48 h-44 sm:w-56 sm:h-52 animate-float drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Top-Left Arm -->
+                            <polygon points="88,45 148,45 142,92" fill="url(#grad-navy-tl)"/>
+                            <polygon points="148,45 200,122 142,92" fill="url(#grad-teal-tl)"/>
+                            <polygon points="88,45 142,92 162,175" fill="url(#grad-amber-left)"/>
+                            <polygon points="142,92 200,122 162,175" fill="#1B4370"/>
+                            <!-- Top-Right Arm -->
+                            <polygon points="252,45 312,45 258,92" fill="#46D6D2"/>
+                            <polygon points="252,45 258,92 200,122" fill="#67C7D4"/>
+                            <polygon points="312,45 238,175 258,92" fill="url(#grad-cyan-tr)"/>
+                            <polygon points="258,92 238,175 200,122" fill="#2A7B9B"/>
+                            <!-- Bottom-Left Arm -->
+                            <polygon points="162,175 142,258 88,305" fill="#28949E"/>
+                            <polygon points="162,175 200,228 142,258" fill="#1E5B94"/>
+                            <polygon points="88,305 142,258 148,305" fill="url(#grad-deep-bl)"/>
+                            <polygon points="142,258 200,228 148,305" fill="#26649E"/>
+                            <!-- Bottom-Right Arm -->
+                            <polygon points="238,175 312,305 258,258" fill="url(#grad-amber-right)"/>
+                            <polygon points="238,175 258,258 200,228" fill="#163560"/>
+                            <polygon points="200,228 258,258 252,305" fill="#247BA0"/>
+                            <polygon points="258,258 312,305 252,305" fill="#35B8B8"/>
+                            <!-- Center Diamond -->
+                            <polygon points="200,122 238,175 200,228 162,175" fill="url(#grad-center-core)"/>
+
+                            <!-- Luminous Wireframe -->
+                            <g stroke="#A5F3FC" stroke-width="1.3" fill="none" opacity="0.85" filter="url(#cyan-glow)">
+                                <polyline points="96,52 142,92 162,175"/>
+                                <polyline points="304,52 258,92 238,175"/>
+                                <polyline points="96,298 142,258 162,175"/>
+                                <polyline points="304,298 258,258 238,175"/>
+                                <polygon points="178,153 222,153 222,197 178,197" stroke-width="1.2"/>
+                                <polygon points="200,122 238,175 200,228 162,175" stroke-width="1.1"/>
+                            </g>
+
+                            <!-- Glowing Nodes -->
+                            <g fill="#CFFAFE" filter="url(#cyan-glow)">
+                                <circle cx="178" cy="153" r="3.5" class="logo-node"/>
+                                <circle cx="222" cy="153" r="3.5" class="logo-node" style="animation-delay: 0.5s;"/>
+                                <circle cx="222" cy="197" r="3.5" class="logo-node" style="animation-delay: 1s;"/>
+                                <circle cx="178" cy="197" r="3.5" class="logo-node" style="animation-delay: 1.5s;"/>
+                            </g>
+
+                            <!-- Live Pulse Waveform -->
+                            <g filter="url(#cyan-glow)">
+                                <polyline points="162,175 186,175 200,145 200,205 214,175 238,175"
+                                          fill="none" stroke="#ECFEFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" class="logo-pulse-wave"/>
+                            </g>
+                        </svg>
+
+                        <div class="text-center mt-1">
+                            <div class="text-xl sm:text-2xl font-bold tracking-[0.22em] text-slate-900 dark:text-white">SIMULATE X</div>
+                            <div class="text-[11px] font-mono tracking-[0.26em] text-slate-500 dark:text-cyan-400 mt-0.5">(ELECTRICAL)</div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Live Mini-Oscilloscope Widget -->
+                    <div class="w-full rounded-2xl border border-slate-300/80 dark:border-slate-800 bg-slate-950 text-slate-100 p-4 shadow-2xl">
+                        <!-- Scope Top Bar -->
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span id="scope-title" class="text-xs font-mono font-semibold text-cyan-300">CH1-3: 3-PHASE AC GRID</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400">
+                                <span id="scope-freq">50.0 Hz</span>
+                                <span>|</span>
+                                <span id="scope-vrms" class="text-teal-400">400.0 Vrms</span>
+                            </div>
+                        </div>
+
+                        <!-- Responsive Oscilloscope Canvas -->
+                        <div class="relative w-full h-36 sm:h-40 rounded-xl bg-[#040812] border border-slate-800/90 overflow-hidden">
+                            <canvas id="oscilloscope-canvas" class="w-full h-full block"></canvas>
+                        </div>
+
+                        <!-- Interactive Scope Controls -->
+                        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                            <div class="flex items-center gap-2">
+                                <label for="freq-slider" class="text-slate-400 text-[11px]">FREQ/DAMP:</label>
+                                <input id="freq-slider" type="range" min="1" max="10" value="4" class="w-24 sm:w-28 accent-cyan-400 cursor-pointer">
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button id="scope-pause-btn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] transition-colors">
+                                    <i class="fa-solid fa-pause mr-1"></i>HOLD
+                                </button>
+                                <button id="scope-trigger-btn" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-[11px] transition-colors">
+                                    TRIG
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER / TELEMETRY STATUS BAR -->
+        <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-[#060B16]/80 glass-panel py-4">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+                <div class="flex items-center gap-4">
+                    <span>© 2026 SIMULATE X (ELECTRICAL)</span>
+                    <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+                    <span class="hidden sm:inline">IEEE-1547 & IEC-61850 COMPLIANT</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                        SOLVER: RK45 ADAPTIVE
+                    </span>
+                    <span>STEP: 100 ns</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Custom Notification Toast / Modal (Replaces alert()) -->
+    <div id="custom-toast" class="fixed bottom-6 right-6 z-50 max-w-sm transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="rounded-2xl border border-cyan-500/40 bg-slate-900/95 text-white p-4 shadow-2xl glass-panel flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-bolt text-cyan-400 text-sm"></i>
+            </div>
+            <div>
+                <h4 id="toast-title" class="text-sm font-semibold text-white">Simulation Environment</h4>
+                <p id="toast-message" class="text-xs text-slate-300 mt-1 leading-relaxed">Initializing circuit workspace...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE JAVASCRIPT ENGINE                                         -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* -----------------------------------------------------------------
+             * 1. SPLASH SCREEN / OPENING LOGO REVEAL SEQUENCE
+             * ----------------------------------------------------------------- */
+            const introOverlay = document.getElementById('intro-overlay');
+            const introSvg = document.getElementById('intro-svg-logo');
+            const introTypography = document.getElementById('intro-typography');
+            const introProgressBar = document.getElementById('intro-progress-bar');
+            const introPercent = document.getElementById('intro-percent');
+            const introStatusText = document.getElementById('intro-status-text');
+            const skipIntroBtn = document.getElementById('skip-intro-btn');
+            const replayIntroBtn = document.getElementById('replay-intro-btn');
+            const mainApp = document.getElementById('main-app');
+
+            let introInterval = null;
+            let introTimeout = null;
+
+            const statusSteps = [
+                { pct: 15, text: 'ASSEMBLING GEOMETRIC MESH...' },
+                { pct: 45, text: 'ILLUMINATING CIRCUIT NODES...' },
+                { pct: 75, text: 'CALIBRATING OSCILLOSCOPE PULSE...' },
+                { pct: 100, text: 'SIMULATE X ENGINE ONLINE' }
+            ];
+
+            function playIntroSequence() {
+                // Clear existing timers
+                clearInterval(introInterval);
+                clearTimeout(introTimeout);
+
+                // Reset Intro Overlay visibility
+                introOverlay.classList.remove('opacity-0', 'pointer-events-none', 'scale-105');
+                introOverlay.classList.add('opacity-100');
+                mainApp.classList.remove('opacity-100');
+                mainApp.classList.add('opacity-0');
+
+                // Reset SVG animation classes
+                introSvg.classList.remove('animate-intro');
+                void introSvg.offsetWidth; // Force DOM reflow
+                introSvg.classList.add('animate-intro');
+
+                // Reset Typography & Progress
+                introTypography.classList.add('opacity-0', 'translate-y-4');
+                introProgressBar.style.width = '0%';
+                introPercent.textContent = '0%';
+                introStatusText.textContent = 'INITIALIZING SPICE SOLVER...';
+
+                // Reveal Typography smoothly after facets assemble
+                setTimeout(() => {
+                    introTypography.classList.remove('opacity-0', 'translate-y-4');
+                }, 550);
+
+                // Animate progress bar from 0 to 100%
+                let progress = 0;
+                introInterval = setInterval(() => {
+                    progress += 2;
+                    if (progress > 100) progress = 100;
+
+                    introProgressBar.style.width = `${progress}%`;
+                    introPercent.textContent = `${progress}%`;
+
+                    const currentStep = statusSteps.find(s => progress <= s.pct);
+                    if (currentStep) {
+                        introStatusText.textContent = currentStep.text;
+                    }
+
+                    if (progress >= 100) {
+                        clearInterval(introInterval);
+                        introTimeout = setTimeout(finishIntroSequence, 550);
+                    }
+                }, 42);
+            }
+
+            function finishIntroSequence() {
+                clearInterval(introInterval);
+                clearTimeout(introTimeout);
+                introOverlay.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+                mainApp.classList.remove('opacity-0');
+                mainApp.classList.add('opacity-100');
+            }
+
+            skipIntroBtn.addEventListener('click', finishIntroSequence);
+            replayIntroBtn.addEventListener('click', playIntroSequence);
+
+            // Start intro automatically on load
+            playIntroSequence();
+
+
+            /* -----------------------------------------------------------------
+             * 2. DARK / LIGHT THEME TOGGLE
+             * ----------------------------------------------------------------- */
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const themeIcon = document.getElementById('theme-icon');
+            const htmlEl = document.documentElement;
+
+            function updateThemeIcon() {
+                if (htmlEl.classList.contains('dark')) {
+                    themeIcon.className = 'fa-solid fa-sun text-sm text-amber-300';
+                } else {
+                    themeIcon.className = 'fa-solid fa-moon text-sm text-slate-700';
+                }
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                updateThemeIcon();
+            });
+            updateThemeIcon();
+
+
+            /* -----------------------------------------------------------------
+             * 3. INTERACTIVE BACKGROUND CIRCUIT GRID & MOUSE ENERGY FIELD
+             * ----------------------------------------------------------------- */
+            const bgCanvas = document.getElementById('bg-circuit-canvas');
+            const bgCtx = bgCanvas.getContext('2d');
+            let bgWidth, bgHeight;
+            let nodes = [];
+            const mouse = { x: -1000, y: -1000, radius: 190 };
+
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) {
+                    mouse.x = e.touches[0].clientX;
+                    mouse.y = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            function resizeBgCanvas() {
+                bgWidth = bgCanvas.width = window.innerWidth;
+                bgHeight = bgCanvas.height = window.innerHeight;
+                initCircuitNodes();
+            }
+
+            function initCircuitNodes() {
+                nodes = [];
+                const count = Math.min(Math.floor((bgWidth * bgHeight) / 22000), 65);
+                for (let i = 0; i < count; i++) {
+                    nodes.push({
+                        x: Math.random() * bgWidth,
+                        y: Math.random() * bgHeight,
+                        vx: (Math.random() - 0.5) * 0.45,
+                        vy: (Math.random() - 0.5) * 0.45,
+                        size: Math.random() * 2 + 1.2
+                    });
+                }
+            }
+
+            function drawBgGridAndNodes() {
+                bgCtx.clearRect(0, 0, bgWidth, bgHeight);
+                const isDark = htmlEl.classList.contains('dark');
+
+                // Subtle Engineering Grid Lines
+                const gridSize = 48;
+                bgCtx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.045)' : 'rgba(15, 23, 42, 0.045)';
+                bgCtx.lineWidth = 1;
+                bgCtx.beginPath();
+                for (let x = 0; x < bgWidth; x += gridSize) {
+                    bgCtx.moveTo(x, 0);
+                    bgCtx.lineTo(x, bgHeight);
+                }
+                for (let y = 0; y < bgHeight; y += gridSize) {
+                    bgCtx.moveTo(0, y);
+                    bgCtx.lineTo(bgWidth, y);
+                }
+                bgCtx.stroke();
+
+                // Mouse Energy Field Radial Glow
+                if (mouse.x > 0 && mouse.y > 0) {
+                    const grad = bgCtx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, mouse.radius);
+                    grad.addColorStop(0, isDark ? 'rgba(45, 212, 191, 0.12)' : 'rgba(14, 165, 233, 0.10)');
+                    grad.addColorStop(1, 'transparent');
+                    bgCtx.fillStyle = grad;
+                    bgCtx.fillRect(0, 0, bgWidth, bgHeight);
+                }
+
+                // Update & Draw Floating Circuit Nodes + Connections
+                for (let i = 0; i < nodes.length; i++) {
+                    const n = nodes[i];
+                    n.x += n.vx;
+                    n.y += n.vy;
+
+                    if (n.x < 0 || n.x > bgWidth) n.vx *= -1;
+                    if (n.y < 0 || n.y > bgHeight) n.vy *= -1;
+
+                    // Connect nearby nodes
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const n2 = nodes[j];
+                        const dx = n.x - n2.x;
+                        const dy = n.y - n2.y;
+                        const dist = Math.hypot(dx, dy);
+
+                        if (dist < 135) {
+                            const alpha = (1 - dist / 135) * (isDark ? 0.22 : 0.14);
+                            bgCtx.strokeStyle = isDark ? `rgba(56, 189, 248, ${alpha})` : `rgba(2, 132, 199, ${alpha})`;
+                            bgCtx.lineWidth = 1;
+                            bgCtx.beginPath();
+                            bgCtx.moveTo(n.x, n.y);
+                            bgCtx.lineTo(n2.x, n2.y);
+                            bgCtx.stroke();
+                        }
+                    }
+
+                    // Connect node to mouse cursor if within energy field
+                    const mDist = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+                    if (mDist < mouse.radius) {
+                        const mAlpha = (1 - mDist / mouse.radius) * 0.55;
+                        bgCtx.strokeStyle = isDark ? `rgba(45, 212, 191, ${mAlpha})` : `rgba(13, 148, 136, ${mAlpha})`;
+                        bgCtx.lineWidth = 1.2;
+                        bgCtx.beginPath();
+                        bgCtx.moveTo(n.x, n.y);
+                        bgCtx.lineTo(mouse.x, mouse.y);
+                        bgCtx.stroke();
+                    }
+
+                    // Draw Node Dot
+                    bgCtx.fillStyle = isDark ? 'rgba(56, 189, 248, 0.55)' : 'rgba(2, 132, 199, 0.45)';
+                    bgCtx.beginPath();
+                    bgCtx.arc(n.x, n.y, n.size, 0, Math.PI * 2);
+                    bgCtx.fill();
+                }
+
+                requestAnimationFrame(drawBgGridAndNodes);
+            }
+
+            window.addEventListener('resize', resizeBgCanvas);
+            resizeBgCanvas();
+            drawBgGridAndNodes();
+
+
+            /* -----------------------------------------------------------------
+             * 4. INTERACTIVE LIVE MINI-OSCILLOSCOPE WIDGET
+             * ----------------------------------------------------------------- */
+            const scopeCanvas = document.getElementById('oscilloscope-canvas');
+            const scopeCtx = scopeCanvas.getContext('2d');
+            const freqSlider = document.getElementById('freq-slider');
+            const scopePauseBtn = document.getElementById('scope-pause-btn');
+            const scopeTriggerBtn = document.getElementById('scope-trigger-btn');
+            const scopeTitle = document.getElementById('scope-title');
+            const scopeFreqLabel = document.getElementById('scope-freq');
+            const scopeVrmsLabel = document.getElementById('scope-vrms');
+            const presetCards = document.querySelectorAll('.preset-card');
+
+            let activePreset = 'three-phase';
+            let scopePaused = false;
+            let phaseOffset = 0;
+            let triggerPulse = 0;
+
+            function resizeScopeCanvas() {
+                const rect = scopeCanvas.parentElement.getBoundingClientRect();
+                scopeCanvas.width = rect.width;
+                scopeCanvas.height = rect.height;
+            }
+            window.addEventListener('resize', resizeScopeCanvas);
+            resizeScopeCanvas();
+
+            // Preset switching
+            presetCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    presetCards.forEach(c => {
+                        c.classList.remove('border-cyan-500/60', 'bg-cyan-500/10', 'dark:bg-cyan-950/40');
+                        c.classList.add('border-slate-300/80', 'dark:border-slate-800', 'bg-white/70', 'dark:bg-slate-900/50');
+                    });
+                    card.classList.remove('border-slate-300/80', 'dark:border-slate-800', 'bg-white/70', 'dark:bg-slate-900/50');
+                    card.classList.add('border-cyan-500/60', 'bg-cyan-500/10', 'dark:bg-cyan-950/40');
+
+                    activePreset = card.dataset.preset;
+                    triggerPulse = 1.0;
+
+                    if (activePreset === 'three-phase') {
+                        scopeTitle.textContent = 'CH1-3: 3-PHASE AC GRID';
+                        scopeFreqLabel.textContent = '50.0 Hz';
+                        scopeVrmsLabel.textContent = '400.0 Vrms';
+                    } else if (activePreset === 'rlc-transient') {
+                        scopeTitle.textContent = 'CH1: RLC STEP TRANSIENT';
+                        scopeFreqLabel.textContent = '1.25 kHz';
+                        scopeVrmsLabel.textContent = '24.0 Vpk';
+                    } else if (activePreset === 'pwm-inverter') {
+                        scopeTitle.textContent = 'CH1-2: SPWM INVERTER';
+                        scopeFreqLabel.textContent = '20.0 kHz';
+                        scopeVrmsLabel.textContent = '325.0 Vdc';
+                    }
+                });
+            });
+
+            scopePauseBtn.addEventListener('click', () => {
+                scopePaused = !scopePaused;
+                scopePauseBtn.innerHTML = scopePaused
+                    ? '<i class="fa-solid fa-play mr-1"></i>RUN'
+                    : '<i class="fa-solid fa-pause mr-1"></i>HOLD';
+            });
+
+            scopeTriggerBtn.addEventListener('click', () => {
+                triggerPulse = 1.0;
+                phaseOffset = 0;
+            });
+
+            function renderOscilloscope() {
+                const w = scopeCanvas.width;
+                const h = scopeCanvas.height;
+                const midY = h / 2;
+
+                scopeCtx.clearRect(0, 0, w, h);
+
+                // Draw Graticule Grid
+                scopeCtx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+                scopeCtx.lineWidth = 1;
+                scopeCtx.beginPath();
+                for (let x = 0; x <= w; x += w / 10) {
+                    scopeCtx.moveTo(x, 0);
+                    scopeCtx.lineTo(x, h);
+                }
+                for (let y = 0; y <= h; y += h / 4) {
+                    scopeCtx.moveTo(0, y);
+                    scopeCtx.lineTo(w, y);
+                }
+                scopeCtx.stroke();
+
+                // Center Zero Axis
+                scopeCtx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+                scopeCtx.beginPath();
+                scopeCtx.moveTo(0, midY);
+                scopeCtx.lineTo(w, midY);
+                scopeCtx.stroke();
+
+                const freqFactor = parseFloat(freqSlider.value) * 0.015;
+                if (!scopePaused) {
+                    phaseOffset += 0.065;
+                }
+                if (triggerPulse > 0) {
+                    triggerPulse = Math.max(0, triggerPulse - 0.03);
+                }
+
+                // Render Selected Electrical Waveform
+                if (activePreset === 'three-phase') {
+                    const colors = ['#38BDF8', '#2DD4BF', '#F59E0B'];
+                    const shifts = [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3];
+
+                    shifts.forEach((shift, idx) => {
+                        scopeCtx.strokeStyle = colors[idx];
+                        scopeCtx.lineWidth = 2;
+                        scopeCtx.beginPath();
+                        for (let x = 0; x < w; x++) {
+                            const angle = x * freqFactor + phaseOffset + shift;
+                            const y = midY - Math.sin(angle) * (h * 0.36);
+                            if (x === 0) scopeCtx.moveTo(x, y);
+                            else scopeCtx.lineTo(x, y);
+                        }
+                        scopeCtx.stroke();
+                    });
+                } else if (activePreset === 'rlc-transient') {
+                    // Underdamped Step Response
+                    scopeCtx.strokeStyle = '#2DD4BF';
+                    scopeCtx.lineWidth = 2.2;
+                    scopeCtx.beginPath();
+                    const damping = 0.004 + (11 - parseFloat(freqSlider.value)) * 0.0012;
+                    for (let x = 0; x < w; x++) {
+                        const t = (x + (phaseOffset * 18) % w) % w;
+                        let y = midY + h * 0.28;
+                        if (t > 25) {
+                            const dt = t - 25;
+                            const env = Math.exp(-damping * dt);
+                            const osc = Math.cos(dt * 0.14);
+                            y = midY - h * 0.15 + env * osc * (h * 0.34);
+                        }
+                        if (x === 0) scopeCtx.moveTo(x, y);
+                        else scopeCtx.lineTo(x, y);
+                    }
+                    scopeCtx.stroke();
+                } else if (activePreset === 'pwm-inverter') {
+                    // SPWM Switching Pulses + Filtered Sine Fundamental
+                    scopeCtx.strokeStyle = 'rgba(245, 158, 11, 0.85)';
+                    scopeCtx.lineWidth = 1.4;
+                    scopeCtx.beginPath();
+                    for (let x = 0; x < w; x++) {
+                        const mod = Math.sin(x * (freqFactor * 0.5) + phaseOffset);
+                        const carrier = ((x * 0.35) % 2) - 1;
+                        const pwm = mod > carrier ? 1 : -1;
+                        const y = midY - pwm * (h * 0.35);
+                        if (x === 0) scopeCtx.moveTo(x, y);
+                        else scopeCtx.lineTo(x, y);
+                    }
+                    scopeCtx.stroke();
+
+                    // Filtered Fundamental Sine Overlay
+                    scopeCtx.strokeStyle = '#38BDF8';
+                    scopeCtx.lineWidth = 2.2;
+                    scopeCtx.beginPath();
+                    for (let x = 0; x < w; x++) {
+                        const mod = Math.sin(x * (freqFactor * 0.5) + phaseOffset);
+                        const y = midY - mod * (h * 0.32);
+                        if (x === 0) scopeCtx.moveTo(x, y);
+                        else scopeCtx.lineTo(x, y);
+                    }
+                    scopeCtx.stroke();
+                }
+
+                // Trigger Flash Overlay
+                if (triggerPulse > 0) {
+                    scopeCtx.fillStyle = `rgba(56, 189, 248, ${triggerPulse * 0.15})`;
+                    scopeCtx.fillRect(0, 0, w, h);
+                }
+
+                requestAnimationFrame(renderOscilloscope);
+            }
+
+            renderOscilloscope();
+
+
+            /* -----------------------------------------------------------------
+             * 5. NON-INTRUSIVE TOAST NOTIFICATIONS FOR CTA BUTTONS
+             * ----------------------------------------------------------------- */
+            const toast = document.getElementById('custom-toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMessage = document.getElementById('toast-message');
+            let toastTimer = null;
+
+            function showToast(title, message) {
+                clearTimeout(toastTimer);
+                toastTitle.textContent = title;
+                toastMessage.textContent = message;
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    toast.classList.add('translate-y-24', 'opacity-0');
+                }, 3800);
+            }
+
+            document.getElementById('launch-sim-btn').addEventListener('click', () => {
+                showToast('Launching SIMULATE X Engine', 'Loading schematic capture & transient SPICE solver canvas...');
+            });
+
+            document.getElementById('hero-start-btn').addEventListener('click', () => {
+                showToast('Interactive Workspace Ready', 'Initialized 4-channel virtual oscilloscope and nodal solver.');
+            });
+
+            document.getElementById('hero-schematic-btn').addEventListener('click', () => {
+                showToast('Reference Topologies', 'Loaded 3-Phase IEEE 9-Bus, Buck-Boost, and RLC models.');
+            });
+        });
+    </script>
+</body>
+</html>

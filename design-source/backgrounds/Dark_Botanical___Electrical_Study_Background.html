@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dark Botanical & Electrical Study Background</title>
+  <!-- Tailwind CSS for layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- JetBrains Mono for subtle background engineering watermarks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. EYE-COMFORT DARK BOTANICAL & ELECTRICAL PALETTE
+       ========================================================================== */
+    :root {
+      --bg-sky-top: #09110e;
+      --bg-sky-mid: #0d1814;
+      --bg-sky-bot: #101d18;
+      --hill-far: #13211c;
+      --hill-mid: #0e1915;
+      --hill-near: #080f0c;
+      --tower-stroke: rgba(122, 168, 152, 0.28);
+      --wire-stroke: rgba(122, 168, 152, 0.16);
+      --pulse-glow: #d4a359;
+      --pulse-core: #f5e2c4;
+      --leaf-color: rgba(74, 124, 111, 0.24);
+      --firefly-color: rgba(226, 184, 114, 0.55);
+      --circuit-stroke: rgba(107, 143, 126, 0.065);
+      --watermark-color: rgba(107, 143, 126, 0.055);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-sky-top);
+    }
+
+    /* Pure full-viewport background container (pointer-events: none for easy embedding) */
+    #study-ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      background: radial-gradient(
+          circle at 50% 24%,
+          rgba(74, 124, 111, 0.09) 0%,
+          rgba(9, 17, 14, 0) 64%
+        ),
+        linear-gradient(
+          180deg,
+          var(--bg-sky-top) 0%,
+          var(--bg-sky-mid) 52%,
+          var(--bg-sky-bot) 100%
+        );
+      overflow: hidden;
+    }
+
+    /* Fullscreen 60fps HTML5 Canvas */
+    #nature-grid-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Corner-anchored Botanical-Circuit SVG Filigree */
+    .corner-circuit-svg {
+      position: absolute;
+      width: clamp(230px, 30vw, 430px);
+      height: auto;
+      pointer-events: none;
+    }
+
+    .circuit-line {
+      stroke: var(--circuit-stroke);
+      stroke-width: 1.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .circuit-node {
+      fill: var(--circuit-stroke);
+    }
+
+    /* Ultra-faint electrical formulas blended softly into the distant mist */
+    .mist-formula {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 300;
+      font-size: clamp(0.7rem, 1vw, 0.9rem);
+      color: var(--watermark-color);
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+      animation: mistFloat 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes mistFloat {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg));
+      }
+      100% {
+        transform: translate3d(10px, -12px, 0) rotate(calc(var(--rot, 0deg) + 1.2deg));
+      }
+    }
+
+    /* Soft atmospheric vignette to keep edges restful on the eyes */
+    .ambient-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at 50% 48%,
+        transparent 52%,
+        rgba(4, 9, 7, 0.52) 100%
+      );
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       PURE FULL-SCREEN DARK BOTANICAL & ELECTRICAL BACKGROUND
+       Drop this single <div id="study-ambient-backdrop"> behind your site.
+       ======================================================================== -->
+  <div id="study-ambient-backdrop" aria-hidden="true">
+
+    <!-- Layer 1: Corner Botanical Vine & PCB Circuit Filigree (SVGs) -->
+    <!-- Top-Left PCB Vine -->
+    <svg class="corner-circuit-svg top-3 left-0" viewBox="0 0 420 220">
+      <g class="circuit-line">
+        <path d="M -10 38 H 88 L 118 68 H 215 L 242 42 H 310" />
+        <path d="M -10 74 H 62 L 88 100 H 165" />
+        <path d="M 118 68 L 118 124 L 146 152 H 235" />
+        <path d="M 215 68 L 245 98 H 295" />
+        <!-- Botanical leaf nodes sprouting from PCB pads -->
+        <path d="M 310 42 C 325 28, 344 30, 350 42 C 344 54, 325 56, 310 42 Z" />
+        <path d="M 165 100 C 176 88, 192 90, 196 100 C 192 110, 176 112, 165 100 Z" />
+        <path d="M 235 152 C 248 139, 265 141, 270 152 C 265 163, 248 165, 235 152 Z" />
+        <path d="M 295 98 C 306 89, 319 90, 322 98 C 319 106, 306 107, 295 98 Z" />
+      </g>
+      <circle class="circuit-node" cx="88" cy="38" r="3" />
+      <circle class="circuit-node" cx="215" cy="68" r="3" />
+      <circle class="circuit-node" cx="146" cy="152" r="2.8" />
+    </svg>
+
+    <!-- Top-Right AC Sine Wave & Harmonic Grid -->
+    <svg class="corner-circuit-svg top-3 right-0" viewBox="0 0 420 200">
+      <g class="circuit-line">
+        <line x1="60" y1="68" x2="430" y2="68" stroke-dasharray="4 6" />
+        <path d="M 80 68 Q 115 24, 150 68 T 220 68 T 290 68 T 360 68 T 430 68" />
+        <path d="M 115 68 Q 150 42, 185 68 T 255 68 T 325 68 T 395 68" stroke-opacity="0.55" />
+        <!-- Ground symbol -->
+        <line x1="255" y1="68" x2="255" y2="108" />
+        <line x1="241" y1="108" x2="269" y2="108" />
+        <line x1="246" y1="114" x2="264" y2="114" />
+        <line x1="251" y1="120" x2="259" y2="120" />
+      </g>
+      <circle class="circuit-node" cx="255" cy="68" r="3" />
+    </svg>
+
+    <!-- Layer 2: Ultra-Subtle Electrical Formulas Blended Into Distant Mist -->
+    <div class="mist-formula" style="top: 12%; left: 7%; --rot: -1.5deg;">
+      V = I · R &nbsp;//&nbsp; 50 Hz
+    </div>
+    <div class="mist-formula" style="top: 17%; right: 8%; --rot: 1.5deg; animation-delay: -6s;">
+      P = V · I · cos(φ)
+    </div>
+    <div class="mist-formula" style="top: 31%; left: 16%; --rot: 0.8deg; animation-delay: -11s;">
+      Z = R + j(X<sub>L</sub> − X<sub>C</sub>)
+    </div>
+    <div class="mist-formula" style="top: 28%; right: 20%; --rot: -1deg; animation-delay: -4s;">
+      ∇ · E = ρ / ε₀
+    </div>
+    <div class="mist-formula" style="top: 44%; left: 6%; --rot: -0.5deg; animation-delay: -15s;">
+      110 kV &nbsp;·&nbsp; 3Φ Balanced Grid
+    </div>
+    <div class="mist-formula" style="top: 42%; right: 9%; --rot: 1deg; animation-delay: -9s;">
+      η = P<sub>out</sub> / P<sub>in</sub>
+    </div>
+
+    <!-- Layer 3: Animated Canvas (Misty Dark Hills, Lattice Towers, Swaying Wires, Pulses, Leaves & Fireflies) -->
+    <canvas id="nature-grid-canvas"></canvas>
+
+    <!-- Layer 4: Soft Restful Vignette -->
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <!-- ========================================================================
+       CANVAS ANIMATION ENGINE
+       ======================================================================== -->
+  <script>
+    (function () {
+      const canvas = document.getElementById('nature-grid-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Palette constants matching CSS root variables
+      const COLORS = {
+        hillFar: '#13211c',
+        hillMid: '#0e1915',
+        hillNear: '#080f0c',
+        towerStroke: 'rgba(122, 168, 152, 0.28)',
+        wireStroke: 'rgba(122, 168, 152, 0.16)',
+        pulseGlow: '#d4a359',
+        pulseCore: '#f5e2c4',
+        leaf: 'rgba(74, 124, 111, 0.24)',
+        firefly: 'rgba(226, 184, 114, 0.55)'
+      };
+
+      // Resize canvas crisply for Retina/4K displays
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        width = rect.width || window.innerWidth;
+        height = rect.height || window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initParticles();
+      }
+
+      // ========================================================================
+      // BOTANICAL DRIFTING LEAVES & SOFT AMBER FIREFLIES
+      // ========================================================================
+      let leaves = [];
+      let fireflies = [];
+
+      function initParticles() {
+        const leafCount = Math.max(12, Math.floor(width / 100));
+        leaves = Array.from({ length: leafCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: 3.5 + Math.random() * 4.5,
+          speedX: 0.14 + Math.random() * 0.24,
+          speedY: 0.1 + Math.random() * 0.18,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.009,
+          swayPhase: Math.random() * Math.PI * 2,
+          opacity: 0.35 + Math.random() * 0.45
+        }));
+
+        const flyCount = Math.max(18, Math.floor(width / 75));
+        fireflies = Array.from({ length: flyCount }, () => ({
+          x: Math.random() * width,
+          y: height * (0.28 + Math.random() * 0.65),
+          radius: 1.1 + Math.random() * 1.5,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: (Math.random() - 0.5) * 0.14,
+          phase: Math.random() * Math.PI * 2,
+          pulseSpeed: 0.014 + Math.random() * 0.018
+        }));
+      }
+
+      function updateAndDrawParticles(time) {
+        // 1. Drifting botanical leaves
+        leaves.forEach((leaf) => {
+          leaf.x += leaf.speedX + Math.sin(time * 0.0007 + leaf.swayPhase) * 0.18;
+          leaf.y += leaf.speedY;
+          leaf.angle += leaf.spin;
+
+          if (leaf.x > width + 20) leaf.x = -20;
+          if (leaf.y > height + 20) {
+            leaf.y = -20;
+            leaf.x = Math.random() * width;
+          }
+
+          ctx.save();
+          ctx.translate(leaf.x, leaf.y);
+          ctx.rotate(leaf.angle);
+          ctx.globalAlpha = leaf.opacity;
+          ctx.fillStyle = COLORS.leaf;
+
+          ctx.beginPath();
+          ctx.moveTo(0, -leaf.size);
+          ctx.quadraticCurveTo(leaf.size * 0.85, 0, 0, leaf.size);
+          ctx.quadraticCurveTo(-leaf.size * 0.85, 0, 0, -leaf.size);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // 2. Soft warm-amber bioluminescent fireflies
+        fireflies.forEach((fly) => {
+          fly.x += fly.vx + Math.sin(time * 0.0009 + fly.phase) * 0.11;
+          fly.y += fly.vy + Math.cos(time * 0.0007 + fly.phase) * 0.09;
+
+          if (fly.x < 0) fly.x = width;
+          if (fly.x > width) fly.x = 0;
+          if (fly.y < height * 0.22) fly.y = height * 0.92;
+          if (fly.y > height * 0.95) fly.y = height * 0.26;
+
+          const glow = 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(time * fly.pulseSpeed + fly.phase));
+
+          ctx.save();
+          ctx.globalAlpha = glow * 0.72;
+          const grad = ctx.createRadialGradient(fly.x, fly.y, 0, fly.x, fly.y, fly.radius * 5.2);
+          grad.addColorStop(0, COLORS.firefly);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(fly.x, fly.y, fly.radius * 5.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = COLORS.pulseCore;
+          ctx.beginPath();
+          ctx.arc(fly.x, fly.y, fly.radius * 0.68, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      // ========================================================================
+      // LAYERED MISTY MOUNTAIN & ROLLING HILL SILHOUETTES
+      // ========================================================================
+      function getHillY(layer, x) {
+        if (layer === 0) {
+          return (
+            height * 0.72 +
+            Math.sin(x * 0.0017 + 0.6) * (height * 0.055) +
+            Math.cos(x * 0.0038) * (height * 0.025)
+          );
+        }
+        if (layer === 1) {
+          return (
+            height * 0.8 +
+            Math.sin(x * 0.0024 + 2.1) * (height * 0.045) +
+            Math.sin(x * 0.0055) * (height * 0.018)
+          );
+        }
+        return (
+          height * 0.88 +
+          Math.cos(x * 0.0029 + 0.4) * (height * 0.032) +
+          Math.sin(x * 0.007) * (height * 0.012)
+        );
+      }
+
+      function drawHillLayer(layerIndex, fillStyle) {
+        ctx.save();
+        ctx.fillStyle = fillStyle;
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+        const step = 10;
+        for (let x = 0; x <= width + step; x += step) {
+          ctx.lineTo(x, getHillY(layerIndex, x));
+        }
+        ctx.lineTo(width, height);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Subtle atmospheric mist band separating distant and mid ridges
+      function drawMistLayer() {
+        const mistTop = height * 0.63;
+        const mistBottom = height * 0.86;
+        const grad = ctx.createLinearGradient(0, mistTop, 0, mistBottom);
+        grad.addColorStop(0, 'rgba(13, 24, 20, 0)');
+        grad.addColorStop(0.5, 'rgba(42, 74, 62, 0.08)');
+        grad.addColorStop(1, 'rgba(13, 24, 20, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, mistTop, width, mistBottom - mistTop);
+      }
+
+      // ========================================================================
+      // LATTICE HIGH-VOLTAGE TRANSMISSION TOWERS & SWAYING CATENARY WIRES
+      // ========================================================================
+      function drawTransmissionTower(baseX, baseY, scale) {
+        const h = Math.min(height * 0.34, 245) * scale;
+        const wBase = h * 0.24;
+        const wWaist = h * 0.095;
+        const wTop = h * 0.045;
+
+        const yBase = baseY + 6;
+        const yWaist = baseY - h * 0.56;
+        const yLowerArm = baseY - h * 0.66;
+        const yUpperArm = baseY - h * 0.84;
+        const yPeak = baseY - h;
+
+        ctx.save();
+        ctx.strokeStyle = COLORS.towerStroke;
+        ctx.lineWidth = Math.max(0.85, 1.15 * scale);
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        // Main outer legs (base -> waist -> peak)
+        ctx.beginPath();
+        ctx.moveTo(baseX - wBase / 2, yBase);
+        ctx.lineTo(baseX - wWaist / 2, yWaist);
+        ctx.lineTo(baseX - wTop / 2, yUpperArm);
+        ctx.lineTo(baseX, yPeak);
+        ctx.lineTo(baseX + wTop / 2, yUpperArm);
+        ctx.lineTo(baseX + wWaist / 2, yWaist);
+        ctx.lineTo(baseX + wBase / 2, yBase);
+        ctx.stroke();
+
+        // Internal X-bracing along lower tower body
+        const levels = 5;
+        for (let i = 0; i < levels; i++) {
+          const t0 = i / levels;
+          const t1 = (i + 1) / levels;
+          const y0 = yBase + (yWaist - yBase) * t0;
+          const y1 = yBase + (yWaist - yBase) * t1;
+          const hw0 = (wBase + (wWaist - wBase) * t0) / 2;
+          const hw1 = (wBase + (wWaist - wBase) * t1) / 2;
+
+          ctx.beginPath();
+          ctx.moveTo(baseX - hw0, y0);
+          ctx.lineTo(baseX + hw1, y1);
+          ctx.moveTo(baseX + hw0, y0);
+          ctx.lineTo(baseX - hw1, y1);
+          ctx.moveTo(baseX - hw1, y1);
+          ctx.lineTo(baseX + hw1, y1);
+          ctx.stroke();
+        }
+
+        // Internal X-bracing along upper tower body
+        const upperLevels = 3;
+        for (let i = 0; i < upperLevels; i++) {
+          const t0 = i / upperLevels;
+          const t1 = (i + 1) / upperLevels;
+          const y0 = yWaist + (yUpperArm - yWaist) * t0;
+          const y1 = yWaist + (yUpperArm - yWaist) * t1;
+          const hw0 = (wWaist + (wTop - wWaist) * t0) / 2;
+          const hw1 = (wWaist + (wTop - wWaist) * t1) / 2;
+
+          ctx.beginPath();
+          ctx.moveTo(baseX - hw0, y0);
+          ctx.lineTo(baseX + hw1, y1);
+          ctx.moveTo(baseX + hw0, y0);
+          ctx.lineTo(baseX - hw1, y1);
+          ctx.stroke();
+        }
+
+        // Lower cross-arm & suspension insulators
+        const lowerArmSpan = h * 0.34;
+        ctx.beginPath();
+        ctx.moveTo(baseX - lowerArmSpan, yLowerArm);
+        ctx.lineTo(baseX + lowerArmSpan, yLowerArm);
+        ctx.lineTo(baseX + wWaist * 0.6, yLowerArm - h * 0.045);
+        ctx.lineTo(baseX - wWaist * 0.6, yLowerArm - h * 0.045);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Upper cross-arm & suspension insulators
+        const upperArmSpan = h * 0.25;
+        ctx.beginPath();
+        ctx.moveTo(baseX - upperArmSpan, yUpperArm);
+        ctx.lineTo(baseX + upperArmSpan, yUpperArm);
+        ctx.lineTo(baseX + wTop * 0.7, yUpperArm - h * 0.04);
+        ctx.lineTo(baseX - wTop * 0.7, yUpperArm - h * 0.04);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Vertical insulator strings
+        const insLen = h * 0.045;
+        const points = [
+          { x: baseX - lowerArmSpan * 0.92, y: yLowerArm + insLen },
+          { x: baseX + lowerArmSpan * 0.92, y: yLowerArm + insLen },
+          { x: baseX - upperArmSpan * 0.9, y: yUpperArm + insLen },
+          { x: baseX + upperArmSpan * 0.9, y: yUpperArm + insLen }
+        ];
+
+        points.forEach((pt) => {
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y - insLen);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+        });
+
+        ctx.restore();
+
+        return {
+          peak: { x: baseX, y: yPeak },
+          upperLeft: points[2],
+          upperRight: points[3],
+          lowerLeft: points[0],
+          lowerRight: points[1]
+        };
+      }
+
+      // Quadratic Bezier point helper for catenary wires and energy pulses
+      function getQuadPoint(p0, cp, p1, t) {
+        const inv = 1 - t;
+        return {
+          x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+          y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+        };
+      }
+
+      function drawPowerGrid(time) {
+        const ratios = width < 700 ? [0.2, 0.78] : [0.14, 0.42, 0.72, 0.92];
+        const scales = width < 700 ? [0.76, 0.64] : [0.78, 0.96, 0.84, 0.66];
+
+        const towers = ratios.map((r, idx) => {
+          const x = width * r;
+          const y = getHillY(1, x);
+          return drawTransmissionTower(x, y, scales[idx]);
+        });
+
+        const wireChannels = ['peak', 'upperLeft', 'upperRight', 'lowerLeft', 'lowerRight'];
+        const windSway = Math.sin(time * 0.00085) * 7;
+
+        for (let i = 0; i < towers.length - 1; i++) {
+          const tA = towers[i];
+          const tB = towers[i + 1];
+
+          wireChannels.forEach((channel, cIdx) => {
+            const p0 = tA[channel];
+            const p1 = tB[channel];
+            const span = Math.abs(p1.x - p0.x);
+            const sag = span * (0.095 + cIdx * 0.007) + windSway * (0.6 + cIdx * 0.1);
+
+            const cp = {
+              x: (p0.x + p1.x) * 0.5,
+              y: Math.max(p0.y, p1.y) + sag
+            };
+
+            // Draw catenary transmission wire
+            ctx.save();
+            ctx.strokeStyle = COLORS.wireStroke;
+            ctx.lineWidth = cIdx === 0 ? 0.85 : 1.05;
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+            ctx.stroke();
+            ctx.restore();
+
+            // Gentle warm-amber energy pulse traveling smoothly along main conductors
+            if (cIdx === 1 || cIdx === 4) {
+              const speed = 0.00012;
+              const phaseOffset = i * 0.28 + cIdx * 0.41;
+              const t = (time * speed + phaseOffset) % 1;
+              const pos = getQuadPoint(p0, cp, p1, t);
+
+              ctx.save();
+              const radius = 14;
+              const grad = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, radius);
+              grad.addColorStop(0, COLORS.pulseCore);
+              grad.addColorStop(0.28, COLORS.pulseGlow);
+              grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+              ctx.globalAlpha = 0.72;
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(pos.x, pos.y, radius, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.fillStyle = COLORS.pulseCore;
+              ctx.beginPath();
+              ctx.arc(pos.x, pos.y, 1.6, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          });
+        }
+      }
+
+      // ========================================================================
+      // MAIN ANIMATION LOOP
+      // ========================================================================
+      function animate(time) {
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Far misty mountain ridge
+        drawHillLayer(0, COLORS.hillFar);
+
+        // 2. Soft atmospheric valley mist
+        drawMistLayer();
+
+        // 3. Mid-ground hill ridge with lattice transmission towers & swaying wires
+        drawHillLayer(1, COLORS.hillMid);
+        drawPowerGrid(time);
+
+        // 4. Foreground dark botanical hill silhouette
+        drawHillLayer(2, COLORS.hillNear);
+
+        // 5. Drifting botanical leaves & warm amber fireflies
+        updateAndDrawParticles(time);
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.onload = function () {
+        resizeCanvas();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>

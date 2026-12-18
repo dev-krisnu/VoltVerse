@@ -24,7 +24,7 @@
 .vn-flare{position:absolute;top:22%;left:0;width:100%;height:190px;background:linear-gradient(90deg,transparent,rgba(79,172,254,.14),rgba(0,242,254,.24),transparent);animation:vn-flare 5.5s cubic-bezier(.4,0,.2,1) infinite .8s;pointer-events:none;opacity:0}
 .vn-aura{position:absolute;width:min(560px,120vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(0,242,254,.18),rgba(0,114,255,.1) 45%,transparent 70%);filter:blur(40px);pointer-events:none;animation:vn-aura 4s ease-in-out infinite alternate}
 .vn-stage{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px;width:100%;max-width:460px;text-align:center;will-change:transform}
-.vn-logo{width:min(78vw,360px);height:auto;display:block;margin-bottom:6px;filter:drop-shadow(0 0 18px rgba(0,190,255,.35))}
+.vn-logo{width:min(34vw,130px);height:auto;display:block;margin-bottom:6px;filter:drop-shadow(0 0 18px rgba(0,190,255,.35))}
 /* logo drawing (from the cinematic intro) */
 .vn-trace{stroke-dasharray:1400;stroke-dashoffset:1400;animation:vn-trace calc(1.9s*var(--k)) cubic-bezier(.77,0,.175,1) forwards}
 .vn-acc{stroke-dasharray:1400;stroke-dashoffset:1400;animation:vn-trace calc(1.9s*var(--k)) cubic-bezier(.77,0,.175,1) calc(.12s*var(--k)) forwards}

@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* sx-embed: quality cap, no audio, pausable animation, theme flag */
+(function(){var q=new URLSearchParams(location.search),cap=parseFloat(q.get('dpr')||'1.5'),real=window.devicePixelRatio||1;
+try{Object.defineProperty(window,'devicePixelRatio',{get:function(){return Math.min(real,cap)}})}catch(e){}
+window.AudioContext=window.webkitAudioContext=undefined;
+var paused=false,queue=[],raf=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raf(cb)};
+addEventListener('message',function(e){var d=e.data||{};if(d.type==='sx-pause')paused=true;else if(d.type==='sx-resume'&&paused){paused=false;var l=queue;queue=[];l.forEach(function(f){raf(f)})}});
+var t=q.get('theme')==='light'?'light':'dark';document.documentElement.setAttribute('data-sx-theme',t);if(t==='dark')document.documentElement.classList.add('dark');
+})();</script><style>@font-face{font-family:"Montserrat";font-weight:400 700;font-display:swap;src:url(../fonts/montserrat-latin-wght-normal.woff2) format("woff2")}@font-face{font-family:"Plus Jakarta Sans";font-weight:400 700;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2")}*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.-mt-0\.5{margin-top:-.125rem}.mt-2{margin-top:.5rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.h-3\.5{height:.875rem}.h-\[1px\]{height:1px}.h-\[2px\]{height:2px}.h-\[min\(74vh\2c 580px\)\]{height:min(74vh,580px)}.h-full{height:100%}.h-screen{height:100vh}.w-3\.5{width:.875rem}.w-\[180px\]{width:180px}.w-\[1px\]{width:1px}.w-\[245px\]{width:245px}.w-\[min\(86vw\2c 720px\)\]{width:min(86vw,720px)}.w-full{width:100%}.w-screen{width:100vw}.max-w-2xl{max-width:42rem}.-translate-y-7{--tw-translate-y:-1.75rem}.-translate-y-7,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.gap-2{gap:.5rem}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-\[\#173766\]\/15{border-color:rgba(23,55,102,.15)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-\[\#173766\]\/20{--tw-gradient-to:rgba(23,55,102,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgba(23,55,102,.2) var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-\[\#22959E\]\/25{--tw-gradient-to:rgba(34,149,158,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgba(34,149,158,.25) var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-\[\#41B8B9\]{--tw-gradient-to:rgba(65,184,185,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#41b8b9 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.tracking-\[0\.16em\]{letter-spacing:.16em}.text-\[\#0D0E10\]{--tw-text-opacity:1;color:rgb(13 14 16/var(--tw-text-opacity,1))}.text-\[\#173766\]{--tw-text-opacity:1;color:rgb(23 55 102/var(--tw-text-opacity,1))}.text-\[\#1A1D22\]{--tw-text-opacity:1;color:rgb(26 29 34/var(--tw-text-opacity,1))}.text-\[\#22959E\]{--tw-text-opacity:1;color:rgb(34 149 158/var(--tw-text-opacity,1))}.shadow-\[0_0_16px_\#41B8B9\2c 0_0_32px_\#6BD0CE\]{--tw-shadow:0 0 16px #41b8b9,0 0 32px #6bd0ce;--tw-shadow-colored:0 0 16px var(--tw-shadow-color),0 0 32px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_4px_18px_rgba\(23\2c 55\2c 102\2c 0\.06\)\]{--tw-shadow:0 4px 18px rgba(23,55,102,.06);--tw-shadow-colored:0 4px 18px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow-\[0_18px_34px_rgba\(23\2c 55\2c 102\2c 0\.10\)\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_18px_34px_rgba\(23\2c 55\2c 102\2c 0\.10\)\]{--tw-drop-shadow:drop-shadow(0 18px 34px rgba(23,55,102,.1))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.group:hover .group-hover\:-rotate-180{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:-rotate-180{--tw-rotate:-180deg}@media (min-width:640px){.sm\:bottom-7{bottom:1.75rem}.sm\:right-7{right:1.75rem}.sm\:mt-3{margin-top:.75rem}.sm\:w-\[240px\]{width:240px}.sm\:w-\[300px\]{width:300px}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:w-\[336px\]{width:336px}.md\:text-\[15px\]{font-size:15px}.md\:text-\[34px\]{font-size:34px}}#replayBtn,#replayButton,#skip-intro-btn,#replay-intro-btn{display:none!important}html,body{overflow:hidden}html[data-sx-theme=dark]{--bg-alabaster:#070D19}html[data-sx-theme=dark],html[data-sx-theme=dark] body{background:#070D19!important}html[data-sx-theme=dark] .alabaster-stage{background:radial-gradient(circle at 50% 45%,rgba(46,98,140,.42) 0%,#0a1426 55%,#050a14 100%)!important}html[data-sx-theme=dark] [id^="brand"],html[data-sx-theme=dark] [id^="brand"] *{color:#F3F6FA!important}html[data-sx-theme=dark] [class*="text-[#1"]{color:#F3F6FA!important}html[data-sx-theme=dark] .brand-title,html[data-sx-theme=dark] .brand-subtitle{color:#F3F6FA!important}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMULATE X (ELECTRICAL) — High-Voltage Opening View</title>
+  
+  
+  
+  
+  <style>
+    :root {
+      --bg-alabaster: #F3F2EE;
+      --navy-deep: #173766;
+      --navy-royal: #1E4D82;
+      --teal-rich: #22959E;
+      --cyan-luminous: #41B8B9;
+      --cyan-bright: #6BD0CE;
+      --amber-warm: #C59A4B;
+      --ink-black: #0D0E10;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-alabaster);
+      font-family: 'Montserrat', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Clean Warm Alabaster Canvas */
+    .alabaster-stage {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.92) 0%, rgba(243, 242, 238, 0.94) 48%, rgba(235, 233, 226, 1) 100%);
+    }
+
+    /* Stage 1: Architectural / Circuit Blueprint Grid */
+    .blueprint-grid {
+      opacity: 0;
+      background-size: 38px 38px;
+      background-image:
+        linear-gradient(to right, rgba(23, 55, 102, 0.068) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 55, 102, 0.068) 1px, transparent 1px),
+        radial-gradient(circle at 1px 1px, rgba(34, 149, 158, 0.16) 1px, transparent 0);
+      mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0) 74%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0) 74%);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .blueprint-grid.active {
+      opacity: 1;
+    }
+
+    .blueprint-grid.dissolved {
+      opacity: 0;
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Blueprint Calibration Crosshairs & Coordinate Ticks */
+    .blueprint-reticle {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .blueprint-reticle.active {
+      opacity: 1;
+    }
+
+    .blueprint-reticle.dissolved {
+      opacity: 0;
+      transition: opacity 1.0s ease;
+    }
+
+    /* Stage 1: Horizontal Oscilloscope Laser Sweep */
+    .laser-scanline {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+
+    .laser-scanline.sweep {
+      animation: oscilloscopeSweep 0.78s cubic-bezier(0.25, 0.9, 0.35, 1) forwards;
+    }
+
+    @keyframes oscilloscopeSweep {
+      0% {
+        opacity: 0;
+        transform: translateX(-52vw);
+      }
+      12% {
+        opacity: 0.95;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(52vw);
+      }
+    }
+
+    /* Stage 1: Central Heartbeat Waveform Stroke Draw */
+    .wave-draw {
+      stroke-dasharray: 290;
+      stroke-dashoffset: 290;
+      transition: stroke-dashoffset 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wave-draw.lit {
+      stroke-dashoffset: 0;
+    }
+
+    /* Four Corner Circuit Nodes */
+    .circuit-node {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0);
+      transition:
+        opacity 0.25s ease,
+        transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .circuit-node.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Stage 2: Blueprint Skeleton & Triangular Lattice Wires */
+    .lattice-wire {
+      stroke-dasharray: 520;
+      stroke-dashoffset: 520;
+      opacity: 0;
+      transition:
+        stroke-dashoffset 0.78s cubic-bezier(0.2, 0.95, 0.35, 1),
+        opacity 0.28s ease;
+    }
+
+    .lattice-wire.traced {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+
+    .skeleton-outline {
+      stroke-dasharray: 1450;
+      stroke-dashoffset: 1450;
+      opacity: 0;
+      transition:
+        stroke-dashoffset 0.82s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease;
+    }
+
+    .skeleton-outline.traced {
+      stroke-dashoffset: 0;
+      opacity: 0.92;
+    }
+
+    .skeleton-outline.settled {
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+
+    /* Stage 3: Prismatic Liquid-Crystal Triangular Facets */
+    .crystal-facet {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.92);
+      filter: brightness(1.45) saturate(1.2);
+      transition:
+        opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.68s ease-out;
+    }
+
+    .crystal-facet.crystallized {
+      opacity: 1;
+      transform: scale(1);
+      filter: brightness(1) saturate(1);
+    }
+
+    /* Stage 3: Diagonal Prismatic Sheen Sweep */
+    .prismatic-sheen {
+      opacity: 0;
+      transform: translateX(-560px);
+    }
+
+    .prismatic-sheen.flash {
+      animation: prismaticFlash 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes prismaticFlash {
+      0% {
+        opacity: 0;
+        transform: translateX(-560px);
+      }
+      20% {
+        opacity: 0.85;
+      }
+      75% {
+        opacity: 0.72;
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(560px);
+      }
+    }
+
+    /* Central Core Glow */
+    .core-glow {
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+
+    .core-glow.active {
+      opacity: 0.88;
+    }
+
+    .idle-live .core-glow {
+      animation: corePulseAmbient 3.2s ease-in-out infinite;
+    }
+
+    @keyframes corePulseAmbient {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+
+    /* Stage 4: Live Ambient Current Traveling from Outer X Tips to Center Pulse */
+    .inward-current {
+      stroke-dasharray: 42 260;
+      stroke-dashoffset: -302;
+      opacity: 0;
+    }
+
+    .idle-live .inward-current {
+      opacity: 1;
+      animation: inwardTipPulse 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes inwardTipPulse {
+      0% {
+        stroke-dashoffset: -302;
+        opacity: 0;
+      }
+      14% {
+        opacity: 0.95;
+      }
+      54% {
+        stroke-dashoffset: 0;
+        opacity: 0.95;
+      }
+      64% {
+        opacity: 0;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+      }
+    }
+
+    /* Center Heartbeat Surge synchronized right after inward tip pulse arrives */
+    .center-heartbeat-surge {
+      stroke-dasharray: 64 240;
+      stroke-dashoffset: 304;
+      opacity: 0;
+    }
+
+    .idle-live .center-heartbeat-surge {
+      opacity: 1;
+      animation: centerHeartbeatSurge 3.2s cubic-bezier(0.25, 0.9, 0.35, 1) infinite;
+    }
+
+    @keyframes centerHeartbeatSurge {
+      0%, 46% {
+        stroke-dashoffset: 304;
+        opacity: 0;
+      }
+      54% {
+        opacity: 1;
+      }
+      88% {
+        stroke-dashoffset: -240;
+        opacity: 0.9;
+      }
+      100% {
+        stroke-dashoffset: -240;
+        opacity: 0;
+      }
+    }
+
+    /* Stage 4: Horizontal Mask Wipe & Letter-Spacing Tension Settle */
+    .title-wipe {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+      letter-spacing: 0.44em;
+      transform: translateX(-8px);
+      transition:
+        clip-path 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+        letter-spacing 0.92s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.25s ease;
+    }
+
+    .title-wipe.revealed {
+      opacity: 1;
+      clip-path: inset(0 0% 0 0);
+      letter-spacing: 0.22em;
+      transform: translateX(0px);
+    }
+
+    .subtitle-fade {
+      opacity: 0;
+      transform: translateY(8px);
+      letter-spacing: 0.34em;
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+        letter-spacing 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .subtitle-fade.revealed {
+      opacity: 1;
+      transform: translateY(0px);
+      letter-spacing: 0.26em;
+    }
+  </style>
+</head>
+<body class="alabaster-stage relative w-screen h-screen flex items-center justify-center overflow-hidden">
+
+  <!-- Stage 1: Architectural / Circuit Blueprint Grid -->
+  <div id="blueprintGrid" class="blueprint-grid absolute inset-0 pointer-events-none"></div>
+
+  <!-- Blueprint Calibration Crosshairs & Technical Ticks -->
+  <div id="blueprintReticle" class="blueprint-reticle absolute inset-0 pointer-events-none flex items-center justify-center">
+    <div class="w-[min(86vw,720px)] h-[1px] bg-gradient-to-r from-transparent via-[#22959E]/25 to-transparent -translate-y-7"></div>
+    <div class="h-[min(74vh,580px)] w-[1px] bg-gradient-to-b from-transparent via-[#173766]/20 to-transparent absolute"></div>
+  </div>
+
+  <!-- Stage 1: Horizontal Cyan Laser Sweep Beam -->
+  <div
+    id="laserScanline"
+    class="laser-scanline pointer-events-none absolute z-10 w-[180px] sm:w-[240px] h-[2px] -translate-y-7 bg-gradient-to-r from-transparent via-[#41B8B9] to-white shadow-[0_0_16px_#41B8B9,0_0_32px_#6BD0CE]"
+  ></div>
+
+  <!-- High-DPI Canvas for Oscilloscope Spark Tip, High-Voltage Arcs & Prismatic Motes -->
+  <canvas id="arcCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+  <!-- Centered Logo & Typography Lockup -->
+  <main id="splashContainer" class="relative z-30 flex flex-col items-center justify-center px-6 w-full max-w-2xl">
+
+    <!-- Interactive 3D-Parallax Logo Container -->
+    <div
+      id="emblemParallax"
+      role="button"
+      tabindex="0"
+      aria-label="SIMULATE X (ELECTRICAL) Logo — Click to replay opening animation"
+      title="Click to replay animation"
+      class="relative w-[245px] sm:w-[300px] md:w-[336px] aspect-square flex items-center justify-center cursor-pointer transition-transform duration-300 ease-out focus:outline-none"
+    >
+      <svg
+        id="logoVector"
+        viewBox="0 0 500 500"
+        class="w-full h-full overflow-visible drop-shadow-[0_18px_34px_rgba(23,55,102,0.10)]"
+      >
+        <defs>
+          <!-- Exact Crystalline Royal Navy, Cyan-Teal & Warm Amber-Gold Gradients -->
+          <linearGradient id="gradNavyTL" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#173766" />
+            <stop offset="100%" stop-color="#11284B" />
+          </linearGradient>
+
+          <linearGradient id="gradRoyalTealTL" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1E4D82" />
+            <stop offset="100%" stop-color="#22959E" />
+          </linearGradient>
+
+          <linearGradient id="gradCyanTR" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#6BD0CE" />
+            <stop offset="48%" stop-color="#41B8B9" />
+            <stop offset="100%" stop-color="#22959E" />
+          </linearGradient>
+
+          <linearGradient id="gradDeepTealTR" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1E4D82" />
+            <stop offset="100%" stop-color="#22959E" />
+          </linearGradient>
+
+          <linearGradient id="gradAmberLeft" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#264D78" />
+            <stop offset="48%" stop-color="#C59A4B" />
+            <stop offset="100%" stop-color="#D7AE61" />
+          </linearGradient>
+
+          <linearGradient id="gradAmberRight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C59A4B" />
+            <stop offset="46%" stop-color="#D7AE61" />
+            <stop offset="100%" stop-color="#41B8B9" />
+          </linearGradient>
+
+          <linearGradient id="gradNavyBL" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#22959E" />
+            <stop offset="52%" stop-color="#1E4D82" />
+            <stop offset="100%" stop-color="#173766" />
+          </linearGradient>
+
+          <linearGradient id="gradTealBR" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22959E" />
+            <stop offset="62%" stop-color="#41B8B9" />
+            <stop offset="100%" stop-color="#6BD0CE" />
+          </linearGradient>
+
+          <!-- Central Luminous Aura -->
+          <radialGradient id="coreAura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+            <stop offset="32%" stop-color="#6BD0CE" stop-opacity="0.58" />
+            <stop offset="68%" stop-color="#22959E" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#173766" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Diagonal Prismatic Sheen Gradient -->
+          <linearGradient id="prismaticSheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+            <stop offset="45%" stop-color="#E6FEFF" stop-opacity="0.78" />
+            <stop offset="58%" stop-color="#FFF4D6" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Glow Filters -->
+          <filter id="pulseGlow" x="-45%" y="-45%" width="190%" height="190%">
+            <feGaussianBlur stdDeviation="3.0" result="blurA" />
+            <feGaussianBlur stdDeviation="7.0" result="blurB" />
+            <feMerge>
+              <feMergeNode in="blurB" />
+              <feMergeNode in="blurA" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="wireGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2.0" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <!-- Exact Geometric X Silhouette Clip -->
+          <clipPath id="xSilhouetteClip">
+            <polygon points="96,64 192,64 250,152 308,64 404,64 302,218 404,372 308,372 250,284 192,372 96,372 198,218" />
+          </clipPath>
+        </defs>
+
+        <!-- STAGE 3: Prismatic Liquid-Crystal Triangular Facets -->
+        <g id="crystallineFacets" clip-path="url(#xSilhouetteClip)">
+          <!-- Center Core Diamond Facets -->
+          <polygon class="crystal-facet" data-order="0" points="250,152 198,218 250,218" fill="#1E4D82" />
+          <polygon class="crystal-facet" data-order="1" points="250,152 302,218 250,218" fill="#22959E" />
+          <polygon class="crystal-facet" data-order="2" points="198,218 250,284 250,218" fill="#238896" />
+          <polygon class="crystal-facet" data-order="3" points="302,218 250,284 250,218" fill="#183E6E" />
+
+          <!-- Warm Amber-Gold Waist Facets -->
+          <polygon class="crystal-facet" data-order="4" points="146,140 173,114 198,218" fill="url(#gradAmberLeft)" />
+          <polygon class="crystal-facet" data-order="5" points="302,218 354,296 327,322" fill="url(#gradAmberRight)" />
+
+          <!-- Inner Structural Folds -->
+          <polygon class="crystal-facet" data-order="6" points="173,114 250,152 198,218" fill="#142F59" />
+          <polygon class="crystal-facet" data-order="7" points="250,152 327,114 302,218" fill="#289CA4" />
+          <polygon class="crystal-facet" data-order="8" points="198,218 250,284 173,322" fill="#2698A1" />
+          <polygon class="crystal-facet" data-order="9" points="302,218 327,322 250,284" fill="#173766" />
+
+          <!-- Top-Left Royal Navy Wing -->
+          <polygon class="crystal-facet" data-order="10" points="192,64 250,152 173,114" fill="url(#gradRoyalTealTL)" />
+          <polygon class="crystal-facet" data-order="12" points="96,64 192,64 173,114" fill="url(#gradNavyTL)" />
+          <polygon class="crystal-facet" data-order="14" points="96,64 173,114 146,140" fill="#1B4272" />
+
+          <!-- Top-Right Luminous Cyan-Teal Crown -->
+          <polygon class="crystal-facet" data-order="11" points="308,64 327,114 250,152" fill="#6BD0CE" />
+          <polygon class="crystal-facet" data-order="13" points="308,64 404,64 327,114" fill="url(#gradCyanTR)" />
+          <polygon class="crystal-facet" data-order="15" points="404,64 327,114 302,218" fill="url(#gradDeepTealTR)" />
+
+          <!-- Bottom-Left Navy-Teal Wing -->
+          <polygon class="crystal-facet" data-order="16" points="173,322 250,284 192,372" fill="#1E4D82" />
+          <polygon class="crystal-facet" data-order="18" points="198,218 173,322 96,372" fill="url(#gradNavyBL)" />
+          <polygon class="crystal-facet" data-order="20" points="96,372 173,322 192,372" fill="#142C54" />
+
+          <!-- Bottom-Right Vibrant Teal Wing -->
+          <polygon class="crystal-facet" data-order="17" points="250,284 327,322 308,372" fill="#228694" />
+          <polygon class="crystal-facet" data-order="19" points="327,322 354,296 404,372" fill="url(#gradTealBR)" />
+          <polygon class="crystal-facet" data-order="21" points="327,322 404,372 308,372" fill="#32A9AE" />
+
+          <!-- Central Luminous Glow -->
+          <circle id="coreGlow" cx="250" cy="218" r="88" fill="url(#coreAura)" class="core-glow" />
+
+          <!-- Stage 3: Diagonal Prismatic Sheen Sweep -->
+          <rect
+            id="prismaticSheen"
+            x="130"
+            y="10"
+            width="135"
+            height="430"
+            fill="url(#prismaticSheenGrad)"
+            transform="rotate(26 250 218)"
+            class="prismatic-sheen"
+          />
+        </g>
+
+        <!-- STAGE 2: Outer X Blueprint Skeleton (Traces during Stage 2, dissolves as glass locks in) -->
+        <polygon
+          id="skeletonOutline"
+          class="skeleton-outline"
+          points="96,64 192,64 250,152 308,64 404,64 302,218 404,372 308,372 250,284 192,372 96,372 198,218"
+          fill="none"
+          stroke="#22959E"
+          stroke-width="1.6"
+          filter="url(#wireGlow)"
+        />
+
+        <!-- STAGE 2: Internal Luminous Wireframe Lattice & Circuit Cage -->
+        <g id="internalLattice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Central Square Circuit Cage & Diamond Grid -->
+          <rect class="lattice-wire" data-stage="cage" stroke="#7AE8F5" stroke-width="1.35"
+            x="216" y="184" width="68" height="68" />
+          <polygon class="lattice-wire" data-stage="cage" stroke="#AEF7FF" stroke-width="1.45"
+            points="250,164 304,218 250,272 196,218" />
+
+          <!-- Diagonal Energy Spines shooting outward from the 4 corner nodes to X tips -->
+          <polyline class="lattice-wire" data-stage="spines" stroke="#C4F8FF" stroke-width="1.9"
+            points="216,184 173,114 96,64" />
+          <polyline class="lattice-wire" data-stage="spines" stroke="#EDFEFF" stroke-width="2.1"
+            points="284,184 327,114 404,64" />
+          <polyline class="lattice-wire" data-stage="spines" stroke="#C4F8FF" stroke-width="1.9"
+            points="216,252 173,322 96,372" />
+          <polyline class="lattice-wire" data-stage="spines" stroke="#C4F8FF" stroke-width="1.9"
+            points="284,252 327,322 404,372" />
+
+          <!-- Internal Chevron & Triangular Truss Traces -->
+          <polyline class="lattice-wire" data-stage="truss" stroke="#9DF2FC" stroke-width="1.4"
+            points="173,114 198,218 173,322" />
+          <polyline class="lattice-wire" data-stage="truss" stroke="#9DF2FC" stroke-width="1.4"
+            points="327,114 302,218 327,322" />
+          <polyline class="lattice-wire" data-stage="truss" stroke="#E5C075" stroke-width="1.25"
+            points="173,114 250,152 327,114" />
+          <polyline class="lattice-wire" data-stage="truss" stroke="#E5C075" stroke-width="1.25"
+            points="173,322 250,284 327,322" />
+        </g>
+
+        <!-- STAGE 4: Live Ambient Current Traveling Inward from Outer X Tips to Center -->
+        <g id="ambientCurrents" fill="none" stroke-linecap="round" filter="url(#wireGlow)">
+          <polyline class="inward-current" stroke="#E8FEFF" stroke-width="2.4" points="96,64 173,114 216,184" />
+          <polyline class="inward-current" stroke="#FFFFFF" stroke-width="2.6" points="404,64 327,114 284,184" />
+          <polyline class="inward-current" stroke="#E8FEFF" stroke-width="2.4" points="96,372 173,322 216,252" />
+          <polyline class="inward-current" stroke="#E8FEFF" stroke-width="2.4" points="404,372 327,322 284,252" />
+        </g>
+
+        <!-- STAGE 1 & 2: Four Glowing Corner Circuit Nodes + Diamond Vertices -->
+        <g id="circuitNodes" filter="url(#wireGlow)">
+          <circle class="circuit-node" cx="216" cy="184" r="4.6" fill="#BDF9FF" />
+          <circle class="circuit-node" cx="284" cy="184" r="4.6" fill="#BDF9FF" />
+          <circle class="circuit-node" cx="216" cy="252" r="4.6" fill="#BDF9FF" />
+          <circle class="circuit-node" cx="284" cy="252" r="4.6" fill="#BDF9FF" />
+          <circle class="circuit-node" cx="250" cy="164" r="3.1" fill="#E8FEFF" />
+          <circle class="circuit-node" cx="250" cy="272" r="3.1" fill="#E8FEFF" />
+        </g>
+
+        <!-- STAGE 1: Central Electrical Heartbeat Waveform (—/\/—) -->
+        <g id="waveformGroup" filter="url(#pulseGlow)">
+          <!-- Luminous Cyan Halo -->
+          <polyline
+            id="waveHalo"
+            points="196,218 231,218 249,178 251,258 269,218 304,218"
+            fill="none"
+            stroke="#41B8B9"
+            stroke-width="6.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.62"
+            class="wave-draw"
+          />
+          <!-- Crisp White Core Trace -->
+          <polyline
+            id="waveCore"
+            points="196,218 231,218 249,178 251,258 269,218 304,218"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="wave-draw"
+          />
+          <!-- Stage 4: Live Heartbeat Surge -->
+          <polyline
+            id="centerHeartbeatSurge"
+            points="196,218 231,218 249,178 251,258 269,218 304,218"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="4.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="center-heartbeat-surge"
+          />
+        </g>
+      </svg>
+    </div>
+
+    <!-- STAGE 4: Kinetic Typography Lockup -->
+    <div class="mt-2 sm:mt-3 flex flex-col items-center text-center">
+      <div class="px-3 py-1">
+        <h1
+          id="brandTitle"
+          class="title-wipe text-[#0D0E10] font-semibold text-2xl sm:text-3xl md:text-[34px] uppercase leading-none"
+        >
+          SIMULATE X
+        </h1>
+      </div>
+      <div class="px-3 py-1 -mt-0.5">
+        <p
+          id="brandSubtitle"
+          class="subtitle-fade text-[#1A1D22] font-medium text-xs sm:text-sm md:text-[15px] uppercase leading-none"
+        >
+          (ELECTRICAL)
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimal Bottom-Right Replay Button -->
+  <div class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40">
+    <button
+      id="replayBtn"
+      type="button"
+      aria-label="Replay opening animation"
+      class="group flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/80 hover:bg-white active:scale-95 backdrop-blur-md border border-[#173766]/15 text-[#173766] text-[11px] font-semibold tracking-[0.16em] uppercase shadow-[0_4px_18px_rgba(23,55,102,0.06)] transition-all duration-200 cursor-pointer"
+    >
+      <svg
+        class="w-3.5 h-3.5 text-[#22959E] transition-transform duration-500 group-hover:-rotate-180"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>Replay</span>
+    </button>
+  </div>
+
+  <script>
+    /**
+     * SIMULATE X (ELECTRICAL) — "High-Voltage Arc & Blueprint-to-Crystal" Choreography
+     * ---------------------------------------------------------------------------------
+     * Stage 1 (0.0s – 0.8s): Blueprint grid & horizontal cyan laser sweep drawing the
+     *                        central electrical waveform (—/\/—) with a live spark tip.
+     * Stage 2 (0.6s – 1.5s): Electric wireframe traces shoot diagonally outward from the
+     *                        four corner nodes to construct the X skeleton & lattice,
+     *                        with crisp electric arc discharges crackling at the vertices.
+     * Stage 3 (1.3s – 2.3s): Prismatic liquid-crystal facets snap into place with light
+     *                        refraction gradients, followed by a diagonal prismatic flash
+     *                        as the background blueprint grid dissolves away cleanly.
+     * Stage 4 (2.0s – 3.0s+): Kinetic horizontal mask wipe for SIMULATE X + (ELECTRICAL),
+     *                         entering a live ambient loop where current travels periodically
+     *                         from the outer X tips into the center heartbeat pulse.
+     */
+
+    (function () {
+      const canvas = document.getElementById('arcCanvas');
+      const ctx = canvas.getContext('2d');
+      const splashContainer = document.getElementById('splashContainer');
+      const emblemParallax = document.getElementById('emblemParallax');
+      const blueprintGrid = document.getElementById('blueprintGrid');
+      const blueprintReticle = document.getElementById('blueprintReticle');
+      const laserScanline = document.getElementById('laserScanline');
+      const replayBtn = document.getElementById('replayBtn');
+
+      // SVG Elements
+      const waveHalo = document.getElementById('waveHalo');
+      const waveCore = document.getElementById('waveCore');
+      const circuitNodes = Array.from(document.querySelectorAll('.circuit-node'));
+      const skeletonOutline = document.getElementById('skeletonOutline');
+      const latticeWires = Array.from(document.querySelectorAll('.lattice-wire'));
+      const crystalFacets = Array.from(document.querySelectorAll('.crystal-facet'));
+      const coreGlow = document.getElementById('coreGlow');
+      const prismaticSheen = document.getElementById('prismaticSheen');
+      const brandTitle = document.getElementById('brandTitle');
+      const brandSubtitle = document.getElementById('brandSubtitle');
+
+      let scheduledTimers = [];
+      let electricArcs = [];
+      let sparkParticles = [];
+      let ambientMotes = [];
+      let laserTracer = null;
+      let width = 0;
+      let height = 0;
+      let isIdleLive = false;
+
+      // Exact SVG waveform polyline points (in 500x500 viewBox)
+      const WAVE_POINTS = [
+        { x: 196, y: 218 },
+        { x: 231, y: 218 },
+        { x: 249, y: 178 },
+        { x: 251, y: 258 },
+        { x: 269, y: 218 },
+        { x: 304, y: 218 }
+      ];
+
+      // Key X vertices for high-voltage arc discharges (in 500x500 viewBox)
+      const VERTEX_PAIRS = [
+        [{ x: 216, y: 184 }, { x: 173, y: 114 }],
+        [{ x: 284, y: 184 }, { x: 327, y: 114 }],
+        [{ x: 216, y: 252 }, { x: 173, y: 322 }],
+        [{ x: 284, y: 252 }, { x: 327, y: 322 }],
+        [{ x: 173, y: 114 }, { x: 96, y: 64 }],
+        [{ x: 327, y: 114 }, { x: 404, y: 64 }],
+        [{ x: 173, y: 322 }, { x: 96, y: 372 }],
+        [{ x: 327, y: 322 }, { x: 404, y: 372 }],
+        [{ x: 173, y: 114 }, { x: 250, y: 152 }],
+        [{ x: 327, y: 114 }, { x: 250, y: 152 }]
+      ];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Convert SVG 500x500 viewBox point to live viewport screen coordinates
+      function svgToScreen(vx, vy) {
+        const rect = emblemParallax.getBoundingClientRect();
+        return {
+          x: rect.left + (vx / 500) * rect.width,
+          y: rect.top + (vy / 500) * rect.height
+        };
+      }
+
+      // Emit fine electrical sparks at a screen coordinate
+      function spawnSparks(sx, sy, count, palette = ['#41B8B9', '#6BD0CE', '#FFFFFF', '#C59A4B']) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.2 + Math.random() * 4.4;
+          sparkParticles.push({
+            x: sx,
+            y: sy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 1.0 + Math.random() * 1.9,
+            alpha: 1,
+            decay: 0.025 + Math.random() * 0.025,
+            color: palette[i % palette.length]
+          });
+        }
+      }
+
+      // Spawn a jagged high-voltage electrical arc between two SVG vertices
+      function spawnElectricArc(p1Svg, p2Svg, color = '#41B8B9') {
+        const a = svgToScreen(p1Svg.x, p1Svg.y);
+        const b = svgToScreen(p2Svg.x, p2Svg.y);
+        const segments = 7;
+        const points = [a];
+
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+
+        for (let i = 1; i < segments; i++) {
+          const t = i / segments;
+          const jitter = (Math.random() - 0.5) * 14 * Math.sin(t * Math.PI);
+          points.push({
+            x: a.x + dx * t + nx * jitter,
+            y: a.y + dy * t + ny * jitter
+          });
+        }
+        points.push(b);
+
+        electricArcs.push({
+          points,
+          alpha: 1,
+          decay: 0.055 + Math.random() * 0.03,
+          color
+        });
+
+        spawnSparks(b.x, b.y, 5, ['#41B8B9', '#6BD0CE', '#C59A4B']);
+      }
+
+      // Start the glowing spark tip tracer that follows the central heartbeat waveform
+      function startWaveformSparkTracer(durationMs) {
+        const segLengths = [];
+        let totalLen = 0;
+        for (let i = 0; i < WAVE_POINTS.length - 1; i++) {
+          const d = Math.hypot(
+            WAVE_POINTS[i + 1].x - WAVE_POINTS[i].x,
+            WAVE_POINTS[i + 1].y - WAVE_POINTS[i].y
+          );
+          segLengths.push(d);
+          totalLen += d;
+        }
+
+        laserTracer = {
+          startTime: performance.now(),
+          duration: durationMs,
+          segLengths,
+          totalLen
+        };
+      }
+
+      // Seed subtle ambient cyan & amber motes for Stage 4
+      function initAmbientMotes() {
+        ambientMotes = [];
+        const tones = ['#22959E', '#41B8B9', '#C59A4B', '#1E4D82'];
+        for (let i = 0; i < 24; i++) {
+          ambientMotes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: -0.12 - Math.random() * 0.24,
+            r: 1.0 + Math.random() * 1.6,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.015 + Math.random() * 0.02,
+            color: tones[i % tones.length]
+          });
+        }
+      }
+
+      initAmbientMotes();
+
+      // 60fps Canvas Render Loop
+      function renderLoop(now) {
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Active Waveform Laser Spark Tip (Stage 1)
+        if (laserTracer) {
+          const elapsed = now - laserTracer.startTime;
+          const progress = Math.min(1, elapsed / laserTracer.duration);
+          const targetDist = progress * laserTracer.totalLen;
+
+          let acc = 0;
+          let currentSvgPt = WAVE_POINTS[0];
+          for (let i = 0; i < laserTracer.segLengths.length; i++) {
+            const segL = laserTracer.segLengths[i];
+            if (acc + segL >= targetDist) {
+              const localT = (targetDist - acc) / (segL || 1);
+              currentSvgPt = {
+                x: WAVE_POINTS[i].x + (WAVE_POINTS[i + 1].x - WAVE_POINTS[i].x) * localT,
+                y: WAVE_POINTS[i].y + (WAVE_POINTS[i + 1].y - WAVE_POINTS[i].y) * localT
+              };
+              break;
+            }
+            acc += segL;
+          }
+
+          const screenPt = svgToScreen(currentSvgPt.x, currentSvgPt.y);
+
+          // Luminous cyan-white spark head
+          const grad = ctx.createRadialGradient(screenPt.x, screenPt.y, 0, screenPt.x, screenPt.y, 16);
+          grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+          grad.addColorStop(0.35, 'rgba(107, 208, 206, 0.9)');
+          grad.addColorStop(1, 'rgba(34, 149, 158, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(screenPt.x, screenPt.y, 16, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (Math.random() < 0.65) {
+            spawnSparks(screenPt.x, screenPt.y, 2, ['#41B8B9', '#FFFFFF', '#6BD0CE']);
+          }
+
+          if (progress >= 1) {
+            spawnSparks(screenPt.x, screenPt.y, 12, ['#41B8B9', '#FFFFFF', '#C59A4B']);
+            laserTracer = null;
+          }
+        }
+
+        // 2. Jagged High-Voltage Electric Arcs (Stage 2)
+        for (let i = electricArcs.length - 1; i >= 0; i--) {
+          const arc = electricArcs[i];
+          arc.alpha -= arc.decay;
+          if (arc.alpha <= 0) {
+            electricArcs.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = arc.alpha;
+          ctx.strokeStyle = arc.color;
+          ctx.lineWidth = 1.8;
+          ctx.shadowColor = arc.color;
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.moveTo(arc.points[0].x, arc.points[0].y);
+          for (let j = 1; j < arc.points.length; j++) {
+            ctx.lineTo(arc.points[j].x, arc.points[j].y);
+          }
+          ctx.stroke();
+
+          // Hot white inner core filament
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(arc.points[0].x, arc.points[0].y);
+          for (let j = 1; j < arc.points.length; j++) {
+            ctx.lineTo(arc.points[j].x, arc.points[j].y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 3. Directional Spark Particles
+        for (let i = sparkParticles.length - 1; i >= 0; i--) {
+          const p = sparkParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.94;
+          p.vy *= 0.94;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            sparkParticles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 4. Subtle Ambient Floating Motes (Stage 4)
+        if (isIdleLive) {
+          for (let i = 0; i < ambientMotes.length; i++) {
+            const m = ambientMotes[i];
+            m.x += m.vx;
+            m.y += m.vy;
+            m.phase += m.speed;
+
+            if (m.y < -12) m.y = height + 12;
+            if (m.x < -12) m.x = width + 12;
+            if (m.x > width + 12) m.x = -12;
+
+            const alpha = 0.14 + 0.24 * (0.5 + 0.5 * Math.sin(m.phase));
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = m.color;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(renderLoop);
+      }
+
+      function later(fn, delay) {
+        const id = setTimeout(fn, delay);
+        scheduledTimers.push(id);
+        return id;
+      }
+
+      function clearTimers() {
+        scheduledTimers.forEach(id => clearTimeout(id));
+        scheduledTimers = [];
+      }
+
+      // Reset all layers cleanly
+      function resetAnimation() {
+        clearTimers();
+        isIdleLive = false;
+        laserTracer = null;
+        electricArcs = [];
+        sparkParticles = [];
+
+        splashContainer.classList.remove('idle-live');
+
+        // Stage 1 reset
+        blueprintGrid.classList.remove('active', 'dissolved');
+        blueprintReticle.classList.remove('active', 'dissolved');
+        laserScanline.classList.remove('sweep');
+        void laserScanline.offsetWidth;
+
+        waveHalo.classList.remove('lit');
+        waveCore.classList.remove('lit');
+        circuitNodes.forEach(n => n.classList.remove('active'));
+
+        // Stage 2 reset
+        skeletonOutline.classList.remove('traced', 'settled');
+        latticeWires.forEach(w => w.classList.remove('traced'));
+
+        // Stage 3 reset
+        crystalFacets.forEach(f => f.classList.remove('crystallized'));
+        coreGlow.classList.remove('active');
+        prismaticSheen.classList.remove('flash');
+        void prismaticSheen.offsetWidth;
+
+        // Stage 4 reset
+        brandTitle.classList.remove('revealed');
+        brandSubtitle.classList.remove('revealed');
+      }
+
+      // Execute the 4-Stage "High-Voltage Arc & Blueprint-to-Crystal" Choreography
+      function playChoreography() {
+        resetAnimation();
+
+        // ===================================================================
+        // STAGE 1 — Oscilloscope Trace & Blueprint Grid (0.0s – 0.8s)
+        // ===================================================================
+        later(() => {
+          blueprintGrid.classList.add('active');
+          blueprintReticle.classList.add('active');
+          laserScanline.classList.add('sweep');
+        }, 40);
+
+        later(() => {
+          waveHalo.classList.add('lit');
+          waveCore.classList.add('lit');
+          startWaveformSparkTracer(540);
+        }, 160);
+
+        // ===================================================================
+        // STAGE 2 — Wireframe Lattice & High-Voltage Arcs (0.6s – 1.5s)
+        // ===================================================================
+        later(() => {
+          // Illuminate the four corner circuit nodes
+          circuitNodes.forEach((node, idx) => {
+            later(() => node.classList.add('active'), idx * 35);
+          });
+
+          // Trace central circuit cage & outer X skeleton
+          skeletonOutline.classList.add('traced');
+          latticeWires.forEach((wire, idx) => {
+            const stage = wire.getAttribute('data-stage');
+            const wireDelay = stage === 'cage' ? 0 : stage === 'spines' ? 95 : 190;
+            later(() => wire.classList.add('traced'), wireDelay + idx * 22);
+          });
+
+          // Fire crackling high-voltage arcs along the vertices
+          VERTEX_PAIRS.forEach((pair, idx) => {
+            later(() => {
+              const arcTone = idx >= 8 ? '#C59A4B' : '#41B8B9';
+              spawnElectricArc(pair[0], pair[1], arcTone);
+            }, 80 + idx * 55);
+          });
+        }, 620);
+
+        // ===================================================================
+        // STAGE 3 — Prismatic Liquid-Crystal Fill & Specular Flash (1.3s – 2.3s)
+        // ===================================================================
+        later(() => {
+          coreGlow.classList.add('active');
+
+          // Snap triangular facets into polarized crystalline glass
+          crystalFacets.forEach(facet => {
+            const order = parseInt(facet.getAttribute('data-order') || '0', 10);
+            later(() => {
+              facet.classList.add('crystallized');
+            }, order * 24);
+          });
+        }, 1300);
+
+        // Prismatic sheen sweep + dissolve background blueprint grid cleanly
+        later(() => {
+          prismaticSheen.classList.add('flash');
+          skeletonOutline.classList.add('settled');
+          blueprintGrid.classList.add('dissolved');
+          blueprintReticle.classList.add('dissolved');
+        }, 1780);
+
+        // ===================================================================
+        // STAGE 4 — Kinetic Typography Lockup & Live Ambient State (2.0s – 3.0s+)
+        // ===================================================================
+        later(() => {
+          brandTitle.classList.add('revealed');
+        }, 2020);
+
+        later(() => {
+          brandSubtitle.classList.add('revealed');
+        }, 2240);
+
+        later(() => {
+          isIdleLive = true;
+          splashContainer.classList.add('idle-live');
+        }, 2850);
+      }
+
+      // Gentle 3D Mouse-Parallax Tilt on the Emblem
+      function handleParallax(e) {
+        if (!isIdleLive) return;
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        const nx = (cx / width - 0.5) * 2;
+        const ny = (cy / height - 0.5) * 2;
+
+        emblemParallax.style.transform = `perspective(960px) rotateY(${nx * 5.5}deg) rotateX(${-ny * 5.5}deg)`;
+      }
+
+      function resetParallax() {
+        emblemParallax.style.transform = 'perspective(960px) rotateY(0deg) rotateX(0deg)';
+      }
+
+      window.addEventListener('mousemove', handleParallax, { passive: true });
+      window.addEventListener('touchmove', handleParallax, { passive: true });
+      window.addEventListener('mouseleave', resetParallax);
+
+      function handleReplay() {
+        resetParallax();
+        playChoreography();
+      }
+
+      replayBtn.addEventListener('click', handleReplay);
+      emblemParallax.addEventListener('click', handleReplay);
+      emblemParallax.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleReplay();
+        }
+      });
+
+      window.addEventListener('load', () => {
+        requestAnimationFrame(renderLoop);
+        playChoreography();
+      });
+    })();
+  </script>
+</body>
+</html>

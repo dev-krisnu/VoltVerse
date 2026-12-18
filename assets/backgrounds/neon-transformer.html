@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* sx-embed: quality cap, no audio, pausable animation, theme flag */
+(function(){var q=new URLSearchParams(location.search),cap=parseFloat(q.get('dpr')||'1.5'),real=window.devicePixelRatio||1;
+try{Object.defineProperty(window,'devicePixelRatio',{get:function(){return Math.min(real,cap)}})}catch(e){}
+window.AudioContext=window.webkitAudioContext=undefined;
+var paused=false,queue=[],raf=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raf(cb)};
+addEventListener('message',function(e){var d=e.data||{};if(d.type==='sx-pause')paused=true;else if(d.type==='sx-resume'&&paused){paused=false;var l=queue;queue=[];l.forEach(function(f){raf(f)})}});
+var t=q.get('theme')==='light'?'light':'dark';document.documentElement.setAttribute('data-sx-theme',t);if(t==='dark')document.documentElement.classList.add('dark');
+})();</script><style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.block{display:block}.hidden{display:none}.h-screen{height:100vh}.w-screen{width:100vw}.resize{resize:both}.overflow-hidden{overflow:hidden}.bg-\[\#05080f\]{--tw-bg-opacity:1;background-color:rgb(5 8 15/var(--tw-bg-opacity,1))}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}html,body{margin:0;overflow:hidden}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Minimal Neon Transformer & Transmission Tower Background</title>
+    
+    <style>
+        /* Unobstructed 100vw x 100vh passive viewport with zero scrollbars */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #05080f;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen overflow-hidden bg-[#05080f]">
+
+    <!-- Purely Passive, Unobstructed Full-Screen Neon Electrical Background Canvas -->
+    <canvas id="neonElectricalCanvas"></canvas>
+
+    <script>
+        /**
+         * Minimal Neon Transformer & High-Voltage Transmission Tower Background
+         *
+         * Architectural layers (100% passive, zero pointer/mouse/touch listeners):
+         * 1. Deep matte midnight-obsidian (#05080f) base with radial vignette & ultra-faint dot matrix
+         * 2. Minimalist single-line neon transformer core (laminated core columns, interlocking cyan & amber-gold windings, circulating flux loops)
+         * 3. Geometric lattice high-voltage transmission tower silhouette with cross-arms, ceramic insulator strings & catenary conductors
+         * 4. Calm neon current pulses flowing through windings, catenary spans, and hairline top/bottom perimeter PCB busbars
+         */
+        window.onload = function () {
+            const canvas = document.getElementById('neonElectricalCanvas');
+            const ctx = canvas.getContext('2d', { alpha: false });
+
+            // Refined Minimal Neon-Blueprint Palette
+            const PALETTE = {
+                bgCore: '#09101d',
+                bgEdge: '#05080f',
+                dotMinor: 'rgba(0, 229, 255, 0.055)',
+                dotMajor: 'rgba(0, 229, 255, 0.11)',
+                neonCyan: '#00e5ff',
+                neonCyanDim: 'rgba(0, 229, 255, 0.24)',
+                neonCyanFaint: 'rgba(0, 229, 255, 0.09)',
+                neonAmber: '#ffbe3b',
+                neonAmberDim: 'rgba(255, 190, 59, 0.24)',
+                neonAmberFaint: 'rgba(255, 190, 59, 0.09)',
+                steelLattice: 'rgba(148, 184, 218, 0.22)',
+                steelSub: 'rgba(148, 184, 218, 0.11)',
+                busbarTrace: 'rgba(0, 229, 255, 0.14)',
+                busbarAmber: 'rgba(255, 190, 59, 0.13)',
+                viaCore: '#05080f'
+            };
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Scene geometry & ambient current packet state
+            let scene = null;
+            let busbars = [];
+            let packets = [];
+
+            /**
+             * Handles viewport resizing and high-DPI scaling, rebuilding responsive coordinates
+             */
+            function handleResize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                buildSceneArchitecture();
+            }
+
+            /**
+             * Helper to create a constant-velocity polyline path for smooth current pulses
+             */
+            function createPolylinePath(points, isAmber = false, isPrimary = true) {
+                const segments = [];
+                let totalLength = 0;
+
+                for (let i = 0; i < points.length - 1; i++) {
+                    const p1 = points[i];
+                    const p2 = points[i + 1];
+                    const len = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+                    if (len > 0.5) {
+                        segments.push({ p1, p2, len, startDist: totalLength });
+                        totalLength += len;
+                    }
+                }
+
+                return { points, segments, totalLength, isAmber, isPrimary };
+            }
+
+            /**
+             * Samples an interpolated coordinate along a polyline path at normalized t in [0, 1]
+             */
+            function samplePolyline(path, t) {
+                const target = Math.max(0, Math.min(1, t)) * path.totalLength;
+                for (let i = 0; i < path.segments.length; i++) {
+                    const seg = path.segments[i];
+                    if (target <= seg.startDist + seg.len || i === path.segments.length - 1) {
+                        const localT = seg.len > 0 ? (target - seg.startDist) / seg.len : 0;
+                        return {
+                            x: seg.p1.x + (seg.p2.x - seg.p1.x) * localT,
+                            y: seg.p1.y + (seg.p2.y - seg.p1.y) * localT
+                        };
+                    }
+                }
+                return path.points[0];
+            }
+
+            /**
+             * Evaluates a point along a quadratic Bezier curve at normalized t in [0, 1]
+             */
+            function sampleQuadraticBezier(p0, p1, p2, t) {
+                const inv = 1 - t;
+                return {
+                    x: inv * inv * p0.x + 2 * inv * t * p1.x + t * t * p2.x,
+                    y: inv * inv * p0.y + 2 * inv * t * p1.y + t * t * p2.y
+                };
+            }
+
+            /**
+             * Computes responsive coordinates for the neon transformer, lattice tower,
+             * catenary conductors, and minimal perimeter PCB busbar traces
+             */
+            function buildSceneArchitecture() {
+                const isMobile = width < 700;
+                const cy = height * 0.52;
+
+                // 1. Transformer Architecture (Left / Center-Left)
+                const txCenterX = isMobile ? width * 0.27 : width * 0.29;
+                const txCenterY = cy;
+                const coreHalfW = isMobile ? Math.min(28, width * 0.065) : Math.min(44, width * 0.036);
+                const coreHalfH = isMobile ? Math.min(64, height * 0.11) : Math.min(92, height * 0.15);
+                const coilRadius = isMobile ? coreHalfW * 0.62 : coreHalfW * 0.66;
+                const coilCount = 5;
+
+                // Primary (left) & Secondary (right) coil centers
+                const priX = txCenterX - coreHalfW;
+                const secX = txCenterX + coreHalfW;
+
+                // Primary feeder leads entering from left edge
+                const feederTopY = txCenterY - coreHalfH * 0.64;
+                const feederBotY = txCenterY + coreHalfH * 0.64;
+
+                // Secondary output bushing terminals exiting toward the transmission tower
+                const bushTopStart = { x: secX + coilRadius * 0.7, y: txCenterY - coreHalfH * 0.64 };
+                const bushMidStart = { x: secX + coilRadius * 0.7, y: txCenterY };
+                const bushBotStart = { x: secX + coilRadius * 0.7, y: txCenterY + coreHalfH * 0.64 };
+
+                const riserX = txCenterX + coreHalfW * (isMobile ? 2.15 : 2.55);
+                const subBusTop = { x: riserX, y: txCenterY - coreHalfH * 1.15 };
+                const subBusMid = { x: riserX + (isMobile ? 10 : 18), y: txCenterY - coreHalfH * 0.72 };
+                const subBusBot = { x: riserX, y: txCenterY - coreHalfH * 0.28 };
+
+                // 2. High-Voltage Lattice Transmission Tower Architecture (Center-Right / Right)
+                const towerX = isMobile ? width * 0.77 : width * 0.73;
+                const towerBaseY = cy + (isMobile ? Math.min(135, height * 0.25) : Math.min(185, height * 0.29));
+                const towerTopY = cy - (isMobile ? Math.min(145, height * 0.26) : Math.min(195, height * 0.30));
+                const towerH = towerBaseY - towerTopY;
+
+                const baseHalfW = isMobile ? Math.min(34, width * 0.08) : Math.min(54, width * 0.044);
+                const waistHalfW = baseHalfW * 0.36;
+                const waistY = towerTopY + towerH * 0.36;
+                const peakY = towerTopY - towerH * 0.11;
+
+                // Three horizontal cross-arms for 3-phase high-voltage conductors
+                const arm1Y = towerTopY + towerH * 0.10;
+                const arm2Y = towerTopY + towerH * 0.24;
+                const arm3Y = towerTopY + towerH * 0.38;
+
+                const arm1Span = baseHalfW * 1.15;
+                const arm2Span = baseHalfW * 1.48;
+                const arm3Span = baseHalfW * 1.24;
+                const insLen = isMobile ? 13 : 18;
+
+                // Tower insulator tip attachment points (left side receiving from transformer, right side outgoing)
+                const towerInsulators = [
+                    {
+                        armLeft: { x: towerX - arm1Span, y: arm1Y },
+                        tipLeft: { x: towerX - arm1Span, y: arm1Y + insLen },
+                        armRight: { x: towerX + arm1Span, y: arm1Y },
+                        tipRight: { x: towerX + arm1Span, y: arm1Y + insLen },
+                        isAmber: false
+                    },
+                    {
+                        armLeft: { x: towerX - arm2Span, y: arm2Y },
+                        tipLeft: { x: towerX - arm2Span, y: arm2Y + insLen },
+                        armRight: { x: towerX + arm2Span, y: arm2Y },
+                        tipRight: { x: towerX + arm2Span, y: arm2Y + insLen },
+                        isAmber: true
+                    },
+                    {
+                        armLeft: { x: towerX - arm3Span, y: arm3Y },
+                        tipLeft: { x: towerX - arm3Span, y: arm3Y + insLen },
+                        armRight: { x: towerX + arm3Span, y: arm3Y },
+                        tipRight: { x: towerX + arm3Span, y: arm3Y + insLen },
+                        isAmber: false
+                    }
+                ];
+
+                // 3. Catenary Conductors spanning Transformer -> Tower -> Off-screen Right
+                const catenarySpans = [
+                    {
+                        p0: subBusTop,
+                        p2: towerInsulators[0].tipLeft,
+                        sag: isMobile ? 26 : 38,
+                        isAmber: false
+                    },
+                    {
+                        p0: subBusMid,
+                        p2: towerInsulators[1].tipLeft,
+                        sag: isMobile ? 30 : 44,
+                        isAmber: true
+                    },
+                    {
+                        p0: subBusBot,
+                        p2: towerInsulators[2].tipLeft,
+                        sag: isMobile ? 28 : 40,
+                        isAmber: false
+                    }
+                ].map(span => ({
+                    p0: span.p0,
+                    p1: {
+                        x: (span.p0.x + span.p2.x) * 0.5,
+                        y: Math.max(span.p0.y, span.p2.y) + span.sag
+                    },
+                    p2: span.p2,
+                    isAmber: span.isAmber
+                }));
+
+                // Outgoing right-hand catenary spans exiting gracefully off the right edge
+                const outgoingSpans = towerInsulators.map((ins, idx) => {
+                    const p0 = ins.tipRight;
+                    const p2 = { x: width + 20, y: p0.y + (idx === 1 ? 18 : 12) };
+                    return {
+                        p0,
+                        p1: { x: (p0.x + p2.x) * 0.5, y: Math.max(p0.y, p2.y) + (isMobile ? 16 : 24) },
+                        p2,
+                        isAmber: ins.isAmber
+                    };
+                });
+
+                // Feeder & Riser polylines for continuous current bead movement
+                const feederPaths = [
+                    createPolylinePath([
+                        { x: -10, y: feederTopY },
+                        { x: priX - coilRadius * 0.7, y: feederTopY }
+                    ], false, true),
+                    createPolylinePath([
+                        { x: -10, y: feederBotY },
+                        { x: priX - coilRadius * 0.7, y: feederBotY }
+                    ], true, true),
+                    createPolylinePath([
+                        bushTopStart,
+                        { x: riserX, y: bushTopStart.y },
+                        subBusTop
+                    ], false, true),
+                    createPolylinePath([
+                        bushMidStart,
+                        { x: riserX + (isMobile ? 10 : 18), y: bushMidStart.y },
+                        subBusMid
+                    ], true, true),
+                    createPolylinePath([
+                        bushBotStart,
+                        { x: riserX, y: bushBotStart.y },
+                        subBusBot
+                    ], false, true)
+                ];
+
+                scene = {
+                    isMobile,
+                    txCenterX,
+                    txCenterY,
+                    coreHalfW,
+                    coreHalfH,
+                    coilRadius,
+                    coilCount,
+                    priX,
+                    secX,
+                    feederTopY,
+                    feederBotY,
+                    bushTopStart,
+                    bushMidStart,
+                    bushBotStart,
+                    subBusTop,
+                    subBusMid,
+                    subBusBot,
+                    towerX,
+                    towerBaseY,
+                    towerTopY,
+                    towerH,
+                    baseHalfW,
+                    waistHalfW,
+                    waistY,
+                    peakY,
+                    arm1Y,
+                    arm2Y,
+                    arm3Y,
+                    arm1Span,
+                    arm2Span,
+                    arm3Span,
+                    insLen,
+                    towerInsulators,
+                    catenarySpans,
+                    outgoingSpans,
+                    feederPaths
+                };
+
+                // 4. Minimal Top & Bottom Perimeter PCB Busbar Traces
+                busbars = [];
+                packets = [];
+
+                const insetY = isMobile ? Math.max(24, height * 0.045) : Math.max(36, height * 0.055);
+                const chamfer = isMobile ? 18 : 28;
+
+                // Top-left 45-degree busbar
+                busbars.push(createPolylinePath([
+                    { x: 0, y: insetY },
+                    { x: width * 0.16, y: insetY },
+                    { x: width * 0.16 + chamfer, y: insetY + chamfer },
+                    { x: width * (isMobile ? 0.42 : 0.34), y: insetY + chamfer }
+                ], false, true));
+
+                // Top-right 45-degree busbar
+                busbars.push(createPolylinePath([
+                    { x: width, y: insetY + 10 },
+                    { x: width * 0.82, y: insetY + 10 },
+                    { x: width * 0.82 - chamfer, y: insetY + 10 + chamfer },
+                    { x: width * (isMobile ? 0.58 : 0.64), y: insetY + 10 + chamfer }
+                ], true, true));
+
+                // Bottom-left 45-degree busbar
+                busbars.push(createPolylinePath([
+                    { x: 0, y: height - insetY - 10 },
+                    { x: width * 0.18, y: height - insetY - 10 },
+                    { x: width * 0.18 + chamfer, y: height - insetY - 10 - chamfer },
+                    { x: width * (isMobile ? 0.44 : 0.36), y: height - insetY - 10 - chamfer }
+                ], true, true));
+
+                // Bottom-right 45-degree busbar
+                busbars.push(createPolylinePath([
+                    { x: width, y: height - insetY },
+                    { x: width * 0.84, y: height - insetY },
+                    { x: width * 0.84 - chamfer, y: height - insetY - chamfer },
+                    { x: width * (isMobile ? 0.56 : 0.66), y: height - insetY - chamfer }
+                ], false, true));
+
+                // Spawn calm drifting energy beads for perimeter busbars
+                busbars.forEach((bar, idx) => {
+                    packets.push({
+                        type: 'busbar',
+                        index: idx,
+                        progress: (idx * 0.27) % 1,
+                        speed: 0.045 + (idx % 2) * 0.012,
+                        isAmber: bar.isAmber
+                    });
+                });
+
+                // Spawn calm current pulses along transformer feeders
+                feederPaths.forEach((fp, idx) => {
+                    packets.push({
+                        type: 'feeder',
+                        index: idx,
+                        progress: (idx * 0.21) % 1,
+                        speed: 0.085 + (idx % 2) * 0.015,
+                        isAmber: fp.isAmber
+                    });
+                });
+
+                // Spawn calm current pulses gliding across main catenary spans
+                catenarySpans.forEach((span, idx) => {
+                    packets.push({
+                        type: 'catenary',
+                        index: idx,
+                        progress: (idx * 0.33) % 1,
+                        speed: 0.068 + idx * 0.008,
+                        isAmber: span.isAmber
+                    });
+                    packets.push({
+                        type: 'catenary',
+                        index: idx,
+                        progress: (idx * 0.33 + 0.5) % 1,
+                        speed: 0.068 + idx * 0.008,
+                        isAmber: span.isAmber
+                    });
+                });
+
+                // Spawn calm current pulses along outgoing tower spans
+                outgoingSpans.forEach((span, idx) => {
+                    packets.push({
+                        type: 'outgoing',
+                        index: idx,
+                        progress: (idx * 0.37) % 1,
+                        speed: 0.095,
+                        isAmber: span.isAmber
+                    });
+                });
+            }
+
+            /**
+             * Layer 1: Deep matte midnight-obsidian canvas with subtle radial vignette
+             * and ultra-faint architectural engineering dot matrix
+             */
+            function drawBackdropAndDotMatrix() {
+                const cx = width * 0.5;
+                const cy = height * 0.5;
+                const maxR = Math.max(width, height) * 0.78;
+
+                // Subtle radial vignette
+                const bgGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR);
+                bgGrad.addColorStop(0, PALETTE.bgCore);
+                bgGrad.addColorStop(1, PALETTE.bgEdge);
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                // Ultra-faint hairline engineering dot matrix
+                const spacing = width < 700 ? 32 : 40;
+                const majorEvery = 4;
+                const cols = Math.ceil(width / spacing);
+                const rows = Math.ceil(height / spacing);
+                const offsetX = (width % spacing) * 0.5;
+                const offsetY = (height % spacing) * 0.5;
+
+                for (let c = 0; c <= cols; c++) {
+                    const x = offsetX + c * spacing;
+                    const isMajorCol = c % majorEvery === 0;
+                    for (let r = 0; r <= rows; r++) {
+                        const y = offsetY + r * spacing;
+                        const isMajor = isMajorCol && (r % majorEvery === 0);
+
+                        ctx.fillStyle = isMajor ? PALETTE.dotMajor : PALETTE.dotMinor;
+                        ctx.fillRect(x - 0.5, y - 0.5, isMajor ? 1.5 : 1, isMajor ? 1.5 : 1);
+                    }
+                }
+            }
+
+            /**
+             * Layer 2: Minimalist Single-Line Neon Transformer Core
+             * Dual magnetic core columns with laminated gap lines, interlocking cyan & amber-gold
+             * winding loops, and gentle circulating magnetic flux loops
+             */
+            function drawNeonTransformer(time) {
+                if (!scene) return;
+                const {
+                    txCenterX, txCenterY, coreHalfW, coreHalfH,
+                    coilRadius, coilCount, priX, secX,
+                    feederTopY, feederBotY,
+                    bushTopStart, bushMidStart, bushBotStart,
+                    subBusTop, subBusMid, subBusBot
+                } = scene;
+
+                // Hypnotic slow breathing glow intensity
+                const breath = 0.82 + 0.18 * Math.sin(time * 1.1);
+
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                // 1. Subtle inner magnetic core window & laminated vertical flux columns
+                const innerW = coreHalfW * 0.58;
+                const innerH = coreHalfH * 0.68;
+                const outerW = coreHalfW * 1.38;
+                const outerH = coreHalfH * 1.12;
+
+                // Outer core frame (subtle cool steel-cyan hairline)
+                ctx.beginPath();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = 'rgba(0, 229, 255, 0.16)';
+                ctx.roundRect(txCenterX - outerW, txCenterY - outerH, outerW * 2, outerH * 2, 6);
+                ctx.stroke();
+
+                // Inner core window frame
+                ctx.beginPath();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = 'rgba(0, 229, 255, 0.14)';
+                ctx.roundRect(txCenterX - innerW, txCenterY - innerH, innerW * 2, innerH * 2, 4);
+                ctx.stroke();
+
+                // Center laminated core gap lines (classic single-line transformer schematic signature)
+                for (let g = -1; g <= 1; g += 2) {
+                    const gx = txCenterX + g * 3;
+                    ctx.beginPath();
+                    ctx.lineWidth = 1.1;
+                    ctx.strokeStyle = `rgba(0, 229, 255, ${0.26 * breath})`;
+                    ctx.shadowBlur = 8 * breath;
+                    ctx.shadowColor = PALETTE.neonCyan;
+                    ctx.moveTo(gx, txCenterY - outerH * 0.92);
+                    ctx.lineTo(gx, txCenterY + outerH * 0.92);
+                    ctx.stroke();
+                }
+
+                // 2. Circulating Magnetic Flux Loop inside the Transformer Core
+                const fluxW = (innerW + outerW) * 0.5;
+                const fluxH = (innerH + outerH) * 0.5;
+                const fluxPerimeter = 4 * (fluxW + fluxH);
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.lineWidth = 1.15;
+                ctx.strokeStyle = `rgba(0, 229, 255, ${0.34 * breath})`;
+                ctx.shadowBlur = 10 * breath;
+                ctx.shadowColor = PALETTE.neonCyan;
+                ctx.setLineDash([fluxPerimeter * 0.14, fluxPerimeter * 0.36]);
+                ctx.lineDashOffset = -time * 24;
+                ctx.roundRect(txCenterX - fluxW, txCenterY - fluxH, fluxW * 2, fluxH * 2, 5);
+                ctx.stroke();
+                ctx.restore();
+
+                // 3. Primary Winding Loops (Left Column - Electric Cyan #00e5ff)
+                const coilPitch = (coreHalfH * 1.28) / (coilCount - 1);
+                const coilStartY = txCenterY - coreHalfH * 0.64;
+
+                ctx.save();
+                ctx.lineWidth = 1.35;
+                ctx.strokeStyle = PALETTE.neonCyan;
+                ctx.shadowBlur = 12 * breath;
+                ctx.shadowColor = PALETTE.neonCyan;
+
+                for (let i = 0; i < coilCount; i++) {
+                    const cyLoop = coilStartY + i * coilPitch;
+                    ctx.beginPath();
+                    ctx.arc(priX, cyLoop, coilRadius, -Math.PI * 0.72, Math.PI * 0.72, false);
+                    ctx.stroke();
+                }
+
+                // Primary incoming feeder lines
+                ctx.beginPath();
+                ctx.moveTo(0, feederTopY);
+                ctx.lineTo(priX - coilRadius * 0.65, feederTopY);
+                ctx.moveTo(0, feederBotY);
+                ctx.lineTo(priX - coilRadius * 0.65, feederBotY);
+                ctx.stroke();
+                ctx.restore();
+
+                // 4. Secondary Winding Loops (Right Column - Warm Amber-Gold #ffbe3b)
+                ctx.save();
+                ctx.lineWidth = 1.35;
+                ctx.strokeStyle = PALETTE.neonAmber;
+                ctx.shadowBlur = 12 * breath;
+                ctx.shadowColor = PALETTE.neonAmber;
+
+                for (let i = 0; i < coilCount; i++) {
+                    const cyLoop = coilStartY + i * coilPitch;
+                    ctx.beginPath();
+                    ctx.arc(secX, cyLoop, coilRadius, Math.PI * 0.28, Math.PI * 1.72, false);
+                    ctx.stroke();
+                }
+
+                // Secondary center-tap & phase output leads stepping up to substation busbar nodes
+                ctx.beginPath();
+                // Top phase (Cyan accent transition)
+                ctx.strokeStyle = PALETTE.neonCyan;
+                ctx.shadowColor = PALETTE.neonCyan;
+                ctx.moveTo(bushTopStart.x, bushTopStart.y);
+                ctx.lineTo(subBusTop.x, bushTopStart.y);
+                ctx.lineTo(subBusTop.x, subBusTop.y);
+                ctx.stroke();
+
+                // Middle phase (Amber-gold)
+                ctx.beginPath();
+                ctx.strokeStyle = PALETTE.neonAmber;
+                ctx.shadowColor = PALETTE.neonAmber;
+                ctx.moveTo(bushMidStart.x, bushMidStart.y);
+                ctx.lineTo(subBusMid.x, bushMidStart.y);
+                ctx.lineTo(subBusMid.x, subBusMid.y);
+                ctx.stroke();
+
+                // Bottom phase (Cyan)
+                ctx.beginPath();
+                ctx.strokeStyle = PALETTE.neonCyan;
+                ctx.shadowColor = PALETTE.neonCyan;
+                ctx.moveTo(bushBotStart.x, bushBotStart.y);
+                ctx.lineTo(subBusBot.x, bushBotStart.y);
+                ctx.lineTo(subBusBot.x, subBusBot.y);
+                ctx.stroke();
+                ctx.restore();
+
+                // 5. Minimal Substation Bushing Terminals (Glowing micro-rings)
+                const terminals = [
+                    { pt: subBusTop, color: PALETTE.neonCyan },
+                    { pt: subBusMid, color: PALETTE.neonAmber },
+                    { pt: subBusBot, color: PALETTE.neonCyan }
+                ];
+
+                terminals.forEach(t => {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(t.pt.x, t.pt.y, 3.2, 0, Math.PI * 2);
+                    ctx.fillStyle = PALETTE.viaCore;
+                    ctx.fill();
+                    ctx.lineWidth = 1.25;
+                    ctx.strokeStyle = t.color;
+                    ctx.shadowBlur = 8 * breath;
+                    ctx.shadowColor = t.color;
+                    ctx.stroke();
+                    ctx.restore();
+                });
+
+                ctx.restore();
+            }
+
+            /**
+             * Layer 3: Minimalist Geometric Lattice High-Voltage Transmission Tower Silhouette
+             * & Catenary Neon Conductors
+             */
+            function drawTransmissionTowerAndLines(time) {
+                if (!scene) return;
+                const {
+                    towerX, towerBaseY, towerTopY, towerH,
+                    baseHalfW, waistHalfW, waistY, peakY,
+                    arm1Y, arm2Y, arm3Y,
+                    arm1Span, arm2Span, arm3Span,
+                    towerInsulators, catenarySpans, outgoingSpans
+                } = scene;
+
+                const breath = 0.84 + 0.16 * Math.sin(time * 1.1 + 1.2);
+
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                // 1. Subtle ground datum hairline beneath tower footings
+                ctx.beginPath();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = 'rgba(0, 229, 255, 0.12)';
+                ctx.moveTo(towerX - baseHalfW * 1.8, towerBaseY);
+                ctx.lineTo(towerX + baseHalfW * 1.8, towerBaseY);
+                ctx.stroke();
+
+                // 2. Main Tower Silhouette Legs & Peak Spire
+                const topHalfW = waistHalfW * 0.72;
+                const legLeftBase = { x: towerX - baseHalfW, y: towerBaseY };
+                const legRightBase = { x: towerX + baseHalfW, y: towerBaseY };
+                const legLeftWaist = { x: towerX - waistHalfW, y: waistY };
+                const legRightWaist = { x: towerX + waistHalfW, y: waistY };
+                const legLeftTop = { x: towerX - topHalfW, y: towerTopY };
+                const legRightTop = { x: towerX + topHalfW, y: towerTopY };
+                const spirePeak = { x: towerX, y: peakY };
+
+                ctx.save();
+                ctx.lineWidth = 1.25;
+                ctx.strokeStyle = 'rgba(0, 229, 255, 0.36)';
+                ctx.shadowBlur = 9 * breath;
+                ctx.shadowColor = PALETTE.neonCyan;
+
+                // Outer tower legs & apex peak
+                ctx.beginPath();
+                ctx.moveTo(legLeftBase.x, legLeftBase.y);
+                ctx.lineTo(legLeftWaist.x, legLeftWaist.y);
+                ctx.lineTo(legLeftTop.x, legLeftTop.y);
+                ctx.lineTo(spirePeak.x, spirePeak.y);
+                ctx.lineTo(legRightTop.x, legRightTop.y);
+                ctx.lineTo(legRightWaist.x, legRightWaist.y);
+                ctx.lineTo(legRightBase.x, legRightBase.y);
+                ctx.stroke();
+
+                // Three horizontal cross-arms
+                const arms = [
+                    { y: arm1Y, span: arm1Span },
+                    { y: arm2Y, span: arm2Span },
+                    { y: arm3Y, span: arm3Span }
+                ];
+
+                arms.forEach(arm => {
+                    ctx.beginPath();
+                    ctx.moveTo(towerX - arm.span, arm.y);
+                    ctx.lineTo(towerX + arm.span, arm.y);
+                    ctx.stroke();
+                });
+                ctx.restore();
+
+                // 3. Razor-thin Geometric X-Bracing Lattice Inside Tower Body
+                ctx.save();
+                ctx.lineWidth = 0.85;
+                ctx.strokeStyle = PALETTE.steelLattice;
+
+                // Helper to interpolate tower half-width at any Y
+                function getTowerHalfWidthAtY(y) {
+                    if (y >= waistY) {
+                        const t = (y - waistY) / (towerBaseY - waistY);
+                        return waistHalfW + (baseHalfW - waistHalfW) * t;
+                    } else {
+                        const t = (y - towerTopY) / (waistY - towerTopY);
+                        return topHalfW + (waistHalfW - topHalfW) * t;
+                    }
+                }
+
+                const bayCount = 6;
+                for (let b = 0; b < bayCount; b++) {
+                    const y1 = towerTopY + (towerH * b) / bayCount;
+                    const y2 = towerTopY + (towerH * (b + 1)) / bayCount;
+                    const hw1 = getTowerHalfWidthAtY(y1);
+                    const hw2 = getTowerHalfWidthAtY(y2);
+
+                    ctx.beginPath();
+                    // Horizontal tie
+                    ctx.moveTo(towerX - hw1, y1);
+                    ctx.lineTo(towerX + hw1, y1);
+                    // Diagonal X-bracing
+                    ctx.moveTo(towerX - hw1, y1);
+                    ctx.lineTo(towerX + hw2, y2);
+                    ctx.moveTo(towerX + hw1, y1);
+                    ctx.lineTo(towerX - hw2, y2);
+                    ctx.stroke();
+                }
+
+                // Cross-arm diagonal support struts
+                arms.forEach(arm => {
+                    const hwBody = getTowerHalfWidthAtY(arm.y);
+                    const braceY = arm.y + towerH * 0.055;
+                    const hwBrace = getTowerHalfWidthAtY(braceY);
+
+                    ctx.beginPath();
+                    ctx.moveTo(towerX - arm.span, arm.y);
+                    ctx.lineTo(towerX - hwBrace, braceY);
+                    ctx.moveTo(towerX + arm.span, arm.y);
+                    ctx.lineTo(towerX + hwBrace, braceY);
+                    ctx.stroke();
+                });
+                ctx.restore();
+
+                // 4. Suspended Ceramic Insulator Strings (Segmented Neon Discs)
+                towerInsulators.forEach(ins => {
+                    const color = ins.isAmber ? PALETTE.neonAmber : PALETTE.neonCyan;
+                    const pairs = [
+                        { top: ins.armLeft, bot: ins.tipLeft },
+                        { top: ins.armRight, bot: ins.tipRight }
+                    ];
+
+                    pairs.forEach(pair => {
+                        ctx.save();
+                        ctx.lineWidth = 1.1;
+                        ctx.strokeStyle = color;
+                        ctx.shadowBlur = 7 * breath;
+                        ctx.shadowColor = color;
+
+                        // Vertical insulator core rod
+                        ctx.beginPath();
+                        ctx.moveTo(pair.top.x, pair.top.y);
+                        ctx.lineTo(pair.bot.x, pair.bot.y);
+                        ctx.stroke();
+
+                        // 3 ceramic insulator shed discs
+                        const discs = 3;
+                        for (let d = 1; d <= discs; d++) {
+                            const dy = pair.top.y + ((pair.bot.y - pair.top.y) * d) / (discs + 1);
+                            ctx.beginPath();
+                            ctx.moveTo(pair.top.x - 3.5, dy);
+                            ctx.lineTo(pair.top.x + 3.5, dy);
+                            ctx.stroke();
+                        }
+
+                        // Glowing insulator tip node
+                        ctx.beginPath();
+                        ctx.arc(pair.bot.x, pair.bot.y, 2.2, 0, Math.PI * 2);
+                        ctx.fillStyle = color;
+                        ctx.fill();
+                        ctx.restore();
+                    });
+                });
+
+                // 5. Sleek Catenary Neon Transmission Conductors
+                const allSpans = [...catenarySpans, ...outgoingSpans];
+                allSpans.forEach(span => {
+                    const strokeColor = span.isAmber
+                        ? 'rgba(255, 190, 59, 0.36)'
+                        : 'rgba(0, 229, 255, 0.34)';
+                    const glowColor = span.isAmber ? PALETTE.neonAmber : PALETTE.neonCyan;
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.lineWidth = 1.15;
+                    ctx.strokeStyle = strokeColor;
+                    ctx.shadowBlur = 8 * breath;
+                    ctx.shadowColor = glowColor;
+                    ctx.moveTo(span.p0.x, span.p0.y);
+                    ctx.quadraticCurveTo(span.p1.x, span.p1.y, span.p2.x, span.p2.y);
+                    ctx.stroke();
+                    ctx.restore();
+                });
+
+                // Shield wire from tower peak spire
+                ctx.save();
+                ctx.beginPath();
+                ctx.lineWidth = 0.85;
+                ctx.strokeStyle = 'rgba(0, 229, 255, 0.16)';
+                ctx.moveTo(spirePeak.x, spirePeak.y);
+                ctx.quadraticCurveTo(
+                    (spirePeak.x + width + 20) * 0.5,
+                    spirePeak.y + 16,
+                    width + 20,
+                    spirePeak.y + 6
+                );
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.restore();
+            }
+
+            /**
+             * Layer 4: Minimal Perimeter PCB Busbars & Smooth Ambient Current Pulses
+             */
+            function drawBusbarsAndEnergyPulses(dt) {
+                if (!scene) return;
+
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                // 1. Hairline Top & Bottom Perimeter PCB Busbar Traces
+                busbars.forEach(bar => {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.lineWidth = 1;
+                    ctx.strokeStyle = bar.isAmber ? PALETTE.busbarAmber : PALETTE.busbarTrace;
+                    ctx.moveTo(bar.points[0].x, bar.points[0].y);
+                    for (let i = 1; i < bar.points.length; i++) {
+                        ctx.lineTo(bar.points[i].x, bar.points[i].y);
+                    }
+                    ctx.stroke();
+
+                    // Hollow micro-via pad at trace end
+                    const endPt = bar.points[bar.points.length - 1];
+                    ctx.beginPath();
+                    ctx.arc(endPt.x, endPt.y, 2.5, 0, Math.PI * 2);
+                    ctx.fillStyle = PALETTE.viaCore;
+                    ctx.fill();
+                    ctx.lineWidth = 1;
+                    ctx.strokeStyle = bar.isAmber ? PALETTE.neonAmberDim : PALETTE.neonCyanDim;
+                    ctx.stroke();
+                    ctx.restore();
+                });
+
+                // 2. Ambient Current Pulses (Glowing Neon Light Beads with Fading Trails)
+                packets.forEach(pkt => {
+                    pkt.progress = (pkt.progress + pkt.speed * dt) % 1;
+
+                    // Smooth sine fade at endpoints so beads materialize & dissolve gently
+                    const fade = Math.sin(pkt.progress * Math.PI);
+                    if (fade <= 0.02) return;
+
+                    const color = pkt.isAmber ? PALETTE.neonAmber : PALETTE.neonCyan;
+                    const trailSpan = 0.14;
+                    const tailStart = Math.max(0, pkt.progress - trailSpan);
+                    const steps = 10;
+
+                    // Sample trail points depending on track type
+                    const trailPts = [];
+                    for (let s = 0; s <= steps; s++) {
+                        const st = tailStart + ((pkt.progress - tailStart) * s) / steps;
+                        if (pkt.type === 'busbar') {
+                            trailPts.push(samplePolyline(busbars[pkt.index], st));
+                        } else if (pkt.type === 'feeder') {
+                            trailPts.push(samplePolyline(scene.feederPaths[pkt.index], st));
+                        } else if (pkt.type === 'catenary') {
+                            const span = scene.catenarySpans[pkt.index];
+                            trailPts.push(sampleQuadraticBezier(span.p0, span.p1, span.p2, st));
+                        } else if (pkt.type === 'outgoing') {
+                            const span = scene.outgoingSpans[pkt.index];
+                            trailPts.push(sampleQuadraticBezier(span.p0, span.p1, span.p2, st));
+                        }
+                    }
+
+                    if (trailPts.length < 2) return;
+                    const tailPt = trailPts[0];
+                    const headPt = trailPts[trailPts.length - 1];
+
+                    const grad = ctx.createLinearGradient(tailPt.x, tailPt.y, headPt.x, headPt.y);
+                    grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+                    grad.addColorStop(1, color);
+
+                    ctx.save();
+                    ctx.globalAlpha = fade * 0.85;
+
+                    // Fading current trail
+                    ctx.beginPath();
+                    ctx.lineWidth = 1.6;
+                    ctx.strokeStyle = grad;
+                    ctx.moveTo(trailPts[0].x, trailPts[0].y);
+                    for (let i = 1; i < trailPts.length; i++) {
+                        ctx.lineTo(trailPts[i].x, trailPts[i].y);
+                    }
+                    ctx.stroke();
+
+                    // Luminous neon bead head
+                    ctx.beginPath();
+                    ctx.arc(headPt.x, headPt.y, 1.9, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = color;
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(headPt.x, headPt.y, 2.6, 0, Math.PI * 2);
+                    ctx.fillStyle = color;
+                    ctx.fill();
+
+                    ctx.restore();
+                });
+
+                ctx.restore();
+            }
+
+            window.addEventListener('resize', handleResize);
+            handleResize();
+
+            // Smooth 60fps passive animation loop
+            let lastTime = performance.now();
+            function animate(now) {
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+                const time = now * 0.001;
+
+                drawBackdropAndDotMatrix();
+                drawNeonTransformer(time);
+                drawTransmissionTowerAndLines(time);
+                drawBusbarsAndEnergyPulses(dt);
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>

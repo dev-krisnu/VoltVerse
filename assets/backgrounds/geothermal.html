@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* sx-embed: quality cap, no audio, pausable animation, theme flag */
+(function(){var q=new URLSearchParams(location.search),cap=parseFloat(q.get('dpr')||'1.5'),real=window.devicePixelRatio||1;
+try{Object.defineProperty(window,'devicePixelRatio',{get:function(){return Math.min(real,cap)}})}catch(e){}
+window.AudioContext=window.webkitAudioContext=undefined;
+var paused=false,queue=[],raf=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raf(cb)};
+addEventListener('message',function(e){var d=e.data||{};if(d.type==='sx-pause')paused=true;else if(d.type==='sx-resume'&&paused){paused=false;var l=queue;queue=[];l.forEach(function(f){raf(f)})}});
+var t=q.get('theme')==='light'?'light':'dark';document.documentElement.setAttribute('data-sx-theme',t);if(t==='dark')document.documentElement.classList.add('dark');
+})();</script><style>@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2")}*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.block{display:block}.hidden{display:none}.resize{resize:both}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}html,body{margin:0;overflow:hidden}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nocturnal Geothermal Steam Plant & Volcanic Valley Power Grid Study Background</title>
+    <style>
+        /* Strict unobstructed 100vw x 100vh passive viewport with zero scrollbars */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #040811;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 100% Silent, Passive, Unobstructed Full-Screen Geothermal Valley & Power Grid Canvas -->
+    <canvas id="geothermalValleyCanvas"></canvas>
+
+    <script>
+        /**
+         * Nocturnal Geothermal Steam Plant & Volcanic Valley Power Grid Study Background
+         *
+         * Strict Constraints:
+         * - 100% silent: ZERO Web Audio API, ZERO audio elements, ZERO sound code.
+         * - 100% unobstructed: ZERO text, ZERO labels, ZERO buttons, ZERO UI overlays.
+         * - 100% passive: ZERO pointer, mouse, touch, or keyboard listeners (only debounced window 'resize' & rAF).
+         * - Eye-comfort dark blue night palette: midnight abyss (#040811), sapphire-navy (#091426),
+         *   twilight cerulean (#10233c), silver-cyan & glacial-teal valley horizon (#183556 / #1e4266),
+         *   deep obsidian volcanic rock (#050912 to #08101c), ice-cyan electrical pulses (#7dd3fc / #38bdf8),
+         *   and muted warm lantern-amber window accents (#e5a95c).
+         */
+        window.onload = function () {
+            const canvas = document.getElementById('geothermalValleyCanvas');
+            const ctx = canvas.getContext('2d', { alpha: false });
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Cached offscreen layers for optical depth-of-field & organic film grain
+            let farVolcanicDofCanvas = null;
+            let midgroundPlantDofCanvas = null;
+            let bokehSprites = {};
+            let grainPattern = null;
+
+            // Scene entities & responsive layout metrics
+            let stars = [];
+            let nightClouds = [];
+            let steamPlumes = [];
+            let chimneySmoke = [];
+            let bokehOrbs = [];
+            let foregroundFlora = [];
+            let layout = null;
+            let resizeTimer = null;
+
+            function seededRandom(seed) {
+                const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+                return x - Math.floor(x);
+            }
+
+            /**
+             * Pre-renders subtle organic film/paper grain (< 0.025 opacity) for a matte eye-comfort finish
+             */
+            function createOrganicGrainPattern() {
+                const size = 144;
+                const gCanvas = document.createElement('canvas');
+                gCanvas.width = size;
+                gCanvas.height = size;
+                const gctx = gCanvas.getContext('2d');
+                const imgData = gctx.createImageData(size, size);
+                const data = imgData.data;
+
+                for (let i = 0; i < data.length; i += 4) {
+                    const v = 185 + Math.floor(Math.random() * 70);
+                    data[i] = Math.floor(v * 0.84);
+                    data[i + 1] = Math.floor(v * 0.93);
+                    data[i + 2] = v;
+                    data[i + 3] = 5; // ~1.96% opacity
+                }
+                gctx.putImageData(imgData, 0, 0);
+                grainPattern = ctx.createPattern(gCanvas, 'repeat');
+            }
+
+            /**
+             * Pre-renders out-of-focus sapphire, ice-blue, and muted-amber aperture bokeh & mist sprites
+             */
+            function createBokehSprites() {
+                const specs = [
+                    { key: 'sapphireBokeh', rgb: '59, 130, 246', isDisc: true, size: 168 },
+                    { key: 'cyanBokeh', rgb: '56, 189, 248', isDisc: true, size: 164 },
+                    { key: 'iceBokeh', rgb: '125, 211, 252', isDisc: true, size: 160 },
+                    { key: 'amberBokeh', rgb: '229, 169, 92', isDisc: true, size: 152 },
+                    { key: 'iceMote', rgb: '125, 211, 252', isDisc: false, size: 58 },
+                    { key: 'cyanMote', rgb: '56, 189, 248', isDisc: false, size: 56 },
+                    { key: 'amberMote', rgb: '229, 169, 92', isDisc: false, size: 52 }
+                ];
+
+                bokehSprites = {};
+                specs.forEach(spec => {
+                    const c = document.createElement('canvas');
+                    c.width = spec.size;
+                    c.height = spec.size;
+                    const sctx = c.getContext('2d');
+                    const half = spec.size * 0.5;
+                    const grad = sctx.createRadialGradient(half, half, 0, half, half, half);
+
+                    if (spec.isDisc) {
+                        grad.addColorStop(0.0, `rgba(${spec.rgb}, 0.042)`);
+                        grad.addColorStop(0.68, `rgba(${spec.rgb}, 0.10)`);
+                        grad.addColorStop(0.89, `rgba(${spec.rgb}, 0.175)`);
+                        grad.addColorStop(0.97, `rgba(${spec.rgb}, 0.03)`);
+                        grad.addColorStop(1.0, `rgba(${spec.rgb}, 0)`);
+                    } else {
+                        grad.addColorStop(0.0, `rgba(${spec.rgb}, 0.85)`);
+                        grad.addColorStop(0.32, `rgba(${spec.rgb}, 0.28)`);
+                        grad.addColorStop(0.68, `rgba(${spec.rgb}, 0.06)`);
+                        grad.addColorStop(1.0, `rgba(${spec.rgb}, 0)`);
+                    }
+
+                    sctx.fillStyle = grad;
+                    sctx.fillRect(0, 0, spec.size, spec.size);
+                    bokehSprites[spec.key] = c;
+                });
+            }
+
+            /**
+             * Draws a slender high-voltage lattice transmission tower and returns insulator anchor points
+             */
+            function drawLatticeTower(targetCtx, x, baseY, h, w, strokeColor) {
+                targetCtx.save();
+                targetCtx.strokeStyle = strokeColor;
+                targetCtx.lineCap = 'round';
+                targetCtx.lineJoin = 'round';
+
+                const topY = baseY - h;
+                const waistY = baseY - h * 0.62;
+                const lowerArmY = baseY - h * 0.72;
+                const upperArmY = baseY - h * 0.86;
+
+                const baseHalfW = w * 0.5;
+                const waistHalfW = w * 0.17;
+                const topHalfW = w * 0.07;
+
+                // Main corner legs
+                targetCtx.lineWidth = Math.max(1.1, w * 0.055);
+                targetCtx.beginPath();
+                targetCtx.moveTo(x - baseHalfW, baseY);
+                targetCtx.lineTo(x - waistHalfW, waistY);
+                targetCtx.lineTo(x - topHalfW, topY);
+                targetCtx.moveTo(x + baseHalfW, baseY);
+                targetCtx.lineTo(x + waistHalfW, waistY);
+                targetCtx.lineTo(x + topHalfW, topY);
+                targetCtx.stroke();
+
+                // Earth-wire peak
+                targetCtx.lineWidth = Math.max(0.9, w * 0.04);
+                targetCtx.beginPath();
+                targetCtx.moveTo(x - topHalfW, topY);
+                targetCtx.lineTo(x, topY - h * 0.08);
+                targetCtx.lineTo(x + topHalfW, topY);
+                targetCtx.stroke();
+
+                // Internal K/X lattice bracing
+                targetCtx.lineWidth = Math.max(0.65, w * 0.028);
+                const levels = 6;
+                for (let i = 0; i < levels; i++) {
+                    const t0 = i / levels;
+                    const t1 = (i + 1) / levels;
+                    const y0 = baseY - (baseY - waistY) * t0;
+                    const y1 = baseY - (baseY - waistY) * t1;
+                    const hw0 = baseHalfW + (waistHalfW - baseHalfW) * t0;
+                    const hw1 = baseHalfW + (waistHalfW - baseHalfW) * t1;
+
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(x - hw0, y0);
+                    targetCtx.lineTo(x + hw1, y1);
+                    targetCtx.moveTo(x + hw0, y0);
+                    targetCtx.lineTo(x - hw1, y1);
+                    targetCtx.moveTo(x - hw1, y1);
+                    targetCtx.lineTo(x + hw1, y1);
+                    targetCtx.stroke();
+                }
+
+                // Upper and lower cross-arms
+                const lowerArmHalf = w * 0.56;
+                const upperArmHalf = w * 0.44;
+                targetCtx.lineWidth = Math.max(1.0, w * 0.045);
+                targetCtx.beginPath();
+                targetCtx.moveTo(x - lowerArmHalf, lowerArmY);
+                targetCtx.lineTo(x + lowerArmHalf, lowerArmY);
+                targetCtx.moveTo(x - upperArmHalf, upperArmY);
+                targetCtx.lineTo(x + upperArmHalf, upperArmY);
+                targetCtx.stroke();
+
+                targetCtx.restore();
+
+                return {
+                    peak: { x, y: topY - h * 0.08 },
+                    upperLeft: { x: x - upperArmHalf * 0.88, y: upperArmY + 3 },
+                    upperRight: { x: x + upperArmHalf * 0.88, y: upperArmY + 3 },
+                    lowerLeft: { x: x - lowerArmHalf * 0.9, y: lowerArmY + 3 },
+                    lowerRight: { x: x + lowerArmHalf * 0.9, y: lowerArmY + 3 }
+                };
+            }
+
+            /**
+             * Draws a stylized evergreen conifer silhouette on the foreground ridge
+             */
+            function drawPineTree(targetCtx, x, baseY, h, w, fillStyle) {
+                targetCtx.fillStyle = fillStyle;
+                const tiers = 5;
+                for (let t = 0; t < tiers; t++) {
+                    const frac = t / tiers;
+                    const tierBottomY = baseY - h * (0.14 + frac * 0.62);
+                    const tierTopY = baseY - h * (0.38 + frac * 0.62);
+                    const halfW = w * 0.5 * (1 - frac * 0.68);
+
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(x, tierTopY);
+                    targetCtx.lineTo(x - halfW, tierBottomY);
+                    targetCtx.lineTo(x + halfW, tierBottomY);
+                    targetCtx.closePath();
+                    targetCtx.fill();
+                }
+                // Trunk base
+                targetCtx.fillRect(x - w * 0.06, baseY - h * 0.16, w * 0.12, h * 0.18);
+            }
+
+            /**
+             * Computes responsive layout geometry for the volcanic caldera, geothermal flash-steam plant,
+             * step-up substation, transmission corridor, thermal stream, and foreground study cabin
+             */
+            function computeLayout() {
+                const isPortrait = height > width * 1.05;
+                const s = isPortrait ? 0.74 : 1.0;
+
+                const valleyHorizonY = height * (isPortrait ? 0.45 : 0.47);
+                const plantBenchY = height * (isPortrait ? 0.56 : 0.575);
+                const streamTopY = height * (isPortrait ? 0.62 : 0.635);
+                const streamBottomY = height * (isPortrait ? 0.81 : 0.82);
+
+                // Upper-right crescent moon
+                const moon = {
+                    x: width * (isPortrait ? 0.76 : 0.78),
+                    y: height * (isPortrait ? 0.17 : 0.18),
+                    r: Math.min(width, height) * 0.023
+                };
+
+                // Midground Geothermal Flash-Steam Power Station & Step-Up Substation (left-center volcanic bench)
+                const plant = {
+                    benchY: plantBenchY,
+                    wellheadX: width * (isPortrait ? 0.10 : 0.13),
+                    turbineX: width * (isPortrait ? 0.25 : 0.27),
+                    turbineW: 64 * s,
+                    turbineH: 25 * s,
+                    coolingX: width * (isPortrait ? 0.39 : 0.40),
+                    coolingW: 54 * s,
+                    coolingH: 18 * s,
+                    substationX: width * (isPortrait ? 0.52 : 0.525),
+                    txW: 19 * s,
+                    txH: 14 * s,
+                    gantryW: 34 * s,
+                    gantryH: 23 * s
+                };
+
+                // Two slender high-voltage lattice transmission towers spanning across the valley
+                const tower1 = {
+                    x: width * (isPortrait ? 0.65 : 0.645),
+                    baseY: plantBenchY + height * 0.018,
+                    h: height * (isPortrait ? 0.165 : 0.19),
+                    w: 24 * s
+                };
+
+                const tower2 = {
+                    x: width * (isPortrait ? 0.85 : 0.835),
+                    baseY: plantBenchY + height * 0.045,
+                    h: height * (isPortrait ? 0.185 : 0.215),
+                    w: 27 * s
+                };
+
+                // Foreground Timber-and-Stone Valley Lookout Study Cabin (right foreground ridge)
+                const cabin = {
+                    x: width * (isPortrait ? 0.76 : 0.77),
+                    baseY: height * (isPortrait ? 0.835 : 0.84),
+                    w: 58 * s,
+                    h: 33 * s
+                };
+
+                // Steam vent emitters: 2 distant volcanic fumaroles + 3 midground cooling-tower/separator cells
+                const steamSources = [
+                    {
+                        x: width * (isPortrait ? 0.18 : 0.20),
+                        y: valleyHorizonY - height * 0.045,
+                        tier: 'far',
+                        scale: 0.9 * s
+                    },
+                    {
+                        x: width * (isPortrait ? 0.60 : 0.58),
+                        y: valleyHorizonY - height * 0.035,
+                        tier: 'far',
+                        scale: 0.8 * s
+                    },
+                    {
+                        x: plant.wellheadX + 14 * s,
+                        y: plantBenchY - 16 * s,
+                        tier: 'mid',
+                        scale: 0.72 * s
+                    },
+                    {
+                        x: plant.coolingX - 13 * s,
+                        y: plantBenchY - plant.coolingH,
+                        tier: 'mid',
+                        scale: 1.05 * s
+                    },
+                    {
+                        x: plant.coolingX + 13 * s,
+                        y: plantBenchY - plant.coolingH,
+                        tier: 'mid',
+                        scale: 1.0 * s
+                    }
+                ];
+
+                return {
+                    isPortrait,
+                    scale: s,
+                    valleyHorizonY,
+                    plantBenchY,
+                    streamTopY,
+                    streamBottomY,
+                    moon,
+                    plant,
+                    tower1,
+                    tower2,
+                    cabin,
+                    steamSources,
+                    catenaryLines: [],
+                    towerInsulators: []
+                };
+            }
+
+            /**
+             * Pre-renders cached offscreen depth-of-field layers:
+             * 1) Far Mountain & Volcanic Caldera Ridge (cached, blurred 4.5px)
+             * 2) Midground Geothermal Power Station, Wellhead Loops & Step-Up Substation (cached, blurred 1.8px)
+             */
+            function renderBlurredLayers() {
+                if (!layout) return;
+                const { scale, valleyHorizonY, plantBenchY, plant, tower1, tower2 } = layout;
+
+                const pw = Math.max(1, Math.floor(width * dpr));
+                const ph = Math.max(1, Math.floor(height * dpr));
+
+                // =========================================================================
+                // 1. FAR VOLCANIC CALDERA RIDGE (cached offscreen layer, optical blur ~4.5px)
+                // =========================================================================
+                farVolcanicDofCanvas = document.createElement('canvas');
+                farVolcanicDofCanvas.width = pw;
+                farVolcanicDofCanvas.height = ph;
+                const fctx = farVolcanicDofCanvas.getContext('2d');
+                fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (fctx.filter !== undefined) {
+                    fctx.filter = 'blur(4.5px)';
+                }
+
+                // Distant jagged volcanic caldera rim framing the geothermal valley
+                fctx.fillStyle = '#071122';
+                fctx.beginPath();
+                fctx.moveTo(-20, height);
+                fctx.lineTo(-20, valleyHorizonY - height * 0.13);
+                fctx.lineTo(width * 0.08, valleyHorizonY - height * 0.17);
+                fctx.lineTo(width * 0.16, valleyHorizonY - height * 0.09);
+                fctx.lineTo(width * 0.24, valleyHorizonY - height * 0.12);
+                // Central volcanic caldera saddle
+                fctx.lineTo(width * 0.36, valleyHorizonY - height * 0.035);
+                fctx.lineTo(width * 0.49, valleyHorizonY - height * 0.02);
+                fctx.lineTo(width * 0.61, valleyHorizonY - height * 0.055);
+                // Eastern jagged volcanic peak
+                fctx.lineTo(width * 0.72, valleyHorizonY - height * 0.145);
+                fctx.lineTo(width * 0.80, valleyHorizonY - height * 0.195);
+                fctx.lineTo(width * 0.88, valleyHorizonY - height * 0.125);
+                fctx.lineTo(width + 20, valleyHorizonY - height * 0.15);
+                fctx.lineTo(width + 20, height);
+                fctx.closePath();
+                fctx.fill();
+
+                // Secondary misty volcanic ridge silhouette slightly closer
+                fctx.fillStyle = '#060d1b';
+                fctx.beginPath();
+                fctx.moveTo(-20, height);
+                fctx.lineTo(-20, valleyHorizonY - height * 0.06);
+                fctx.quadraticCurveTo(width * 0.18, valleyHorizonY - height * 0.08, width * 0.35, valleyHorizonY + height * 0.005);
+                fctx.quadraticCurveTo(width * 0.56, valleyHorizonY + height * 0.02, width * 0.76, valleyHorizonY - height * 0.055);
+                fctx.quadraticCurveTo(width * 0.90, valleyHorizonY - height * 0.085, width + 20, valleyHorizonY - height * 0.06);
+                fctx.lineTo(width + 20, height);
+                fctx.closePath();
+                fctx.fill();
+
+                // Subtle moonlight rim highlight along the far volcanic peaks
+                fctx.strokeStyle = 'rgba(125, 211, 252, 0.12)';
+                fctx.lineWidth = 1.0 * scale;
+                fctx.beginPath();
+                fctx.moveTo(width * 0.61, valleyHorizonY - height * 0.055);
+                fctx.lineTo(width * 0.72, valleyHorizonY - height * 0.145);
+                fctx.lineTo(width * 0.80, valleyHorizonY - height * 0.195);
+                fctx.lineTo(width * 0.88, valleyHorizonY - height * 0.125);
+                fctx.stroke();
+
+                // =========================================================================
+                // 2. MIDGROUND GEOTHERMAL POWER STATION & SUBSTATION (cached, blur ~1.8px)
+                // =========================================================================
+                midgroundPlantDofCanvas = document.createElement('canvas');
+                midgroundPlantDofCanvas.width = pw;
+                midgroundPlantDofCanvas.height = ph;
+                const mctx = midgroundPlantDofCanvas.getContext('2d');
+                mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (mctx.filter !== undefined) {
+                    mctx.filter = 'blur(1.8px)';
+                }
+
+                // Midground obsidian basalt shelf supporting the geothermal station & transmission corridor
+                mctx.fillStyle = '#050912';
+                mctx.beginPath();
+                mctx.moveTo(-20, height);
+                mctx.lineTo(-20, plantBenchY - height * 0.025);
+                mctx.quadraticCurveTo(width * 0.28, plantBenchY - height * 0.008, width * 0.56, plantBenchY + height * 0.005);
+                mctx.quadraticCurveTo(width * 0.80, plantBenchY + height * 0.035, width + 20, plantBenchY + height * 0.07);
+                mctx.lineTo(width + 20, height);
+                mctx.closePath();
+                mctx.fill();
+
+                // Subtle silver-cyan rim along the basalt bench
+                mctx.strokeStyle = 'rgba(125, 211, 252, 0.11)';
+                mctx.lineWidth = 0.9 * scale;
+                mctx.beginPath();
+                mctx.moveTo(-20, plantBenchY - height * 0.025);
+                mctx.quadraticCurveTo(width * 0.28, plantBenchY - height * 0.008, width * 0.56, plantBenchY + height * 0.005);
+                mctx.quadraticCurveTo(width * 0.80, plantBenchY + height * 0.035, width + 20, plantBenchY + height * 0.07);
+                mctx.stroke();
+
+                // --- Geothermal Wellhead Separator & Insulated Steam Pipeline Loops ---
+                const wx = plant.wellheadX;
+                const wy = plantBenchY;
+                mctx.fillStyle = '#050912';
+                mctx.strokeStyle = '#050912';
+
+                // Vertical cyclone steam separator vessel
+                mctx.fillRect(wx + 8 * scale, wy - 20 * scale, 7 * scale, 20 * scale);
+                mctx.beginPath();
+                mctx.arc(wx + 11.5 * scale, wy - 20 * scale, 3.5 * scale, Math.PI, 0);
+                mctx.fill();
+
+                // Expansion U-loop steam pipelines feeding the turbine hall
+                mctx.lineWidth = 2.0 * scale;
+                mctx.beginPath();
+                mctx.moveTo(wx - 16 * scale, wy - 5 * scale);
+                mctx.lineTo(wx + 8 * scale, wy - 5 * scale);
+                mctx.moveTo(wx + 15 * scale, wy - 12 * scale);
+                mctx.lineTo(wx + 24 * scale, wy - 12 * scale);
+                mctx.lineTo(wx + 24 * scale, wy - 19 * scale);
+                mctx.lineTo(wx + 34 * scale, wy - 19 * scale);
+                mctx.lineTo(wx + 34 * scale, wy - 12 * scale);
+                mctx.lineTo(plant.turbineX - plant.turbineW * 0.5, wy - 12 * scale);
+                mctx.stroke();
+
+                // Subtle moonlight specular highlight along top of insulated steam pipe
+                mctx.strokeStyle = 'rgba(125, 211, 252, 0.20)';
+                mctx.lineWidth = 0.7 * scale;
+                mctx.beginPath();
+                mctx.moveTo(wx + 24 * scale, wy - 19.5 * scale);
+                mctx.lineTo(wx + 34 * scale, wy - 19.5 * scale);
+                mctx.stroke();
+
+                // --- Minimalist Geothermal Flash-Steam Turbine Hall ---
+                const tx = plant.turbineX;
+                const tw = plant.turbineW;
+                const th = plant.turbineH;
+                mctx.fillStyle = '#050912';
+                mctx.fillRect(tx - tw * 0.5, wy - th, tw, th);
+                // Clerestory roof monitor
+                mctx.fillRect(tx - tw * 0.34, wy - th - 4.5 * scale, tw * 0.68, 4.5 * scale);
+                // Slender non-condensable gas vent stack
+                mctx.fillRect(tx + tw * 0.36, wy - th - 15 * scale, 2.2 * scale, 15 * scale);
+
+                mctx.strokeStyle = 'rgba(125, 211, 252, 0.22)';
+                mctx.lineWidth = 0.8 * scale;
+                mctx.strokeRect(tx - tw * 0.5, wy - th, tw, th);
+
+                // --- Multi-Cell Induced-Draft Cooling Tower Bank ---
+                const cx = plant.coolingX;
+                const cw = plant.coolingW;
+                const ch = plant.coolingH;
+                mctx.fillStyle = '#050912';
+                mctx.fillRect(cx - cw * 0.5, wy - ch, cw, ch);
+                // Twin fan shrouds on cooling tower deck
+                mctx.fillRect(cx - cw * 0.34, wy - ch - 3.5 * scale, cw * 0.22, 3.5 * scale);
+                mctx.fillRect(cx + cw * 0.12, wy - ch - 3.5 * scale, cw * 0.22, 3.5 * scale);
+                mctx.strokeStyle = 'rgba(125, 211, 252, 0.18)';
+                mctx.strokeRect(cx - cw * 0.5, wy - ch, cw, ch);
+
+                // --- Step-Up Switchyard: Transformer Bay & A-Frame Gantry ---
+                const sx = plant.substationX;
+                const tfX = sx - 10 * scale;
+                mctx.fillStyle = '#050912';
+                mctx.fillRect(tfX - plant.txW * 0.5, wy - plant.txH, plant.txW, plant.txH);
+                mctx.strokeStyle = 'rgba(125, 211, 252, 0.24)';
+                mctx.strokeRect(tfX - plant.txW * 0.5, wy - plant.txH, plant.txW, plant.txH);
+
+                // Porcelain bushings atop step-up transformer
+                [-4 * scale, 0, 4 * scale].forEach(bx => {
+                    mctx.beginPath();
+                    mctx.moveTo(tfX + bx, wy - plant.txH);
+                    mctx.lineTo(tfX + bx, wy - plant.txH - 5 * scale);
+                    mctx.stroke();
+                });
+
+                // A-Frame Switchyard Dead-End Gantry
+                const gx = sx + 12 * scale;
+                const gh = plant.gantryH;
+                mctx.strokeStyle = '#050912';
+                mctx.lineWidth = 1.6 * scale;
+                mctx.beginPath();
+                mctx.moveTo(gx - 6 * scale, wy);
+                mctx.lineTo(gx - 2 * scale, wy - gh);
+                mctx.lineTo(gx + 2 * scale, wy);
+                mctx.moveTo(gx - 8 * scale, wy - gh * 0.88);
+                mctx.lineTo(gx + 8 * scale, wy - gh * 0.88);
+                mctx.stroke();
+
+                // --- Two Slender High-Voltage Lattice Transmission Towers ---
+                const t1Anchors = drawLatticeTower(mctx, tower1.x, tower1.baseY, tower1.h, tower1.w, '#040811');
+                const t2Anchors = drawLatticeTower(mctx, tower2.x, tower2.baseY, tower2.h, tower2.w, '#040811');
+
+                // Build sweeping overhead catenary spans from Step-Up Gantry -> Tower 1 -> Tower 2 -> Valley Exit
+                const gantryTop = { x: gx, y: wy - gh * 0.88 };
+                const exitUpper = { x: width + 36, y: t2Anchors.upperRight.y - height * 0.025 };
+                const exitLower = { x: width + 36, y: t2Anchors.lowerRight.y - height * 0.02 };
+
+                layout.catenaryLines = [
+                    // Span 1: Step-Up Gantry -> Tower 1
+                    {
+                        p0: gantryTop,
+                        p1: { x: (gantryTop.x + t1Anchors.lowerLeft.x) * 0.5, y: Math.max(gantryTop.y, t1Anchors.lowerLeft.y) + 12 * scale },
+                        p2: t1Anchors.lowerLeft,
+                        phaseOffset: 0.06,
+                        speed: 0.030,
+                        isIce: true
+                    },
+                    {
+                        p0: { x: gantryTop.x - 4 * scale, y: gantryTop.y },
+                        p1: { x: (gantryTop.x + t1Anchors.upperLeft.x) * 0.5, y: Math.max(gantryTop.y, t1Anchors.upperLeft.y) + 10 * scale },
+                        p2: t1Anchors.upperLeft,
+                        phaseOffset: 0.48,
+                        speed: 0.030,
+                        isIce: false
+                    },
+                    // Span 2: Tower 1 -> Tower 2
+                    {
+                        p0: t1Anchors.upperRight,
+                        p1: { x: (t1Anchors.upperRight.x + t2Anchors.upperLeft.x) * 0.5, y: Math.max(t1Anchors.upperRight.y, t2Anchors.upperLeft.y) + 16 * scale },
+                        p2: t2Anchors.upperLeft,
+                        phaseOffset: 0.24,
+                        speed: 0.030,
+                        isIce: true
+                    },
+                    {
+                        p0: t1Anchors.lowerRight,
+                        p1: { x: (t1Anchors.lowerRight.x + t2Anchors.lowerLeft.x) * 0.5, y: Math.max(t1Anchors.lowerRight.y, t2Anchors.lowerLeft.y) + 18 * scale },
+                        p2: t2Anchors.lowerLeft,
+                        phaseOffset: 0.66,
+                        speed: 0.030,
+                        isIce: false
+                    },
+                    // Span 3: Tower 2 -> Beyond Ridge
+                    {
+                        p0: t2Anchors.upperRight,
+                        p1: { x: (t2Anchors.upperRight.x + exitUpper.x) * 0.5, y: Math.max(t2Anchors.upperRight.y, exitUpper.y) + 14 * scale },
+                        p2: exitUpper,
+                        phaseOffset: 0.40,
+                        speed: 0.030,
+                        isIce: true
+                    },
+                    {
+                        p0: t2Anchors.lowerRight,
+                        p1: { x: (t2Anchors.lowerRight.x + exitLower.x) * 0.5, y: Math.max(t2Anchors.lowerRight.y, exitLower.y) + 16 * scale },
+                        p2: exitLower,
+                        phaseOffset: 0.82,
+                        speed: 0.030,
+                        isIce: false
+                    }
+                ];
+
+                layout.towerInsulators = [
+                    t1Anchors.upperLeft, t1Anchors.upperRight, t1Anchors.lowerLeft, t1Anchors.lowerRight,
+                    t2Anchors.upperLeft, t2Anchors.upperRight, t2Anchors.lowerLeft, t2Anchors.lowerRight
+                ];
+            }
+
+            /**
+             * Builds all responsive scene entities: stars, drifting nocturnal clouds, buoyant geothermal
+             * steam puffs, cabin chimney smoke, foreground ferns/grasses, and three bokeh depth planes
+             */
+            function buildScene() {
+                layout = computeLayout();
+                renderBlurredLayers();
+
+                const { isPortrait, scale, valleyHorizonY, steamSources, cabin } = layout;
+                const minDim = Math.min(width, height);
+                const areaScale = Math.min(1.35, Math.max(0.65, (width * height) / (1280 * 800)));
+
+                // 1. Sparse twinkling stars in the upper midnight-abyss sky
+                stars = [];
+                const starCount = isPortrait ? 38 : 58;
+                for (let i = 0; i < starCount; i++) {
+                    const r1 = seededRandom(i * 3.1 + 11);
+                    const r2 = seededRandom(i * 5.7 + 23);
+                    const r3 = seededRandom(i * 7.9 + 37);
+                    stars.push({
+                        x: r1 * width,
+                        y: r2 * (valleyHorizonY * 0.66),
+                        radius: 0.55 + r3 * 0.9,
+                        baseAlpha: 0.14 + r3 * 0.28,
+                        freq: 0.24 + r1 * 0.36,
+                        phase: r2 * Math.PI * 2
+                    });
+                }
+
+                // 2. Drifting translucent nocturnal clouds
+                nightClouds = [];
+                const cloudCount = isPortrait ? 4 : 6;
+                for (let i = 0; i < cloudCount; i++) {
+                    const r1 = seededRandom(i * 4.3 + 19);
+                    const r2 = seededRandom(i * 6.7 + 31);
+                    nightClouds.push({
+                        x: width * (0.08 + r1 * 0.84),
+                        y: valleyHorizonY * (0.36 + r2 * 0.42),
+                        rx: width * (0.14 + r1 * 0.13),
+                        ry: height * (0.018 + r2 * 0.015),
+                        speed: (2.0 + r1 * 2.4) * (i % 2 === 0 ? 1 : -0.75),
+                        alpha: 0.042 + r2 * 0.032
+                    });
+                }
+
+                // 3. Buoyant ascending silver-blue geothermal steam puffs
+                steamPlumes = [];
+                steamSources.forEach((src, sIdx) => {
+                    const puffsPerSource = src.tier === 'mid' ? 9 : 7;
+                    for (let p = 0; p < puffsPerSource; p++) {
+                        const r1 = seededRandom(sIdx * 17 + p * 3.7 + 5);
+                        const r2 = seededRandom(sIdx * 23 + p * 5.1 + 9);
+                        steamPlumes.push({
+                            srcX: src.x,
+                            srcY: src.y,
+                            tier: src.tier,
+                            scale: src.scale,
+                            progress: p / puffsPerSource,
+                            speed: (0.042 + r1 * 0.022) * (src.tier === 'far' ? 0.78 : 1.0),
+                            driftX: (16 + r2 * 24) * src.scale,
+                            riseH: (src.tier === 'mid' ? 78 : 58) * src.scale * (0.85 + r1 * 0.35),
+                            baseR: (src.tier === 'mid' ? 11 : 9) * src.scale,
+                            endR: (src.tier === 'mid' ? 38 : 30) * src.scale * (0.85 + r2 * 0.35),
+                            wobbleFreq: 0.45 + r1 * 0.35,
+                            wobblePhase: r2 * Math.PI * 2,
+                            maxAlpha: (src.tier === 'mid' ? 0.085 : 0.062) * (0.85 + r1 * 0.3)
+                        });
+                    }
+                });
+
+                // 4. Faint wisp of chimney smoke rising from the foreground study cabin
+                chimneySmoke = [];
+                const chimX = cabin.x - cabin.w * 0.30;
+                const chimY = cabin.baseY - cabin.h - cabin.h * 0.56 * 0.85;
+                for (let i = 0; i < 7; i++) {
+                    const r = seededRandom(i * 6.3 + 41);
+                    chimneySmoke.push({
+                        baseX: chimX,
+                        baseY: chimY,
+                        progress: i / 7,
+                        speed: 0.055 + r * 0.02,
+                        driftX: (14 + r * 14) * scale,
+                        riseH: (46 + r * 20) * scale,
+                        phase: r * Math.PI * 2
+                    });
+                }
+
+                // 5. Gently swaying foreground ferns & grasses framing bottom edges
+                foregroundFlora = [];
+                const floraCount = isPortrait ? 52 : 88;
+                for (let i = 0; i < floraCount; i++) {
+                    const r1 = seededRandom(i * 2.9 + 13);
+                    const r2 = seededRandom(i * 4.3 + 29);
+                    const r3 = seededRandom(i * 6.1 + 43);
+                    const rawX = r1 * 1.04 - 0.02;
+                    const rx = width * rawX;
+                    // Concentrate denser ferns/grasses on left & right foreground ridges
+                    const edgeWeight = (rawX < 0.28 || rawX > 0.68) ? 1.15 : 0.42;
+                    const bh = height * (0.032 + r3 * 0.072 * edgeWeight);
+
+                    foregroundFlora.push({
+                        x: rx,
+                        y: height + 5,
+                        h: bh,
+                        lean: (r2 - 0.5) * 16 * scale,
+                        freq: 0.46 + r2 * 0.38,
+                        phase: r3 * Math.PI * 2,
+                        lineW: (1.0 + r1 * 1.2) * scale,
+                        isFern: i % 4 === 0
+                    });
+                }
+
+                // 6. Three depth planes (far, mid, near) of floating sapphire, ice-blue & muted warm-amber bokeh orbs
+                bokehOrbs = [];
+
+                // Far plane: large, soft out-of-focus sapphire & cyan aperture discs
+                const farCount = Math.round(13 * areaScale);
+                for (let i = 0; i < farCount; i++) {
+                    const r = seededRandom(i * 3.7 + 17);
+                    const sprite = r > 0.62 ? 'iceBokeh' : (r > 0.30 ? 'cyanBokeh' : 'sapphireBokeh');
+                    bokehOrbs.push({
+                        plane: 'far',
+                        sprite,
+                        x: seededRandom(i * 2.3 + 13) * width,
+                        y: seededRandom(i * 4.9 + 31) * height * 0.86,
+                        size: minDim * (0.056 + r * 0.062),
+                        vx: 1.0 + r * 1.4,
+                        vy: -0.95 - r * 1.35,
+                        ampX: 12 + r * 14,
+                        freq: 0.15 + r * 0.14,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: 0.052 + r * 0.048,
+                        isMote: false
+                    });
+                }
+
+                // Mid plane: medium ice-cyan, sapphire & subtle muted-amber bokeh + mist motes
+                const midCount = Math.round(18 * areaScale);
+                for (let i = 0; i < midCount; i++) {
+                    const r = seededRandom(i * 4.1 + 71);
+                    const isDisc = i % 3 === 0;
+                    let sprite = r > 0.5 ? 'iceMote' : 'cyanMote';
+                    if (isDisc) {
+                        sprite = r > 0.72 ? 'amberBokeh' : (r > 0.36 ? 'iceBokeh' : 'sapphireBokeh');
+                    }
+                    bokehOrbs.push({
+                        plane: 'mid',
+                        sprite,
+                        x: seededRandom(i * 3.3 + 79) * width,
+                        y: seededRandom(i * 5.9 + 83) * height * 0.92,
+                        size: isDisc ? minDim * (0.04 + r * 0.044) : (4.2 + r * 4.8),
+                        vx: (r - 0.5) * 2.0 + 0.85,
+                        vy: -1.15 - r * 1.5,
+                        ampX: 11 + r * 12,
+                        freq: 0.18 + r * 0.16,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: isDisc ? (0.048 + r * 0.042) : (0.19 + r * 0.19),
+                        isMote: !isDisc
+                    });
+                }
+
+                // Near plane: drifting mist motes & large foreground aperture bokeh
+                const nearCount = Math.round(22 * areaScale);
+                for (let i = 0; i < nearCount; i++) {
+                    const r = seededRandom(i * 4.7 + 41);
+                    const isLargeBokeh = i % 5 === 0;
+                    let sprite = 'iceMote';
+                    if (isLargeBokeh) {
+                        sprite = r > 0.68 ? 'amberBokeh' : (r > 0.34 ? 'iceBokeh' : 'sapphireBokeh');
+                    } else if (r > 0.86) {
+                        sprite = 'amberMote';
+                    } else if (r > 0.44) {
+                        sprite = 'cyanMote';
+                    }
+
+                    bokehOrbs.push({
+                        plane: 'near',
+                        sprite,
+                        x: seededRandom(i * 5.3 + 47) * width,
+                        y: seededRandom(i * 6.7 + 59) * height * 0.95,
+                        size: isLargeBokeh ? minDim * (0.064 + r * 0.058) : (4.8 + r * 5.4),
+                        vx: (r - 0.5) * 2.4 + 1.0,
+                        vy: -1.3 - r * 1.7,
+                        ampX: 13 + r * 14,
+                        freq: 0.21 + r * 0.18,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: isLargeBokeh ? (0.042 + r * 0.038) : (0.21 + r * 0.21),
+                        isMote: !isLargeBokeh
+                    });
+                }
+            }
+
+            function updateCanvasSize(newW, newH) {
+                width = Math.max(1, Math.floor(newW));
+                height = Math.max(1, Math.floor(newH));
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                buildScene();
+            }
+
+            /**
+             * 1. Sky & Celestial Atmosphere: Midnight-abyss (#040811) through sapphire-navy (#091426)
+             *    and twilight cerulean (#10233c) to silver-cyan & glacial-teal valley horizon (#183556 / #1e4266),
+             *    sparse stars, upper-right crescent moon halo, nocturnal clouds & diagonal moonlight shafts
+             */
+            function drawSkyAndCelestialAtmosphere(time, dt) {
+                const valleyHorizonY = layout ? layout.valleyHorizonY : height * 0.47;
+                const moon = layout ? layout.moon : { x: width * 0.78, y: height * 0.18, r: 16 };
+
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, valleyHorizonY + height * 0.08);
+                skyGrad.addColorStop(0.0, '#040811');
+                skyGrad.addColorStop(0.42, '#091426');
+                skyGrad.addColorStop(0.76, '#10233c');
+                skyGrad.addColorStop(0.92, '#183556');
+                skyGrad.addColorStop(1.0, '#1e4266');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, width, valleyHorizonY + height * 0.10);
+
+                // Sparse twinkling stars
+                for (let i = 0; i < stars.length; i++) {
+                    const st = stars[i];
+                    const twinkle = 0.52 + 0.48 * Math.sin(time * st.freq + st.phase);
+                    ctx.fillStyle = `rgba(186, 230, 253, ${st.baseAlpha * twinkle})`;
+                    ctx.beginPath();
+                    ctx.arc(st.x, st.y, st.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Soft silver-cyan crescent moon halo in the upper right
+                const moonHalo = ctx.createRadialGradient(moon.x, moon.y, 0, moon.x, moon.y, moon.r * 10.5);
+                moonHalo.addColorStop(0.0, 'rgba(186, 230, 253, 0.22)');
+                moonHalo.addColorStop(0.32, 'rgba(125, 211, 252, 0.085)');
+                moonHalo.addColorStop(0.68, 'rgba(56, 189, 248, 0.024)');
+                moonHalo.addColorStop(1.0, 'rgba(9, 20, 38, 0)');
+                ctx.fillStyle = moonHalo;
+                ctx.beginPath();
+                ctx.arc(moon.x, moon.y, moon.r * 10.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Crescent moon disc
+                ctx.save();
+                ctx.fillStyle = 'rgba(224, 242, 254, 0.80)';
+                ctx.beginPath();
+                ctx.arc(moon.x, moon.y, moon.r, -Math.PI * 0.35, Math.PI * 0.65, false);
+                ctx.quadraticCurveTo(
+                    moon.x + moon.r * 0.26,
+                    moon.y - moon.r * 0.14,
+                    moon.x + Math.cos(-Math.PI * 0.35) * moon.r,
+                    moon.y + Math.sin(-Math.PI * 0.35) * moon.r
+                );
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                // Drifting translucent nocturnal clouds
+                for (let i = 0; i < nightClouds.length; i++) {
+                    const cl = nightClouds[i];
+                    cl.x += cl.speed * dt;
+                    if (cl.x - cl.rx > width + 40) cl.x = -cl.rx - 40;
+                    else if (cl.x + cl.rx < -40) cl.x = width + cl.rx + 40;
+
+                    ctx.save();
+                    ctx.translate(cl.x, cl.y);
+                    ctx.scale(cl.rx, cl.ry);
+                    const cGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+                    cGrad.addColorStop(0.0, `rgba(125, 211, 252, ${cl.alpha})`);
+                    cGrad.addColorStop(0.6, `rgba(56, 189, 248, ${cl.alpha * 0.42})`);
+                    cGrad.addColorStop(1.0, 'rgba(16, 35, 60, 0)');
+                    ctx.fillStyle = cGrad;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 1, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Subtle diagonal moonlight shafts cutting into the valley mist
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+                const rayBreath = 0.85 + 0.15 * Math.sin(time * 0.18);
+                [-0.04, 0.06, 0.16].forEach((offset, idx) => {
+                    const startX = moon.x - width * offset;
+                    const endX = startX - width * 0.30;
+                    const rayGrad = ctx.createLinearGradient(startX, moon.y, endX, valleyHorizonY + height * 0.22);
+                    rayGrad.addColorStop(0.0, `rgba(125, 211, 252, ${0.032 * rayBreath})`);
+                    rayGrad.addColorStop(0.55, `rgba(125, 211, 252, ${0.017 * rayBreath})`);
+                    rayGrad.addColorStop(1.0, 'rgba(125, 211, 252, 0)');
+
+                    ctx.fillStyle = rayGrad;
+                    ctx.beginPath();
+                    ctx.moveTo(startX - 24, moon.y);
+                    ctx.lineTo(startX + 20, moon.y);
+                    ctx.lineTo(endX + 46, valleyHorizonY + height * 0.22);
+                    ctx.lineTo(endX - 82 - idx * 14, valleyHorizonY + height * 0.22);
+                    ctx.closePath();
+                    ctx.fill();
+                });
+
+                // Soft silver-cyan & glacial-teal valley horizon glow
+                const driftX = Math.sin(time * 0.08) * 24;
+                const breath = 0.92 + 0.08 * Math.sin(time * 0.20);
+                const haloR = Math.max(width, height) * 0.48;
+                const horizonGlow = ctx.createRadialGradient(
+                    width * 0.46 + driftX,
+                    valleyHorizonY,
+                    0,
+                    width * 0.46 + driftX,
+                    valleyHorizonY,
+                    haloR
+                );
+                horizonGlow.addColorStop(0.0, `rgba(125, 211, 252, ${0.14 * breath})`);
+                horizonGlow.addColorStop(0.34, `rgba(56, 189, 248, ${0.075 * breath})`);
+                horizonGlow.addColorStop(0.66, `rgba(30, 66, 102, ${0.06 * breath})`);
+                horizonGlow.addColorStop(1.0, 'rgba(4, 8, 17, 0)');
+                ctx.fillStyle = horizonGlow;
+                ctx.fillRect(0, 0, width, valleyHorizonY + height * 0.14);
+                ctx.restore();
+            }
+
+            /**
+             * Renders buoyant silver-blue geothermal steam plumes for a given depth tier ('far' or 'mid')
+             */
+            function drawSteamPlumesForTier(tierName, time, dt) {
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+
+                for (let i = 0; i < steamPlumes.length; i++) {
+                    const sp = steamPlumes[i];
+                    if (sp.tier !== tierName) continue;
+
+                    sp.progress += sp.speed * dt;
+                    if (sp.progress >= 1) {
+                        sp.progress -= 1;
+                    }
+
+                    const t = sp.progress;
+                    const easeOut = 1 - Math.pow(1 - t, 1.6);
+                    const sway = Math.sin(time * sp.wobbleFreq + sp.wobblePhase + t * 3.2) * (7 * sp.scale * t);
+                    const px = sp.srcX + sp.driftX * easeOut + sway;
+                    const py = sp.srcY - sp.riseH * t;
+                    const r = sp.baseR + (sp.endR - sp.baseR) * easeOut;
+
+                    // Smooth fade in at vent exit and dissolve aloft
+                    const envelope = Math.sin(Math.pow(t, 0.72) * Math.PI);
+                    const alpha = sp.maxAlpha * envelope;
+
+                    if (alpha > 0.002) {
+                        const pGrad = ctx.createRadialGradient(px, py, 0, px, py, r);
+                        pGrad.addColorStop(0.0, `rgba(186, 230, 253, ${alpha})`);
+                        pGrad.addColorStop(0.48, `rgba(125, 211, 252, ${alpha * 0.55})`);
+                        pGrad.addColorStop(1.0, 'rgba(24, 53, 86, 0)');
+                        ctx.fillStyle = pGrad;
+                        ctx.beginPath();
+                        ctx.arc(px, py, r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * 2. Far Volcanic Caldera Ridge (blurred ~4.5px) + Ascending Geothermal Fumarole Steam Plumes
+             */
+            function drawFarVolcanicCaldera(time, dt) {
+                if (farVolcanicDofCanvas) {
+                    ctx.drawImage(farVolcanicDofCanvas, 0, 0, width, height);
+                }
+                drawSteamPlumesForTier('far', time, dt);
+            }
+
+            /**
+             * 3. Midground Geothermal Power Station & Step-Up Substation (blurred ~1.8px),
+             *    Cooling Tower Steam Plumes & High-Voltage Transmission Corridor Pulses
+             */
+            function drawMidgroundPlantAndGrid(time, dt) {
+                if (!layout) return;
+                const { scale, plantBenchY, plant, catenaryLines, towerInsulators } = layout;
+
+                // Buoyant cooling-tower & separator steam plumes rising behind/from the station
+                drawSteamPlumesForTier('mid', time, dt);
+
+                // Cached midground basalt bench, turbine hall, cooling cells, substation & lattice towers
+                if (midgroundPlantDofCanvas) {
+                    ctx.drawImage(midgroundPlantDofCanvas, 0, 0, width, height);
+                }
+
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+
+                // Subtle low-glare telemetry & control room slit accents on the geothermal turbine hall
+                const hallPulse = 0.88 + 0.12 * Math.sin(time * 0.65);
+                const tx = plant.turbineX;
+                const wy = plantBenchY;
+                [-plant.turbineW * 0.24, 0, plant.turbineW * 0.24].forEach((ox, idx) => {
+                    const wx = tx + ox;
+                    const winY = wy - plant.turbineH * 0.52;
+                    const isAmber = idx === 1;
+                    const wGrad = ctx.createRadialGradient(wx, winY, 0, wx, winY, 8 * scale);
+                    if (isAmber) {
+                        wGrad.addColorStop(0.0, `rgba(229, 169, 92, ${0.32 * hallPulse})`);
+                        wGrad.addColorStop(1.0, 'rgba(229, 169, 92, 0)');
+                    } else {
+                        wGrad.addColorStop(0.0, `rgba(125, 211, 252, ${0.26 * hallPulse})`);
+                        wGrad.addColorStop(1.0, 'rgba(125, 211, 252, 0)');
+                    }
+                    ctx.fillStyle = wGrad;
+                    ctx.beginPath();
+                    ctx.arc(wx, winY, 8 * scale, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Subtle aviation warning beacon atop the geothermal vent stack
+                const stackX = tx + plant.turbineW * 0.36 + 1.1 * scale;
+                const stackY = wy - plant.turbineH - 15.5 * scale;
+                const beaconPulse = Math.pow(0.5 + 0.5 * Math.sin(time * 2.0), 4);
+                const bGrad = ctx.createRadialGradient(stackX, stackY, 0, stackX, stackY, 7 * scale);
+                bGrad.addColorStop(0.0, `rgba(235, 118, 92, ${0.14 + 0.38 * beaconPulse})`);
+                bGrad.addColorStop(1.0, 'rgba(229, 169, 92, 0)');
+                ctx.fillStyle = bGrad;
+                ctx.beginPath();
+                ctx.arc(stackX, stackY, 7 * scale, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Subtle insulator corona shimmer on transmission tower cross-arms
+                if (towerInsulators) {
+                    towerInsulators.forEach((pt, idx) => {
+                        const cPulse = 0.24 + 0.14 * Math.sin(time * 0.72 + idx * 0.9);
+                        const cGrad = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 4.5 * scale);
+                        cGrad.addColorStop(0.0, `rgba(125, 211, 252, ${cPulse})`);
+                        cGrad.addColorStop(1.0, 'rgba(125, 211, 252, 0)');
+                        ctx.fillStyle = cGrad;
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, 4.5 * scale, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                }
+
+                // Whisper-thin overhead catenary lines with slow, low-glare ice-cyan energy pulses
+                ctx.lineCap = 'round';
+                catenaryLines.forEach(line => {
+                    const { p0, p1, p2, phaseOffset, speed, isIce } = line;
+
+                    ctx.strokeStyle = 'rgba(125, 211, 252, 0.21)';
+                    ctx.lineWidth = 0.75 * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(p0.x, p0.y);
+                    ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y);
+                    ctx.stroke();
+
+                    for (let p = 0; p < 2; p++) {
+                        const rawT = ((time * speed + phaseOffset + p * 0.5) % 1 + 1) % 1;
+                        const invT = 1 - rawT;
+                        const px = invT * invT * p0.x + 2 * invT * rawT * p1.x + rawT * rawT * p2.x;
+                        const py = invT * invT * p0.y + 2 * invT * rawT * p1.y + rawT * rawT * p2.y;
+
+                        const edgeFade = Math.sin(rawT * Math.PI);
+                        const alpha = 0.25 * Math.pow(edgeFade, 0.85);
+                        const r = 7.0 * scale;
+
+                        const pulseGrad = ctx.createRadialGradient(px, py, 0, px, py, r);
+                        if (isIce) {
+                            pulseGrad.addColorStop(0.0, `rgba(125, 211, 252, ${alpha})`);
+                            pulseGrad.addColorStop(0.45, `rgba(56, 189, 248, ${alpha * 0.34})`);
+                            pulseGrad.addColorStop(1.0, 'rgba(125, 211, 252, 0)');
+                        } else {
+                            pulseGrad.addColorStop(0.0, `rgba(56, 189, 248, ${alpha})`);
+                            pulseGrad.addColorStop(0.45, `rgba(96, 165, 250, ${alpha * 0.36})`);
+                            pulseGrad.addColorStop(1.0, 'rgba(56, 189, 248, 0)');
+                        }
+
+                        ctx.fillStyle = pulseGrad;
+                        ctx.beginPath();
+                        ctx.arc(px, py, r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+
+                ctx.restore();
+            }
+
+            /**
+             * 4. Thermal Stream & Valley Mist: Winding geothermal river/pond reflecting the moonlit cyan sky,
+             *    soft steam glow, and warm study cabin light, overlaid with slow-drifting valley mist layers
+             */
+            function drawThermalStreamAndValleyMist(time) {
+                if (!layout) return;
+                const { scale, streamTopY, streamBottomY, plant, cabin } = layout;
+
+                // Dark volcanic valley floor surrounding the winding thermal stream
+                ctx.fillStyle = '#060c17';
+                ctx.fillRect(0, streamTopY - 8 * scale, width, height - streamTopY + 12 * scale);
+
+                // Winding geothermal river/pond path
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(-20, streamTopY + 16 * scale);
+                ctx.bezierCurveTo(
+                    width * 0.26,
+                    streamTopY - 6 * scale,
+                    width * 0.44,
+                    streamTopY + 26 * scale,
+                    width * 0.72,
+                    streamTopY + 8 * scale
+                );
+                ctx.quadraticCurveTo(width * 0.90, streamTopY - 4 * scale, width + 20, streamTopY + 12 * scale);
+                ctx.lineTo(width + 20, streamBottomY + 14 * scale);
+                ctx.bezierCurveTo(
+                    width * 0.74,
+                    streamBottomY - 12 * scale,
+                    width * 0.46,
+                    streamBottomY + 18 * scale,
+                    width * 0.22,
+                    streamBottomY - 6 * scale
+                );
+                ctx.quadraticCurveTo(width * 0.08, streamBottomY - 16 * scale, -20, streamBottomY + 6 * scale);
+                ctx.closePath();
+
+                const waterGrad = ctx.createLinearGradient(0, streamTopY, 0, streamBottomY + 18 * scale);
+                waterGrad.addColorStop(0.0, '#0c203b');
+                waterGrad.addColorStop(0.5, '#081529');
+                waterGrad.addColorStop(1.0, '#050c18');
+                ctx.fillStyle = waterGrad;
+                ctx.fill();
+
+                // Clip reflections inside the winding geothermal river/pond
+                ctx.clip();
+                ctx.globalCompositeOperation = 'screen';
+
+                // Reflected moonlit cyan sky & geothermal steam glow on the water
+                const skyReflGrad = ctx.createRadialGradient(
+                    width * 0.44,
+                    (streamTopY + streamBottomY) * 0.5,
+                    0,
+                    width * 0.44,
+                    (streamTopY + streamBottomY) * 0.5,
+                    width * 0.42
+                );
+                skyReflGrad.addColorStop(0.0, 'rgba(125, 211, 252, 0.14)');
+                skyReflGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.06)');
+                skyReflGrad.addColorStop(1.0, 'rgba(8, 21, 41, 0)');
+                ctx.fillStyle = skyReflGrad;
+                ctx.fillRect(0, streamTopY - 10, width, streamBottomY - streamTopY + 30);
+
+                // Subtle silver-cyan ripples along the thermal water surface
+                const rippleCount = 22;
+                for (let i = 0; i < rippleCount; i++) {
+                    const frac = (i + 0.5) / rippleCount;
+                    const ry = streamTopY + frac * (streamBottomY - streamTopY);
+                    const rx = width * (0.14 + seededRandom(i * 5.3 + 7) * 0.72);
+                    const sway = Math.sin(time * 0.75 + i * 1.4) * (8 * scale);
+                    const rw = (22 + seededRandom(i * 3.1 + 19) * 34) * scale;
+                    const alpha = 0.06 + 0.06 * Math.sin(time * 0.5 + i);
+
+                    ctx.strokeStyle = `rgba(186, 230, 253, ${alpha})`;
+                    ctx.lineWidth = 0.9 * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(rx - rw * 0.5 + sway, ry);
+                    ctx.lineTo(rx + rw * 0.5 + sway, ry);
+                    ctx.stroke();
+                }
+
+                // Soft amber shimmer reflected beneath the geothermal turbine hall
+                for (let r = 0; r < 7; r++) {
+                    const ry = streamTopY + (10 + r * 6) * scale;
+                    const sway = Math.sin(time * 0.95 + r * 1.3) * (4.5 * scale);
+                    const rw = (20 - r * 1.5) * scale;
+                    ctx.strokeStyle = `rgba(229, 169, 92, ${0.12 - r * 0.013})`;
+                    ctx.lineWidth = 1.0 * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(plant.turbineX - rw * 0.5 + sway, ry);
+                    ctx.lineTo(plant.turbineX + rw * 0.5 + sway, ry);
+                    ctx.stroke();
+                }
+
+                // Warm lantern-amber reflection ripples cast onto the thermal pond from the study cabin
+                const cabReflX = cabin.x - 16 * scale;
+                for (let r = 0; r < 9; r++) {
+                    const ry = streamBottomY - (6 + r * 5.2) * scale;
+                    const sway = Math.sin(time * 1.1 + r * 1.4) * (5 * scale);
+                    const rw = (26 - r * 1.8) * scale;
+                    ctx.strokeStyle = `rgba(229, 169, 92, ${0.17 - r * 0.015})`;
+                    ctx.lineWidth = 1.15 * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(cabReflX - rw * 0.5 + sway, ry);
+                    ctx.lineTo(cabReflX + rw * 0.5 + sway, ry);
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+
+                // Slow-drifting low-lying valley mist layers hovering over the thermal stream
+                const mistShift1 = Math.sin(time * 0.06) * 58;
+                const mistShift2 = Math.cos(time * 0.048) * 48;
+
+                const mistGrad1 = ctx.createLinearGradient(0, streamTopY - 18 * scale, 0, streamTopY + 34 * scale);
+                mistGrad1.addColorStop(0.0, 'rgba(125, 211, 252, 0)');
+                mistGrad1.addColorStop(0.5, 'rgba(186, 230, 253, 0.065)');
+                mistGrad1.addColorStop(1.0, 'rgba(125, 211, 252, 0)');
+                ctx.fillStyle = mistGrad1;
+                ctx.fillRect(mistShift1 - 70, streamTopY - 18 * scale, width + 140, 52 * scale);
+
+                const mistGrad2 = ctx.createLinearGradient(0, streamBottomY - 26 * scale, 0, streamBottomY + 22 * scale);
+                mistGrad2.addColorStop(0.0, 'rgba(125, 211, 252, 0)');
+                mistGrad2.addColorStop(0.5, 'rgba(125, 211, 252, 0.055)');
+                mistGrad2.addColorStop(1.0, 'rgba(125, 211, 252, 0)');
+                ctx.fillStyle = mistGrad2;
+                ctx.fillRect(mistShift2 - 70, streamBottomY - 26 * scale, width + 140, 48 * scale);
+            }
+
+            /**
+             * 5. Crisp Foreground Pine Ridge, Timber-and-Stone Study Cabin & Gently Swaying Ferns/Grasses
+             */
+            function drawForegroundRidgeAndStudyCabin(time, dt) {
+                if (!layout) return;
+                const { scale, cabin } = layout;
+
+                ctx.save();
+                ctx.fillStyle = '#040811';
+                ctx.strokeStyle = '#040811';
+                ctx.lineCap = 'round';
+
+                // Left foreground volcanic rock & pine ridge
+                ctx.beginPath();
+                ctx.moveTo(-20, height + 10);
+                ctx.lineTo(-20, height * 0.77);
+                ctx.quadraticCurveTo(width * 0.13, height * 0.80, width * 0.25, height * 0.89);
+                ctx.quadraticCurveTo(width * 0.34, height * 0.94, width * 0.45, height + 10);
+                ctx.closePath();
+                ctx.fill();
+
+                // Right foreground volcanic ridge supporting the lookout study cabin
+                ctx.beginPath();
+                ctx.moveTo(width + 20, height + 10);
+                ctx.lineTo(width + 20, height * 0.76);
+                ctx.quadraticCurveTo(width * 0.84, height * 0.79, width * 0.68, height * 0.855);
+                ctx.quadraticCurveTo(width * 0.56, height * 0.91, width * 0.44, height + 10);
+                ctx.closePath();
+                ctx.fill();
+
+                // Evergreen pine silhouettes framing left and right foreground edges
+                drawPineTree(ctx, width * 0.04, height * 0.81, height * 0.19, 38 * scale, '#040811');
+                drawPineTree(ctx, width * 0.11, height * 0.84, height * 0.15, 30 * scale, '#040811');
+                drawPineTree(ctx, width * 0.18, height * 0.88, height * 0.11, 22 * scale, '#040811');
+
+                drawPineTree(ctx, width * 0.95, height * 0.80, height * 0.21, 42 * scale, '#040811');
+                drawPineTree(ctx, width * 0.88, height * 0.83, height * 0.16, 32 * scale, '#040811');
+                drawPineTree(ctx, width * 0.65, height * 0.88, height * 0.11, 22 * scale, '#040811');
+
+                // --- Timber-and-Stone Valley Lookout Study Cabin ---
+                const cx = cabin.x;
+                const cy = cabin.baseY;
+                const cw = cabin.w;
+                const ch = cabin.h;
+                const roofH = ch * 0.56;
+
+                ctx.fillStyle = '#040811';
+                ctx.fillRect(cx - cw * 0.5, cy - ch, cw, ch + 14);
+
+                // Pitched roof with wide timber eaves & stone chimney
+                ctx.beginPath();
+                ctx.moveTo(cx - cw * 0.60, cy - ch);
+                ctx.lineTo(cx, cy - ch - roofH);
+                ctx.lineTo(cx + cw * 0.60, cy - ch);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillRect(cx - cw * 0.34, cy - ch - roofH * 0.85, cw * 0.10, roofH * 0.72);
+
+                // Faint wisp of chimney smoke drifting upward
+                for (let i = 0; i < chimneySmoke.length; i++) {
+                    const sm = chimneySmoke[i];
+                    sm.progress += sm.speed * dt;
+                    if (sm.progress >= 1) sm.progress -= 1;
+
+                    const t = sm.progress;
+                    const sx = sm.baseX + sm.driftX * t + Math.sin(time * 0.6 + sm.phase + t * 3) * (4 * scale * t);
+                    const sy = sm.baseY - sm.riseH * t;
+                    const sr = (3.5 + t * 11) * scale;
+                    const sAlpha = 0.055 * Math.sin(t * Math.PI);
+
+                    const sGrad = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
+                    sGrad.addColorStop(0.0, `rgba(186, 230, 253, ${sAlpha})`);
+                    sGrad.addColorStop(1.0, 'rgba(125, 211, 252, 0)');
+                    ctx.fillStyle = sGrad;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Two calm warm lantern-amber (#e5a95c) study windows
+                const winPulse = 0.94 + 0.06 * Math.sin(time * 0.52);
+                const windows = [
+                    { x: cx - cw * 0.19, y: cy - ch * 0.50, w: 9.5 * scale, h: 8.4 * scale },
+                    { x: cx + cw * 0.19, y: cy - ch * 0.50, w: 9.5 * scale, h: 8.4 * scale }
+                ];
+
+                windows.forEach(w => {
+                    const haloR = 38 * scale;
+                    const halo = ctx.createRadialGradient(w.x, w.y, 0, w.x, w.y, haloR);
+                    halo.addColorStop(0.0, `rgba(229, 169, 92, ${0.38 * winPulse})`);
+                    halo.addColorStop(0.45, `rgba(229, 169, 92, ${0.12 * winPulse})`);
+                    halo.addColorStop(1.0, 'rgba(229, 169, 92, 0)');
+                    ctx.fillStyle = halo;
+                    ctx.beginPath();
+                    ctx.arc(w.x, w.y, haloR, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = `rgba(229, 169, 92, ${0.82 * winPulse})`;
+                    ctx.fillRect(w.x - w.w * 0.5, w.y - w.h * 0.5, w.w, w.h);
+
+                    // Window mullion crossbars
+                    ctx.strokeStyle = '#040811';
+                    ctx.lineWidth = 0.9 * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(w.x, w.y - w.h * 0.5);
+                    ctx.lineTo(w.x, w.y + w.h * 0.5);
+                    ctx.moveTo(w.x - w.w * 0.5, w.y);
+                    ctx.lineTo(w.x + w.w * 0.5, w.y);
+                    ctx.stroke();
+                });
+
+                // --- Gently Swaying Foreground Ferns & Grasses ---
+                ctx.fillStyle = '#040811';
+                ctx.strokeStyle = '#040811';
+                for (let i = 0; i < foregroundFlora.length; i++) {
+                    const b = foregroundFlora[i];
+                    const sway = Math.sin(time * b.freq + b.phase) * (6.8 * scale) + b.lean;
+                    const tipX = b.x + sway;
+                    const tipY = b.y - b.h;
+                    const ctrlX = b.x + sway * 0.35;
+                    const ctrlY = b.y - b.h * 0.55;
+
+                    ctx.lineWidth = b.lineW;
+                    ctx.beginPath();
+                    ctx.moveTo(b.x, b.y);
+                    ctx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+                    ctx.stroke();
+
+                    if (b.isFern) {
+                        for (let f = 1; f <= 3; f++) {
+                            const frac = f * 0.25;
+                            const fx = b.x + sway * frac;
+                            const fy = b.y - b.h * frac;
+                            const frondLen = (4.5 - f * 0.8) * scale;
+                            ctx.beginPath();
+                            ctx.moveTo(fx, fy);
+                            ctx.lineTo(fx - frondLen, fy - frondLen * 0.5);
+                            ctx.moveTo(fx, fy);
+                            ctx.lineTo(fx + frondLen, fy - frondLen * 0.5);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * 6. Three Depth Planes (far, mid, near) of Floating Sapphire, Ice-Blue & Muted Warm-Amber Bokeh Orbs
+             */
+            function drawBokehPlane(planeName, time, dt) {
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+
+                for (let i = 0; i < bokehOrbs.length; i++) {
+                    const m = bokehOrbs[i];
+                    if (m.plane !== planeName) continue;
+
+                    m.x += m.vx * dt;
+                    m.y += m.vy * dt;
+
+                    const pad = m.size;
+                    if (m.y < -pad) {
+                        m.y = height + pad;
+                        m.x = (m.x + width * 0.31) % width;
+                    }
+                    if (m.x > width + pad) m.x = -pad;
+                    else if (m.x < -pad) m.x = width + pad;
+
+                    const swayX = Math.sin(time * m.freq + m.phase) * m.ampX;
+                    const swayY = m.isMote ? Math.cos(time * (m.freq * 0.82) + m.phase) * (m.ampX * 0.42) : 0;
+                    const wave = 0.5 + 0.5 * Math.sin(time * (m.freq * 1.2) + m.phase);
+                    const alpha = m.maxAlpha * (m.isMote ? (0.35 + 0.65 * wave) : (0.52 + 0.48 * wave));
+
+                    const sprite = bokehSprites[m.sprite];
+                    if (sprite && alpha > 0.003) {
+                        ctx.globalAlpha = alpha;
+                        ctx.drawImage(
+                            sprite,
+                            m.x + swayX - m.size * 0.5,
+                            m.y + swayY - m.size * 0.5,
+                            m.size,
+                            m.size
+                        );
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * 7. Subtle Organic Film/Paper Grain Overlay (< 0.025 opacity) & Eye-Comfort Matte Vignette
+             */
+            function drawGrainAndVignette() {
+                if (grainPattern) {
+                    ctx.save();
+                    ctx.fillStyle = grainPattern;
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.restore();
+                }
+
+                const maxDim = Math.max(width, height);
+                const vig = ctx.createRadialGradient(
+                    width * 0.5,
+                    height * 0.5,
+                    maxDim * 0.28,
+                    width * 0.5,
+                    height * 0.5,
+                    maxDim * 0.78
+                );
+                vig.addColorStop(0.0, 'rgba(4, 8, 17, 0)');
+                vig.addColorStop(1.0, 'rgba(4, 8, 17, 0.34)');
+                ctx.fillStyle = vig;
+                ctx.fillRect(0, 0, width, height);
+            }
+
+            // Initialize grain, bokeh sprites, and initial viewport size
+            createOrganicGrainPattern();
+            createBokehSprites();
+            updateCanvasSize(window.innerWidth, window.innerHeight);
+
+            // Debounced window resize listener (only interactive/system listener permitted)
+            window.addEventListener('resize', function () {
+                if (resizeTimer) clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function () {
+                    updateCanvasSize(window.innerWidth, window.innerHeight);
+                }, 120);
+            });
+
+            let lastTime = performance.now();
+
+            function animate(now) {
+                const dt = Math.min(0.05, (now - lastTime) * 0.001);
+                lastTime = now;
+                const time = now * 0.001;
+
+                // 1. Sky & Celestial Atmosphere + Far Bokeh Plane
+                drawSkyAndCelestialAtmosphere(time, dt);
+                drawBokehPlane('far', time, dt);
+
+                // 2. Far Volcanic Caldera Ridge & Ascending Steam Plumes + Mid Bokeh Plane
+                drawFarVolcanicCaldera(time, dt);
+                drawBokehPlane('mid', time, dt);
+
+                // 3. Midground Geothermal Station, Substation & Transmission Corridor, Thermal Stream,
+                //    Foreground Pine Ridge & Study Cabin, Near Bokeh Plane & Subtle Organic Grain
+                drawMidgroundPlantAndGrid(time, dt);
+                drawThermalStreamAndValleyMist(time);
+                drawForegroundRidgeAndStudyCabin(time, dt);
+                drawBokehPlane('near', time, dt);
+                drawGrainAndVignette();
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>

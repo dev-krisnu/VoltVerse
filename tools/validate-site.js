@@ -65,6 +65,16 @@ pages.forEach(page => {
   if (!t || !/Simulate-X/.test(t[1])) errors.push(`${page}: title does not contain "Simulate-X"`);
 });
 
+
+/* 6. Intro and background assets listed in the manifest exist, with posters. */
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'assets', 'sx-manifest.json'), 'utf8'));
+manifest.intros.forEach(i => { if (!fs.existsSync(path.join(root, i.file))) errors.push(`manifest: missing intro ${i.file}`); });
+manifest.backgrounds.forEach(b => [b.file, b.poster.h, b.poster.v].forEach(f => { if (!fs.existsSync(path.join(root, f))) errors.push(`manifest: missing ${f}`); }));
+pages.forEach(page => {
+  const html = fs.readFileSync(path.join(root, page), 'utf8');
+  ['js/sx-theme.js', 'js/sx-assets.js', 'js/sx-intro.js', 'css/sx.css', 'css/sx-light.css', 'js/sx-backdrop.js'].forEach(r => { if (!html.includes(r)) errors.push(`${page}: missing ${r}`); });
+});
+
 warnings.forEach(w => console.warn('warning: ' + w));
 if (errors.length) { console.error('Site validation failed:\n- ' + errors.join('\n- ')); process.exit(1); }
 console.log(`Site validation passed: ${pages.length} pages, ${jsFiles.length} scripts, ${libRoutes.size} library routes (${warnings.length} warnings).`);

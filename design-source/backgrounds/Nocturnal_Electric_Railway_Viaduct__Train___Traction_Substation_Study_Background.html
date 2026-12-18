@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nocturnal Electric Railway Viaduct, Train & Traction Substation Study Background</title>
+    <style>
+        /* Strict unobstructed 100vw x 100vh passive viewport with zero scrollbars */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #040811;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 100% Silent, Passive, Unobstructed Full-Screen Electric Railway Viaduct & Traction Substation Canvas -->
+    <canvas id="electricViaductStudyCanvas"></canvas>
+
+    <script>
+        /**
+         * Nocturnal Electric Railway Viaduct, Gliding Passenger Train & Traction Substation Study Ambiance
+         *
+         * Strict Constraints:
+         * - 100% silent: ZERO Web Audio API, ZERO audio elements, ZERO sound code.
+         * - 100% unobstructed: ZERO text, ZERO labels, ZERO buttons, ZERO UI overlays.
+         * - 100% passive: ZERO pointer, mouse, or touch listeners (only debounced window 'resize' & rAF).
+         * - Eye-comfort dark blue night palette: midnight abyss (#040811), sapphire-navy (#091324),
+         *   twilight cerulean (#11243f), silver-cyan horizon glow (#1a395c), ice-cyan (#7dd3fc),
+         *   soft electric-blue (#38bdf8), and muted warm study-lamp amber (#e5a95c).
+         */
+        window.onload = function () {
+            const canvas = document.getElementById('electricViaductStudyCanvas');
+            const ctx = canvas.getContext('2d', { alpha: false });
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Cached offscreen layers for optical depth-of-field & organic film grain
+            let farValleyDofCanvas = null;
+            let viaductSubstationDofCanvas = null;
+            let bokehSprites = {};
+            let grainPattern = null;
+
+            // Scene entities & responsive layout metrics
+            let stars = [];
+            let bokehOrbs = [];
+            let foregroundReeds = [];
+            let layout = null;
+            let resizeTimer = null;
+
+            function seededRandom(seed) {
+                const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+                return x - Math.floor(x);
+            }
+
+            /**
+             * Pre-renders subtle organic film/paper grain (< 0.025 opacity)
+             */
+            function createOrganicGrainPattern() {
+                const size = 144;
+                const gCanvas = document.createElement('canvas');
+                gCanvas.width = size;
+                gCanvas.height = size;
+                const gctx = gCanvas.getContext('2d');
+                const imgData = gctx.createImageData(size, size);
+                const data = imgData.data;
+
+                for (let i = 0; i < data.length; i += 4) {
+                    const v = 185 + Math.floor(Math.random() * 70);
+                    data[i] = Math.floor(v * 0.84);
+                    data[i + 1] = Math.floor(v * 0.93);
+                    data[i + 2] = v;
+                    data[i + 3] = 5; // ~1.96% opacity
+                }
+                gctx.putImageData(imgData, 0, 0);
+                grainPattern = ctx.createPattern(gCanvas, 'repeat');
+            }
+
+            /**
+             * Pre-renders out-of-focus sapphire, ice-cyan, and warm-amber aperture bokeh sprites
+             */
+            function createBokehSprites() {
+                const specs = [
+                    { key: 'sapphireBokeh', rgb: '59, 130, 246', isDisc: true, size: 168 },
+                    { key: 'cyanBokeh', rgb: '56, 189, 248', isDisc: true, size: 164 },
+                    { key: 'iceBokeh', rgb: '125, 211, 252', isDisc: true, size: 160 },
+                    { key: 'amberBokeh', rgb: '229, 169, 92', isDisc: true, size: 152 },
+                    { key: 'iceMote', rgb: '125, 211, 252', isDisc: false, size: 58 },
+                    { key: 'cyanMote', rgb: '56, 189, 248', isDisc: false, size: 56 },
+                    { key: 'amberMote', rgb: '229, 169, 92', isDisc: false, size: 52 }
+                ];
+
+                bokehSprites = {};
+                specs.forEach(spec => {
+                    const c = document.createElement('canvas');
+                    c.width = spec.size;
+                    c.height = spec.size;
+                    const sctx = c.getContext('2d');
+                    const half = spec.size * 0.5;
+                    const grad = sctx.createRadialGradient(half, half, 0, half, half, half);
+
+                    if (spec.isDisc) {
+                        grad.addColorStop(0.0, `rgba(${spec.rgb}, 0.042)`);
+                        grad.addColorStop(0.68, `rgba(${spec.rgb}, 0.10)`);
+                        grad.addColorStop(0.89, `rgba(${spec.rgb}, 0.175)`);
+                        grad.addColorStop(0.97, `rgba(${spec.rgb}, 0.03)`);
+                        grad.addColorStop(1.0, `rgba(${spec.rgb}, 0)`);
+                    } else {
+                        grad.addColorStop(0.0, `rgba(${spec.rgb}, 0.85)`);
+                        grad.addColorStop(0.32, `rgba(${spec.rgb}, 0.28)`);
+                        grad.addColorStop(0.68, `rgba(${spec.rgb}, 0.06)`);
+                        grad.addColorStop(1.0, `rgba(${spec.rgb}, 0)`);
+                    }
+
+                    sctx.fillStyle = grad;
+                    sctx.fillRect(0, 0, spec.size, spec.size);
+                    bokehSprites[spec.key] = c;
+                });
+            }
+
+            /**
+             * Draws a tall conifer pine silhouette
+             */
+            function drawConiferTree(targetCtx, x, baseY, h, w, fillColor) {
+                targetCtx.fillStyle = fillColor;
+                const tiers = 4;
+                for (let t = 0; t < tiers; t++) {
+                    const yTop = baseY - h * (1 - (t / tiers) * 0.72);
+                    const yBot = baseY - h * Math.max(0.06, 1 - ((t + 1.32) / tiers) * 0.76);
+                    const halfW = w * (0.21 + (t / tiers) * 0.34);
+
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(x, yTop);
+                    targetCtx.quadraticCurveTo(x + halfW * 0.44, (yTop + yBot) * 0.58, x + halfW, yBot);
+                    targetCtx.quadraticCurveTo(x, yBot - h * 0.025, x - halfW, yBot);
+                    targetCtx.quadraticCurveTo(x - halfW * 0.44, (yTop + yBot) * 0.58, x, yTop);
+                    targetCtx.closePath();
+                    targetCtx.fill();
+                }
+                targetCtx.fillRect(x - w * 0.04, baseY - h * 0.11, w * 0.08, h * 0.13);
+            }
+
+            /**
+             * Draws a slender high-voltage lattice transmission tower with cross-arms & disc insulators
+             */
+            function drawTransmissionTower(targetCtx, cx, baseY, towerH, baseHalfW, strokeColor, lineW) {
+                targetCtx.save();
+                targetCtx.strokeStyle = strokeColor;
+                targetCtx.lineWidth = lineW;
+                targetCtx.lineCap = 'round';
+                targetCtx.lineJoin = 'round';
+
+                const topY = baseY - towerH;
+                const apexHalfW = baseHalfW * 0.16;
+
+                // Main tapered legs
+                targetCtx.beginPath();
+                targetCtx.moveTo(cx - baseHalfW, baseY);
+                targetCtx.lineTo(cx - apexHalfW, topY);
+                targetCtx.moveTo(cx + baseHalfW, baseY);
+                targetCtx.lineTo(cx + apexHalfW, topY);
+                targetCtx.stroke();
+
+                // Earth shield peak
+                const peakTopY = topY - towerH * 0.085;
+                targetCtx.beginPath();
+                targetCtx.moveTo(cx - apexHalfW, topY);
+                targetCtx.lineTo(cx, peakTopY);
+                targetCtx.lineTo(cx + apexHalfW, topY);
+                targetCtx.stroke();
+
+                // Horizontal girts & X-bracing
+                const bays = 6;
+                for (let b = 0; b < bays; b++) {
+                    const t0 = b / bays;
+                    const t1 = (b + 1) / bays;
+                    const y0 = baseY - t0 * towerH;
+                    const y1 = baseY - t1 * towerH;
+                    const w0 = baseHalfW * (1 - t0) + apexHalfW * t0;
+                    const w1 = baseHalfW * (1 - t1) + apexHalfW * t1;
+
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(cx - w1, y1);
+                    targetCtx.lineTo(cx + w1, y1);
+                    targetCtx.moveTo(cx - w0, y0);
+                    targetCtx.lineTo(cx + w1, y1);
+                    targetCtx.moveTo(cx + w0, y0);
+                    targetCtx.lineTo(cx - w1, y1);
+                    targetCtx.stroke();
+                }
+
+                // Dual cross-arms & ceramic disc insulator strings
+                const arms = [
+                    { frac: 0.72, span: baseHalfW * 1.46 },
+                    { frac: 0.89, span: baseHalfW * 1.12 }
+                ];
+
+                arms.forEach(arm => {
+                    const ay = baseY - towerH * arm.frac;
+                    const bodyW = baseHalfW * (1 - arm.frac) + apexHalfW * arm.frac;
+
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(cx - arm.span, ay);
+                    targetCtx.lineTo(cx + arm.span, ay);
+                    targetCtx.moveTo(cx - arm.span * 0.68, ay);
+                    targetCtx.lineTo(cx - bodyW, ay - towerH * 0.075);
+                    targetCtx.moveTo(cx + arm.span * 0.68, ay);
+                    targetCtx.lineTo(cx + bodyW, ay - towerH * 0.075);
+                    targetCtx.stroke();
+
+                    const insDrop = Math.max(4.5, towerH * 0.05);
+                    [-1, 1].forEach(side => {
+                        const ix = cx + side * arm.span * 0.93;
+                        targetCtx.beginPath();
+                        targetCtx.moveTo(ix, ay);
+                        targetCtx.lineTo(ix, ay + insDrop);
+                        targetCtx.stroke();
+                    });
+                });
+
+                targetCtx.restore();
+            }
+
+            /**
+             * Computes responsive layout geometry for the valley, multi-arch viaduct,
+             * 25kV AC traction catenary, hillside traction substation, and study cottage
+             */
+            function computeLayout() {
+                const isPortrait = height > width * 1.05;
+                const s = isPortrait ? 0.74 : 1.0;
+
+                const riverY = height * (isPortrait ? 0.635 : 0.645);
+                const deckY = height * (isPortrait ? 0.485 : 0.475);
+                const deckH = 12 * s;
+                const railY = deckY - 1.5 * s;
+
+                // Left & right valley abutments framing the multi-arch viaduct span
+                const leftAbutmentX = width * (isPortrait ? 0.12 : 0.14);
+                const rightAbutmentX = width * (isPortrait ? 0.88 : 0.86);
+                const spanW = rightAbutmentX - leftAbutmentX;
+                const archCount = isPortrait ? 5 : 8;
+                const bayW = spanW / archCount;
+
+                // 25kV AC overhead catenary masts & wires along the full viaduct width
+                const mastCount = isPortrait ? 6 : 9;
+                const mastSpacing = (width * 0.94) / (mastCount - 1);
+                const mastStartX = width * 0.03;
+                const mastH = 26 * s;
+                const contactWireY = railY - 17 * s;
+                const messengerWireY = railY - 24.5 * s;
+
+                const masts = [];
+                for (let i = 0; i < mastCount; i++) {
+                    masts.push({
+                        x: mastStartX + i * mastSpacing,
+                        baseY: deckY,
+                        topY: deckY - mastH
+                    });
+                }
+
+                // Hillside 25kV Traction Substation perched on the left gorge slope
+                const subX = width * (isPortrait ? 0.11 : 0.13);
+                const subBaseY = deckY - height * (isPortrait ? 0.015 : 0.02);
+                const subGantryTopY = subBaseY - 22 * s;
+
+                // Distant incoming HV transmission tower on the upper-left ridge
+                const hvTower = {
+                    cx: width * (isPortrait ? 0.05 : 0.055),
+                    baseY: deckY - height * (isPortrait ? 0.08 : 0.095),
+                    h: height * (isPortrait ? 0.13 : 0.15),
+                    w: 11 * s
+                };
+
+                // Traction feeder lines connecting HV tower -> Substation -> Viaduct 25kV OHE Portal
+                const viaductPortalX = masts[1] ? masts[1].x : leftAbutmentX + 12 * s;
+                const viaductPortalY = messengerWireY - 1.5 * s;
+
+                const feederLines = [
+                    // Incoming HV phase A -> Substation gantry
+                    {
+                        p0: { x: hvTower.cx + hvTower.w * 1.35, y: hvTower.baseY - hvTower.h * 0.72 + 4 * s },
+                        p1: { x: (hvTower.cx + subX) * 0.5, y: Math.max(hvTower.baseY - hvTower.h * 0.72, subGantryTopY) + 12 * s },
+                        p2: { x: subX - 14 * s, y: subGantryTopY },
+                        phaseOffset: 0.12,
+                        speed: 0.032,
+                        isIce: true
+                    },
+                    // Incoming HV phase B -> Substation gantry
+                    {
+                        p0: { x: hvTower.cx + hvTower.w * 1.04, y: hvTower.baseY - hvTower.h * 0.89 + 4 * s },
+                        p1: { x: (hvTower.cx + subX) * 0.5, y: Math.max(hvTower.baseY - hvTower.h * 0.89, subGantryTopY) + 10 * s },
+                        p2: { x: subX - 6 * s, y: subGantryTopY },
+                        phaseOffset: 0.54,
+                        speed: 0.032,
+                        isIce: false
+                    },
+                    // 25kV Traction Feeder A -> Viaduct Overhead Contact System
+                    {
+                        p0: { x: subX + 12 * s, y: subGantryTopY + 2 * s },
+                        p1: { x: (subX + 12 * s + viaductPortalX) * 0.5, y: Math.max(subGantryTopY, viaductPortalY) + 9 * s },
+                        p2: { x: viaductPortalX, y: viaductPortalY },
+                        phaseOffset: 0.25,
+                        speed: 0.038,
+                        isIce: true
+                    },
+                    // 25kV Return/Parallel Feeder B -> Viaduct Overhead Contact System
+                    {
+                        p0: { x: subX + 18 * s, y: subGantryTopY + 5 * s },
+                        p1: { x: (subX + 18 * s + viaductPortalX) * 0.5, y: Math.max(subGantryTopY, contactWireY) + 10 * s },
+                        p2: { x: viaductPortalX, y: contactWireY },
+                        phaseOffset: 0.72,
+                        speed: 0.038,
+                        isIce: false
+                    }
+                ];
+
+                // Cozy hillside signalman / study cottage on the lower-right foreground bluff
+                const cabin = {
+                    x: width * (isPortrait ? 0.83 : 0.86),
+                    baseY: height * (isPortrait ? 0.875 : 0.88),
+                    w: 38 * s,
+                    h: 21 * s
+                };
+
+                // Horizon glow focal point nestled in the central gorge saddle
+                const glowX = width * 0.52;
+                const glowY = deckY - height * (isPortrait ? 0.19 : 0.21);
+
+                return {
+                    isPortrait,
+                    scale: s,
+                    riverY,
+                    deckY,
+                    deckH,
+                    railY,
+                    leftAbutmentX,
+                    rightAbutmentX,
+                    archCount,
+                    bayW,
+                    masts,
+                    mastH,
+                    contactWireY,
+                    messengerWireY,
+                    subX,
+                    subBaseY,
+                    subGantryTopY,
+                    hvTower,
+                    feederLines,
+                    cabin,
+                    glowX,
+                    glowY
+                };
+            }
+
+            /**
+             * Pre-renders cached offscreen depth-of-field layers:
+             * 1) Far Plane (blur(4.5px)): Distant misty mountains & pine silhouettes
+             * 2) Mid-Far Plane (blur(2px)): Multi-arch railway viaduct, 25kV catenary masts & hillside traction substation
+             */
+            function renderBlurredLayers() {
+                if (!layout) return;
+                const {
+                    isPortrait, scale, riverY, deckY, deckH,
+                    leftAbutmentX, rightAbutmentX, archCount, bayW,
+                    masts, contactWireY, messengerWireY,
+                    subX, subBaseY, subGantryTopY, hvTower
+                } = layout;
+
+                const pw = Math.max(1, Math.floor(width * dpr));
+                const ph = Math.max(1, Math.floor(height * dpr));
+
+                // =========================================================================
+                // 1. FAR PLANE (cached, blurred 4.5px): Distant misty mountains & pine ridges
+                // =========================================================================
+                farValleyDofCanvas = document.createElement('canvas');
+                farValleyDofCanvas.width = pw;
+                farValleyDofCanvas.height = ph;
+                const fctx = farValleyDofCanvas.getContext('2d');
+                fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (fctx.filter !== undefined) {
+                    fctx.filter = 'blur(4.5px)';
+                }
+
+                // Back-most mountain ridge framing the central gorge saddle
+                fctx.fillStyle = '#081529';
+                fctx.beginPath();
+                fctx.moveTo(-30, riverY + 6);
+                fctx.lineTo(-30, deckY - height * 0.21);
+                fctx.quadraticCurveTo(width * 0.22, deckY - height * 0.28, width * 0.44, deckY - height * 0.11);
+                fctx.quadraticCurveTo(width * 0.54, deckY - height * 0.06, width * 0.68, deckY - height * 0.19);
+                fctx.quadraticCurveTo(width * 0.85, deckY - height * 0.27, width + 30, deckY - height * 0.17);
+                fctx.lineTo(width + 30, riverY + 6);
+                fctx.closePath();
+                fctx.fill();
+
+                // Secondary softer misty ridge layer
+                fctx.fillStyle = '#061020';
+                fctx.beginPath();
+                fctx.moveTo(-30, riverY + 6);
+                fctx.lineTo(-30, deckY - height * 0.13);
+                fctx.quadraticCurveTo(width * 0.26, deckY - height * 0.18, width * 0.50, deckY - height * 0.05);
+                fctx.quadraticCurveTo(width * 0.76, deckY - height * 0.15, width + 30, deckY - height * 0.11);
+                fctx.lineTo(width + 30, riverY + 6);
+                fctx.closePath();
+                fctx.fill();
+
+                // Distant blurred conifer clusters along the far valley floor
+                const farPineCount = isPortrait ? 16 : 28;
+                for (let i = 0; i < farPineCount; i++) {
+                    const r1 = seededRandom(i * 3.1 + 7);
+                    const r2 = seededRandom(i * 5.9 + 19);
+                    const px = width * (0.04 + r1 * 0.92);
+                    const phine = height * (0.045 + r2 * 0.045);
+                    drawConiferTree(fctx, px, riverY + 4, phine, phine * 0.42, '#061020');
+                }
+
+                // =========================================================================
+                // 2. MID-FAR PLANE (cached, blurred 2px): Multi-arch viaduct, 25kV OHE & Substation
+                // =========================================================================
+                viaductSubstationDofCanvas = document.createElement('canvas');
+                viaductSubstationDofCanvas.width = pw;
+                viaductSubstationDofCanvas.height = ph;
+                const mctx = viaductSubstationDofCanvas.getContext('2d');
+                mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (mctx.filter !== undefined) {
+                    mctx.filter = 'blur(2px)';
+                }
+
+                // --- Left & Right Gorge Embankments supporting the viaduct ---
+                mctx.fillStyle = '#050c18';
+
+                // Left embankment slope (also supports the hillside traction substation)
+                mctx.beginPath();
+                mctx.moveTo(-24, riverY + 8);
+                mctx.lineTo(-24, deckY - height * 0.12);
+                mctx.quadraticCurveTo(width * 0.07, deckY - height * 0.05, subX - 28 * scale, subBaseY);
+                mctx.lineTo(subX + 26 * scale, subBaseY);
+                mctx.quadraticCurveTo(leftAbutmentX - 10 * scale, deckY, leftAbutmentX + 8 * scale, deckY);
+                mctx.lineTo(leftAbutmentX + 16 * scale, riverY + 8);
+                mctx.closePath();
+                mctx.fill();
+
+                // Right embankment slope
+                mctx.beginPath();
+                mctx.moveTo(width + 24, riverY + 8);
+                mctx.lineTo(width + 24, deckY - height * 0.09);
+                mctx.quadraticCurveTo(rightAbutmentX + 18 * scale, deckY - height * 0.01, rightAbutmentX - 8 * scale, deckY);
+                mctx.lineTo(rightAbutmentX - 16 * scale, riverY + 8);
+                mctx.closePath();
+                mctx.fill();
+
+                // Mid-far conifer silhouettes on the gorge embankments
+                const midPines = isPortrait
+                    ? [0.03, 0.07, 0.19, 0.89, 0.94, 0.98]
+                    : [0.02, 0.05, 0.08, 0.18, 0.88, 0.92, 0.96, 0.99];
+                midPines.forEach((xf, idx) => {
+                    const px = width * xf;
+                    const base = deckY - (xf < 0.12 || xf > 0.90 ? height * 0.04 : 0) + 4;
+                    const phine = height * (0.065 + seededRandom(idx * 4.3 + 11) * 0.045);
+                    drawConiferTree(mctx, px, base, phine, phine * 0.44, '#050c18');
+                });
+
+                // --- Graceful Multi-Arch Stone/Concrete Railway Viaduct ---
+                const springY = deckY + deckH + 14 * scale;
+                const archRadius = bayW * 0.36;
+
+                mctx.fillStyle = '#060f1e';
+                mctx.beginPath();
+                mctx.moveTo(-20, deckY);
+                mctx.lineTo(width + 20, deckY);
+                mctx.lineTo(width + 20, deckY + deckH);
+                mctx.lineTo(rightAbutmentX, deckY + deckH);
+                mctx.lineTo(rightAbutmentX, riverY + 6);
+
+                // Trace arches from right to left so open archways stay transparent to the misty valley
+                for (let i = archCount - 1; i >= 0; i--) {
+                    const cx = leftAbutmentX + (i + 0.5) * bayW;
+                    const pierRightX = cx + archRadius;
+                    const pierLeftX = cx - archRadius;
+
+                    mctx.lineTo(pierRightX, riverY + 6);
+                    mctx.lineTo(pierRightX, springY);
+                    mctx.arc(cx, springY, archRadius, 0, Math.PI, true);
+                    mctx.lineTo(pierLeftX, riverY + 6);
+                }
+
+                mctx.lineTo(leftAbutmentX, riverY + 6);
+                mctx.lineTo(leftAbutmentX, deckY + deckH);
+                mctx.lineTo(-20, deckY + deckH);
+                mctx.closePath();
+                mctx.fill();
+
+                // Subtle moonlight & ice-cyan rim lines along viaduct parapet, arch rings & piers
+                mctx.strokeStyle = 'rgba(125, 211, 252, 0.16)';
+                mctx.lineWidth = 1.0 * scale;
+                mctx.beginPath();
+                mctx.moveTo(-20, deckY);
+                mctx.lineTo(width + 20, deckY);
+                mctx.stroke();
+
+                mctx.strokeStyle = 'rgba(56, 189, 248, 0.11)';
+                mctx.lineWidth = 0.85 * scale;
+                mctx.beginPath();
+                mctx.moveTo(leftAbutmentX, deckY + deckH);
+                mctx.lineTo(rightAbutmentX, deckY + deckH);
+                mctx.stroke();
+
+                // Subtle arch intrados highlight & pier water-level plinths
+                for (let i = 0; i < archCount; i++) {
+                    const cx = leftAbutmentX + (i + 0.5) * bayW;
+                    mctx.strokeStyle = 'rgba(125, 211, 252, 0.12)';
+                    mctx.lineWidth = 0.9 * scale;
+                    mctx.beginPath();
+                    mctx.arc(cx, springY, archRadius, Math.PI, 0, false);
+                    mctx.stroke();
+                }
+
+                // --- Overhead 25kV AC Traction Catenary Masts, Cantilevers & Contact Wires ---
+                mctx.strokeStyle = 'rgba(125, 211, 252, 0.24)';
+                mctx.lineWidth = 0.95 * scale;
+                mctx.lineCap = 'round';
+
+                masts.forEach(m => {
+                    // Vertical H-beam mast
+                    mctx.beginPath();
+                    mctx.moveTo(m.x, m.baseY);
+                    mctx.lineTo(m.x, m.topY);
+                    // Cantilever registration arm extending over the track
+                    mctx.moveTo(m.x, messengerWireY);
+                    mctx.lineTo(m.x + 5.5 * scale, messengerWireY);
+                    mctx.moveTo(m.x, contactWireY + 2 * scale);
+                    mctx.lineTo(m.x + 5.5 * scale, contactWireY);
+                    mctx.stroke();
+                });
+
+                // Straight 25kV contact wire
+                mctx.strokeStyle = 'rgba(125, 211, 252, 0.22)';
+                mctx.lineWidth = 0.75 * scale;
+                mctx.beginPath();
+                mctx.moveTo(-10, contactWireY);
+                mctx.lineTo(width + 10, contactWireY);
+                mctx.stroke();
+
+                // Catenary messenger wire & vertical droppers between masts
+                mctx.strokeStyle = 'rgba(56, 189, 248, 0.18)';
+                mctx.lineWidth = 0.65 * scale;
+                for (let i = 0; i < masts.length - 1; i++) {
+                    const x0 = masts[i].x + 5.5 * scale;
+                    const x1 = masts[i + 1].x + 5.5 * scale;
+                    const midX = (x0 + x1) * 0.5;
+                    const sagY = messengerWireY + 3.2 * scale;
+
+                    mctx.beginPath();
+                    mctx.moveTo(x0, messengerWireY);
+                    mctx.quadraticCurveTo(midX, sagY, x1, messengerWireY);
+                    mctx.stroke();
+
+                    // Vertical dropper wires
+                    [0.25, 0.5, 0.75].forEach(frac => {
+                        const dx = x0 + (x1 - x0) * frac;
+                        const inv = 1 - frac;
+                        const topDropY = inv * inv * messengerWireY + 2 * inv * frac * sagY + frac * frac * messengerWireY;
+                        mctx.beginPath();
+                        mctx.moveTo(dx, topDropY);
+                        mctx.lineTo(dx, contactWireY);
+                        mctx.stroke();
+                    });
+                }
+
+                // --- Incoming HV Lattice Tower & Hillside 25kV Traction Substation ---
+                drawTransmissionTower(
+                    mctx,
+                    hvTower.cx,
+                    hvTower.baseY,
+                    hvTower.h,
+                    hvTower.w,
+                    'rgba(125, 211, 252, 0.24)',
+                    0.95 * scale
+                );
+
+                // Traction Substation A-frame gantries
+                const gLeft = subX - 18 * scale;
+                const gRight = subX + 18 * scale;
+                mctx.strokeStyle = 'rgba(125, 211, 252, 0.26)';
+                mctx.lineWidth = 1.0 * scale;
+
+                [gLeft, gRight].forEach(gx => {
+                    const spread = 5 * scale;
+                    mctx.beginPath();
+                    mctx.moveTo(gx - spread, subBaseY);
+                    mctx.lineTo(gx, subGantryTopY);
+                    mctx.lineTo(gx + spread, subBaseY);
+                    mctx.stroke();
+                });
+
+                // High-voltage substation busbar
+                mctx.beginPath();
+                mctx.moveTo(gLeft - 4 * scale, subGantryTopY);
+                mctx.lineTo(gRight + 4 * scale, subGantryTopY);
+                mctx.stroke();
+
+                // Twin 25kV Scott/V-connected traction power transformers & porcelain bushings
+                [-8 * scale, 7 * scale].forEach(offsetX => {
+                    const tx = subX + offsetX;
+                    const tw = 11 * scale;
+                    const th = 10.5 * scale;
+                    mctx.fillStyle = '#040914';
+                    mctx.fillRect(tx - tw * 0.5, subBaseY - th, tw, th);
+                    mctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+                    mctx.lineWidth = 0.8 * scale;
+                    mctx.strokeRect(tx - tw * 0.5, subBaseY - th, tw, th);
+
+                    // HV & 25kV bushings
+                    [-2.6 * scale, 2.6 * scale].forEach(bx => {
+                        mctx.beginPath();
+                        mctx.moveTo(tx + bx, subBaseY - th);
+                        mctx.lineTo(tx + bx, subBaseY - th - 4.2 * scale);
+                        mctx.stroke();
+                    });
+                });
+
+                // Traction substation control house silhouette
+                const ctrlX = subX - 24 * scale;
+                const ctrlW = 13 * scale;
+                const ctrlH = 9 * scale;
+                mctx.fillStyle = '#040914';
+                mctx.fillRect(ctrlX - ctrlW * 0.5, subBaseY - ctrlH, ctrlW, ctrlH);
+            }
+
+            /**
+             * Builds all responsive scene entities, stars, reeds, and three bokeh depth planes
+             */
+            function buildScene() {
+                layout = computeLayout();
+                renderBlurredLayers();
+
+                const { isPortrait, scale, riverY } = layout;
+                const minDim = Math.min(width, height);
+                const areaScale = Math.min(1.35, Math.max(0.65, (width * height) / (1280 * 800)));
+
+                // Sparse twinkling stars in the midnight-abyss sky
+                stars = [];
+                const starCount = isPortrait ? 30 : 48;
+                for (let i = 0; i < starCount; i++) {
+                    const r1 = seededRandom(i * 3.1 + 11);
+                    const r2 = seededRandom(i * 5.7 + 23);
+                    const r3 = seededRandom(i * 7.9 + 37);
+                    stars.push({
+                        x: r1 * width,
+                        y: r2 * (riverY * 0.54),
+                        radius: 0.55 + r3 * 0.9,
+                        baseAlpha: 0.14 + r3 * 0.26,
+                        freq: 0.24 + r1 * 0.36,
+                        phase: r2 * Math.PI * 2
+                    });
+                }
+
+                // Gently swaying shoreline reeds framing the lower river edge
+                foregroundReeds = [];
+                const reedCount = isPortrait ? 38 : 66;
+                for (let i = 0; i < reedCount; i++) {
+                    const r1 = seededRandom(i * 2.9 + 13);
+                    const r2 = seededRandom(i * 4.3 + 29);
+                    const r3 = seededRandom(i * 6.1 + 43);
+                    const rx = width * (r1 * 1.04 - 0.02);
+                    foregroundReeds.push({
+                        x: rx,
+                        y: height + 4,
+                        h: height * (0.045 + r3 * 0.085),
+                        lean: (r2 - 0.5) * 14 * scale,
+                        freq: 0.42 + r2 * 0.34,
+                        phase: r3 * Math.PI * 2,
+                        lineW: (1.1 + r1 * 1.2) * scale,
+                        hasPlume: i % 3 === 0
+                    });
+                }
+
+                // Three depth planes of floating sapphire, ice-cyan & warm-amber bokeh orbs
+                bokehOrbs = [];
+
+                // Far plane: large, soft out-of-focus sapphire & cyan aperture discs
+                const farCount = Math.round(13 * areaScale);
+                for (let i = 0; i < farCount; i++) {
+                    const r = seededRandom(i * 3.7 + 17);
+                    const sprite = r > 0.62 ? 'iceBokeh' : (r > 0.30 ? 'cyanBokeh' : 'sapphireBokeh');
+                    bokehOrbs.push({
+                        plane: 'far',
+                        sprite,
+                        x: seededRandom(i * 2.3 + 13) * width,
+                        y: seededRandom(i * 4.9 + 31) * height * 0.86,
+                        size: minDim * (0.056 + r * 0.062),
+                        vx: 1.0 + r * 1.4,
+                        vy: -0.95 - r * 1.35,
+                        ampX: 12 + r * 14,
+                        freq: 0.15 + r * 0.14,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: 0.052 + r * 0.048,
+                        isMote: false
+                    });
+                }
+
+                // Mid plane: medium ice-cyan, sapphire & subtle warm-amber bokeh + motes
+                const midCount = Math.round(18 * areaScale);
+                for (let i = 0; i < midCount; i++) {
+                    const r = seededRandom(i * 4.1 + 71);
+                    const isDisc = i % 3 === 0;
+                    let sprite = r > 0.5 ? 'iceMote' : 'cyanMote';
+                    if (isDisc) {
+                        sprite = r > 0.72 ? 'amberBokeh' : (r > 0.36 ? 'iceBokeh' : 'sapphireBokeh');
+                    }
+                    bokehOrbs.push({
+                        plane: 'mid',
+                        sprite,
+                        x: seededRandom(i * 3.3 + 79) * width,
+                        y: seededRandom(i * 5.9 + 83) * height * 0.92,
+                        size: isDisc ? minDim * (0.04 + r * 0.044) : (4.2 + r * 4.8),
+                        vx: (r - 0.5) * 2.0 + 0.85,
+                        vy: -1.15 - r * 1.5,
+                        ampX: 11 + r * 12,
+                        freq: 0.18 + r * 0.16,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: isDisc ? (0.048 + r * 0.042) : (0.19 + r * 0.19),
+                        isMote: !isDisc
+                    });
+                }
+
+                // Near plane: drifting motes & large foreground bokeh
+                const nearCount = Math.round(22 * areaScale);
+                for (let i = 0; i < nearCount; i++) {
+                    const r = seededRandom(i * 4.7 + 41);
+                    const isLargeBokeh = i % 5 === 0;
+                    let sprite = 'iceMote';
+                    if (isLargeBokeh) {
+                        sprite = r > 0.68 ? 'amberBokeh' : (r > 0.34 ? 'iceBokeh' : 'sapphireBokeh');
+                    } else if (r > 0.86) {
+                        sprite = 'amberMote';
+                    } else if (r > 0.44) {
+                        sprite = 'cyanMote';
+                    }
+
+                    bokehOrbs.push({
+                        plane: 'near',
+                        sprite,
+                        x: seededRandom(i * 5.3 + 47) * width,
+                        y: seededRandom(i * 6.7 + 59) * height * 0.95,
+                        size: isLargeBokeh ? minDim * (0.064 + r * 0.058) : (4.8 + r * 5.4),
+                        vx: (r - 0.5) * 2.4 + 1.0,
+                        vy: -1.3 - r * 1.7,
+                        ampX: 13 + r * 14,
+                        freq: 0.21 + r * 0.18,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: isLargeBokeh ? (0.042 + r * 0.038) : (0.21 + r * 0.21),
+                        isMote: !isLargeBokeh
+                    });
+                }
+            }
+
+            function updateCanvasSize(newW, newH) {
+                width = Math.max(1, Math.floor(newW));
+                height = Math.max(1, Math.floor(newH));
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                buildScene();
+            }
+
+            /**
+             * Computes the dynamic electric passenger train state over a calm 26-second cycle
+             */
+            function getTrainState(time) {
+                const { isPortrait, scale, railY, contactWireY } = layout;
+                const cycleDuration = 26.0; // Glides across every 26 seconds
+                const progress = (time % cycleDuration) / cycleDuration;
+
+                const carCount = isPortrait ? 4 : 6;
+                const carLen = 28 * scale;
+                const carGap = 2.4 * scale;
+                const carH = 8.2 * scale;
+                const totalLen = carCount * carLen + (carCount - 1) * carGap;
+
+                const startX = -totalLen - 90 * scale;
+                const endX = width + 130 * scale;
+                const noseX = startX + progress * (endX - startX);
+                const tailX = noseX - totalLen;
+                const visible = noseX > -120 * scale && tailX < width + 80 * scale;
+
+                // Pantograph collector head positioned on the 2nd carriage roof
+                const pantoX = noseX - carLen * 1.32;
+
+                return {
+                    visible,
+                    noseX,
+                    tailX,
+                    totalLen,
+                    carCount,
+                    carLen,
+                    carGap,
+                    carH,
+                    railY,
+                    contactWireY,
+                    pantoX
+                };
+            }
+
+            /**
+             * 1. Sky, Stars, Crescent Moon Haze & Soft Silver-Cyan Horizon Glow
+             */
+            function drawSkyAndCelestialAtmosphere(time) {
+                const riverY = layout ? layout.riverY : height * 0.645;
+                const glowX = layout ? layout.glowX : width * 0.52;
+                const glowY = layout ? layout.glowY : height * 0.27;
+
+                // Midnight abyss (#040811) -> sapphire-navy (#091324) -> twilight cerulean (#11243f) -> silver-cyan (#1a395c)
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, riverY);
+                skyGrad.addColorStop(0.0, '#040811');
+                skyGrad.addColorStop(0.48, '#091324');
+                skyGrad.addColorStop(0.84, '#11243f');
+                skyGrad.addColorStop(1.0, '#1a395c');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, width, riverY + 4);
+
+                // Sparse twinkling stars
+                for (let i = 0; i < stars.length; i++) {
+                    const st = stars[i];
+                    const twinkle = 0.52 + 0.48 * Math.sin(time * st.freq + st.phase);
+                    ctx.fillStyle = `rgba(186, 230, 253, ${st.baseAlpha * twinkle})`;
+                    ctx.beginPath();
+                    ctx.arc(st.x, st.y, st.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Soft crescent moon & atmospheric reflection haze in upper sky
+                const moonX = width * 0.72;
+                const moonY = riverY * 0.24;
+                const moonR = Math.min(width, height) * 0.019;
+
+                const moonHalo = ctx.createRadialGradient(moonX, moonY, 0, moonX, moonY, moonR * 8.5);
+                moonHalo.addColorStop(0.0, 'rgba(186, 230, 253, 0.16)');
+                moonHalo.addColorStop(0.35, 'rgba(125, 211, 252, 0.06)');
+                moonHalo.addColorStop(1.0, 'rgba(9, 19, 36, 0)');
+                ctx.fillStyle = moonHalo;
+                ctx.beginPath();
+                ctx.arc(moonX, moonY, moonR * 8.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Crescent moon disc (drawn via offscreen or clean arc crescent)
+                ctx.save();
+                ctx.fillStyle = 'rgba(224, 242, 254, 0.78)';
+                ctx.beginPath();
+                ctx.arc(moonX, moonY, moonR, -Math.PI * 0.35, Math.PI * 0.65, false);
+                ctx.quadraticCurveTo(moonX + moonR * 0.25, moonY - moonR * 0.15, moonX + Math.cos(-Math.PI * 0.35) * moonR, moonY + Math.sin(-Math.PI * 0.35) * moonR);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                // Diffused silver-cyan horizon glow emerging from the central gorge saddle
+                const driftX = Math.sin(time * 0.08) * 24;
+                const breath = 0.92 + 0.08 * Math.sin(time * 0.20);
+                const haloR = Math.max(width, height) * 0.46;
+
+                const horizonGlow = ctx.createRadialGradient(
+                    glowX + driftX,
+                    glowY,
+                    0,
+                    glowX + driftX,
+                    glowY,
+                    haloR
+                );
+                horizonGlow.addColorStop(0.0, `rgba(125, 211, 252, ${0.15 * breath})`);
+                horizonGlow.addColorStop(0.28, `rgba(56, 189, 248, ${0.09 * breath})`);
+                horizonGlow.addColorStop(0.58, `rgba(26, 57, 92, ${0.06 * breath})`);
+                horizonGlow.addColorStop(1.0, 'rgba(4, 8, 17, 0)');
+                ctx.fillStyle = horizonGlow;
+                ctx.fillRect(0, 0, width, riverY + 4);
+            }
+
+            /**
+             * 2. Far Valley Mountains, Viaduct, Traction Substation, Dynamic Electric Train & River Reflections
+             */
+            function drawValleyViaductTrainAndRiver(time) {
+                if (!layout) return;
+                const {
+                    scale, riverY, deckY, deckH,
+                    leftAbutmentX, rightAbutmentX, archCount, bayW,
+                    masts, subX, subBaseY, feederLines, glowX
+                } = layout;
+
+                // 1) Far Plane (cached, blurred 4.5px): Distant misty mountain silhouettes & pine ridges
+                if (farValleyDofCanvas) {
+                    ctx.drawImage(farValleyDofCanvas, 0, 0, width, height);
+                }
+
+                // Drifting valley mist ribbon behind the viaduct arches
+                const mistShift = Math.sin(time * 0.075) * 42;
+                const valleyMist = ctx.createLinearGradient(0, riverY - height * 0.13, 0, riverY + height * 0.01);
+                valleyMist.addColorStop(0.0, 'rgba(125, 211, 252, 0)');
+                valleyMist.addColorStop(0.55, 'rgba(125, 211, 252, 0.055)');
+                valleyMist.addColorStop(1.0, 'rgba(26, 57, 92, 0.12)');
+                ctx.fillStyle = valleyMist;
+                ctx.fillRect(mistShift - 50, riverY - height * 0.13, width + 100, height * 0.14);
+
+                // 2) Mid-Far Plane (cached, blurred 2px): Multi-arch viaduct, 25kV catenary & hillside substation
+                if (viaductSubstationDofCanvas) {
+                    ctx.drawImage(viaductSubstationDofCanvas, 0, 0, width, height);
+                }
+
+                // Live subtle insulator corona glints on catenary masts & traction substation
+                const coronaPulse = 0.30 + 0.14 * Math.sin(time * 0.85);
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+
+                masts.forEach((m, idx) => {
+                    const glintPhase = 0.75 + 0.25 * Math.sin(time * 0.7 + idx * 0.9);
+                    const gx = m.x + 4.8 * scale;
+                    const gy = layout.messengerWireY;
+                    const gGrad = ctx.createRadialGradient(gx, gy, 0, gx, gy, 4.5 * scale);
+                    gGrad.addColorStop(0.0, `rgba(125, 211, 252, ${coronaPulse * glintPhase})`);
+                    gGrad.addColorStop(1.0, 'rgba(125, 211, 252, 0)');
+                    ctx.fillStyle = gGrad;
+                    ctx.beginPath();
+                    ctx.arc(gx, gy, 4.5 * scale, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Traction substation control house warm-amber indicator & transformer telemetry glint
+                const ctrlX = subX - 24 * scale;
+                const ctrlY = subBaseY - 4.8 * scale;
+                ctx.fillStyle = 'rgba(229, 169, 92, 0.55)';
+                ctx.fillRect(ctrlX - 2.2 * scale, ctrlY - 1.2 * scale, 4.4 * scale, 2.2 * scale);
+
+                const subPulse = 0.45 + 0.35 * Math.sin(time * 0.9);
+                ctx.fillStyle = `rgba(56, 189, 248, ${subPulse})`;
+                ctx.beginPath();
+                ctx.arc(subX - 8 * scale, subBaseY - 14.5 * scale, 1.4 * scale, 0, Math.PI * 2);
+                ctx.arc(subX + 7 * scale, subBaseY - 14.5 * scale, 1.4 * scale, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Sleek 25kV traction feeder lines with slow, low-glare ice-cyan energy pulses
+                ctx.lineCap = 'round';
+                feederLines.forEach(line => {
+                    const { p0, p1, p2, phaseOffset, speed, isIce } = line;
+
+                    ctx.strokeStyle = 'rgba(125, 211, 252, 0.22)';
+                    ctx.lineWidth = 0.8 * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(p0.x, p0.y);
+                    ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y);
+                    ctx.stroke();
+
+                    for (let p = 0; p < 2; p++) {
+                        const rawT = ((time * speed + phaseOffset + p * 0.5) % 1 + 1) % 1;
+                        const invT = 1 - rawT;
+                        const px = invT * invT * p0.x + 2 * invT * rawT * p1.x + rawT * rawT * p2.x;
+                        const py = invT * invT * p0.y + 2 * invT * rawT * p1.y + rawT * rawT * p2.y;
+
+                        const edgeFade = Math.sin(rawT * Math.PI);
+                        const alpha = 0.26 * Math.pow(edgeFade, 0.85);
+                        const r = 7.2 * scale;
+
+                        const pulseGrad = ctx.createRadialGradient(px, py, 0, px, py, r);
+                        if (isIce) {
+                            pulseGrad.addColorStop(0.0, `rgba(125, 211, 252, ${alpha})`);
+                            pulseGrad.addColorStop(0.45, `rgba(56, 189, 248, ${alpha * 0.34})`);
+                            pulseGrad.addColorStop(1.0, 'rgba(125, 211, 252, 0)');
+                        } else {
+                            pulseGrad.addColorStop(0.0, `rgba(56, 189, 248, ${alpha})`);
+                            pulseGrad.addColorStop(0.45, `rgba(96, 165, 250, ${alpha * 0.36})`);
+                            pulseGrad.addColorStop(1.0, 'rgba(56, 189, 248, 0)');
+                        }
+
+                        ctx.fillStyle = pulseGrad;
+                        ctx.beginPath();
+                        ctx.arc(px, py, r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+                ctx.restore();
+
+                // 3) Dynamic Sleek Electric Passenger Train Gliding Across the Viaduct
+                const train = getTrainState(time);
+                if (train.visible) {
+                    drawElectricTrain(train, time);
+                }
+
+                // 4) Calm River Water & Mirror-Like Reflections
+                drawRiverAndReflections(train, time);
+            }
+
+            /**
+             * Draws the sleek, minimalist electric passenger train with warm-amber illuminated
+             * windows, soft directional headlight beam, and subtle pantograph contact shimmer
+             */
+            function drawElectricTrain(train, time) {
+                const { scale } = layout;
+                const { noseX, carCount, carLen, carGap, carH, railY, contactWireY, pantoX } = train;
+
+                ctx.save();
+
+                // Soft directional warm-amber / ice-white headlight beam cone ahead of the lead cab
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+                const beamLen = 96 * scale;
+                const beamHalfH = 11 * scale;
+                const headY = railY - carH * 0.36;
+
+                const beamGrad = ctx.createLinearGradient(noseX, headY, noseX + beamLen, headY);
+                beamGrad.addColorStop(0.0, 'rgba(229, 169, 92, 0.28)');
+                beamGrad.addColorStop(0.35, 'rgba(224, 242, 254, 0.11)');
+                beamGrad.addColorStop(1.0, 'rgba(125, 211, 252, 0)');
+
+                ctx.fillStyle = beamGrad;
+                ctx.beginPath();
+                ctx.moveTo(noseX, headY - 1.5 * scale);
+                ctx.lineTo(noseX + beamLen, headY - beamHalfH * 0.55);
+                ctx.lineTo(noseX + beamLen, headY + beamHalfH);
+                ctx.lineTo(noseX, headY + 1.5 * scale);
+                ctx.closePath();
+                ctx.fill();
+
+                // Headlight point glow
+                const hPoint = ctx.createRadialGradient(noseX + 1 * scale, headY, 0, noseX + 1 * scale, headY, 7 * scale);
+                hPoint.addColorStop(0.0, 'rgba(255, 240, 210, 0.90)');
+                hPoint.addColorStop(0.45, 'rgba(229, 169, 92, 0.35)');
+                hPoint.addColorStop(1.0, 'rgba(229, 169, 92, 0)');
+                ctx.fillStyle = hPoint;
+                ctx.beginPath();
+                ctx.arc(noseX + 1 * scale, headY, 7 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // Articulated Z-arm pantograph & subtle ice-cyan contact shimmer on the 25kV wire
+                const roofY = railY - carH;
+                ctx.strokeStyle = 'rgba(125, 211, 252, 0.42)';
+                ctx.lineWidth = 0.85 * scale;
+                ctx.beginPath();
+                ctx.moveTo(pantoX - 2.5 * scale, roofY);
+                ctx.lineTo(pantoX + 2.5 * scale, (roofY + contactWireY) * 0.5);
+                ctx.lineTo(pantoX - 1.0 * scale, contactWireY);
+                // Collector bow strip
+                ctx.moveTo(pantoX - 4.2 * scale, contactWireY);
+                ctx.lineTo(pantoX + 2.2 * scale, contactWireY);
+                ctx.stroke();
+
+                // Subtle pantograph sliding contact shimmer (calm breathing, zero harsh strobing)
+                const contactShimmer = 0.32 + 0.22 * Math.sin(time * 5.2) * Math.cos(time * 3.1);
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+                const pGlow = ctx.createRadialGradient(pantoX - 1.0 * scale, contactWireY, 0, pantoX - 1.0 * scale, contactWireY, 8.5 * scale);
+                pGlow.addColorStop(0.0, `rgba(186, 230, 253, ${contactShimmer})`);
+                pGlow.addColorStop(0.45, `rgba(56, 189, 248, ${contactShimmer * 0.38})`);
+                pGlow.addColorStop(1.0, 'rgba(56, 189, 248, 0)');
+                ctx.fillStyle = pGlow;
+                ctx.beginPath();
+                ctx.arc(pantoX - 1.0 * scale, contactWireY, 8.5 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // Render individual electric train carriages from front (lead cab) to rear
+                for (let c = 0; c < carCount; c++) {
+                    const carRightX = noseX - c * (carLen + carGap);
+                    const carLeftX = carRightX - carLen;
+                    const isLead = c === 0;
+                    const isRear = c === carCount - 1;
+
+                    // Dark midnight-navy carriage body
+                    ctx.fillStyle = '#040914';
+                    ctx.beginPath();
+                    if (isLead) {
+                        // Aerodynamic sloped nose on lead EMU cab
+                        ctx.moveTo(carLeftX, railY);
+                        ctx.lineTo(carLeftX, roofY);
+                        ctx.lineTo(carRightX - 7.5 * scale, roofY);
+                        ctx.quadraticCurveTo(carRightX - 1.5 * scale, roofY + 1 * scale, carRightX, railY - 1.5 * scale);
+                        ctx.lineTo(carRightX, railY);
+                    } else if (isRear) {
+                        // Aerodynamic sloped tail on rear EMU cab
+                        ctx.moveTo(carLeftX, railY);
+                        ctx.lineTo(carLeftX, railY - 1.5 * scale);
+                        ctx.quadraticCurveTo(carLeftX + 1.5 * scale, roofY + 1 * scale, carLeftX + 7.5 * scale, roofY);
+                        ctx.lineTo(carRightX, roofY);
+                        ctx.lineTo(carRightX, railY);
+                    } else {
+                        ctx.rect(carLeftX, roofY, carLen, carH);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Subtle ice-blue roofline trim highlight
+                    ctx.strokeStyle = 'rgba(125, 211, 252, 0.24)';
+                    ctx.lineWidth = 0.65 * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(carLeftX + (isRear ? 7.5 * scale : 0), roofY);
+                    ctx.lineTo(carRightX - (isLead ? 7.5 * scale : 0), roofY);
+                    ctx.stroke();
+
+                    // Flexible inter-car gangway connector
+                    if (c < carCount - 1) {
+                        ctx.fillStyle = '#030710';
+                        ctx.fillRect(carLeftX - carGap, roofY + 1.2 * scale, carGap, carH - 1.8 * scale);
+                    }
+
+                    // Warm-amber (#e5a95c) illuminated passenger windows
+                    const winCount = isLead || isRear ? 4 : 5;
+                    const padLeft = isRear ? 8.5 * scale : 3.2 * scale;
+                    const padRight = isLead ? 8.5 * scale : 3.2 * scale;
+                    const usableW = carLen - padLeft - padRight;
+                    const winStep = usableW / winCount;
+                    const winW = winStep * 0.68;
+                    const winH = carH * 0.34;
+                    const winY = roofY + carH * 0.30;
+
+                    // Soft warm ambient glow cast onto the viaduct parapet below the windows
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'screen';
+                    const carGlow = ctx.createLinearGradient(0, winY, 0, railY + 5 * scale);
+                    carGlow.addColorStop(0.0, 'rgba(229, 169, 92, 0.16)');
+                    carGlow.addColorStop(1.0, 'rgba(229, 169, 92, 0)');
+                    ctx.fillStyle = carGlow;
+                    ctx.fillRect(carLeftX + padLeft, winY, usableW, carH * 0.7 + 5 * scale);
+                    ctx.restore();
+
+                    ctx.fillStyle = 'rgba(229, 169, 92, 0.82)';
+                    for (let w = 0; w < winCount; w++) {
+                        const wx = carLeftX + padLeft + w * winStep;
+                        ctx.fillRect(wx, winY, winW, winH);
+                    }
+
+                    // Cab windshield & soft crimson rear marker lamp
+                    if (isLead) {
+                        ctx.fillStyle = 'rgba(186, 230, 253, 0.35)';
+                        ctx.beginPath();
+                        ctx.moveTo(carRightX - 6.2 * scale, roofY + 1.4 * scale);
+                        ctx.lineTo(carRightX - 2.2 * scale, roofY + 1.8 * scale);
+                        ctx.lineTo(carRightX - 1.4 * scale, winY + winH);
+                        ctx.lineTo(carRightX - 6.2 * scale, winY + winH);
+                        ctx.closePath();
+                        ctx.fill();
+                    } else if (isRear) {
+                        ctx.fillStyle = 'rgba(225, 110, 110, 0.85)';
+                        ctx.beginPath();
+                        ctx.arc(carLeftX + 1.2 * scale, headY, 1.1 * scale, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * 4. Calm River Water & Mirror-Like Reflections of the Sky, Viaduct Arches & Gliding Train
+             */
+            function drawRiverAndReflections(train, time) {
+                const {
+                    scale, riverY, deckY, deckH,
+                    leftAbutmentX, rightAbutmentX, archCount, bayW, glowX
+                } = layout;
+
+                const riverH = height - riverY;
+
+                // Deep sapphire-midnight river gradient
+                const waterGrad = ctx.createLinearGradient(0, riverY, 0, height);
+                waterGrad.addColorStop(0.0, '#0b1b30');
+                waterGrad.addColorStop(0.38, '#060e1c');
+                waterGrad.addColorStop(1.0, '#040811');
+                ctx.fillStyle = waterGrad;
+                ctx.fillRect(0, riverY, width, riverH);
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(0, riverY, width, riverH);
+                ctx.clip();
+
+                // Soft silver-cyan horizon & crescent moon shimmer column on the river
+                const driftX = Math.sin(time * 0.08) * 24;
+                const waterGlow = ctx.createRadialGradient(
+                    glowX + driftX,
+                    riverY + riverH * 0.06,
+                    0,
+                    glowX + driftX,
+                    riverY + riverH * 0.35,
+                    width * 0.36
+                );
+                waterGlow.addColorStop(0.0, 'rgba(125, 211, 252, 0.14)');
+                waterGlow.addColorStop(0.55, 'rgba(56, 189, 248, 0.05)');
+                waterGlow.addColorStop(1.0, 'rgba(6, 14, 28, 0)');
+                ctx.fillStyle = waterGlow;
+                ctx.fillRect(0, riverY, width, riverH);
+
+                // Reflected viaduct pier shadows & arch light openings on the river surface
+                const deckReflY = riverY + (riverY - deckY) * 0.62;
+                ctx.fillStyle = 'rgba(4, 8, 17, 0.52)';
+                for (let i = 0; i <= archCount; i++) {
+                    const pierX = leftAbutmentX + i * bayW;
+                    const pierW = bayW * 0.28;
+                    ctx.fillRect(pierX - pierW * 0.5, riverY, pierW, deckReflY - riverY);
+                }
+                ctx.fillRect(0, deckReflY, width, deckH * 0.62);
+
+                // Soft warm-amber reflection of the gliding electric train's illuminated windows & headlight
+                if (train.visible) {
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'screen';
+
+                    const trainReflY = riverY + (riverY - train.railY) * 0.62;
+                    const { noseX, carCount, carLen, carGap } = train;
+
+                    // Reflected headlight beam shimmer
+                    const headReflGrad = ctx.createLinearGradient(noseX, trainReflY, noseX + 85 * scale, trainReflY);
+                    headReflGrad.addColorStop(0.0, 'rgba(229, 169, 92, 0.16)');
+                    headReflGrad.addColorStop(1.0, 'rgba(125, 211, 252, 0)');
+                    ctx.fillStyle = headReflGrad;
+                    ctx.fillRect(noseX, trainReflY - 3 * scale, 85 * scale, 9 * scale);
+
+                    // Reflected carriage window streaks rippling gently across the water
+                    for (let c = 0; c < carCount; c++) {
+                        const carRightX = noseX - c * (carLen + carGap);
+                        const carLeftX = carRightX - carLen;
+                        const sway = Math.sin(time * 1.4 + c * 1.1) * 3.5 * scale;
+
+                        const winReflGrad = ctx.createLinearGradient(0, trainReflY - 2 * scale, 0, trainReflY + 14 * scale);
+                        winReflGrad.addColorStop(0.0, 'rgba(229, 169, 92, 0.22)');
+                        winReflGrad.addColorStop(0.5, 'rgba(229, 169, 92, 0.08)');
+                        winReflGrad.addColorStop(1.0, 'rgba(229, 169, 92, 0)');
+                        ctx.fillStyle = winReflGrad;
+                        ctx.fillRect(carLeftX + 4 * scale + sway, trainReflY - 2 * scale, carLen - 8 * scale, 16 * scale);
+                    }
+                    ctx.restore();
+                }
+
+                // Gentle horizontal water ripples across the river
+                ctx.lineCap = 'round';
+                const rippleCount = 26;
+                for (let i = 0; i < rippleCount; i++) {
+                    const frac = (i + 0.5) / rippleCount;
+                    const ry = riverY + 4 + frac * (riverH * 0.88);
+                    const sway = Math.sin(time * 0.42 + i * 1.35) * (6 + frac * 12);
+                    const rw = 26 + (1 - frac) * (width * 0.24);
+                    const alpha = (1 - frac * 0.72) * 0.12;
+
+                    ctx.strokeStyle = `rgba(125, 211, 252, ${alpha})`;
+                    ctx.lineWidth = 0.85 + frac * 0.5;
+                    ctx.beginPath();
+                    ctx.moveTo(glowX + driftX - rw * 0.5 + sway, ry);
+                    ctx.lineTo(glowX + driftX + rw * 0.5 + sway, ry);
+                    ctx.stroke();
+                }
+
+                // Drifting low surface mist hovering just above the river shoreline
+                const riverMist = ctx.createLinearGradient(0, riverY - 6, 0, riverY + 18 * scale);
+                riverMist.addColorStop(0.0, 'rgba(125, 211, 252, 0.06)');
+                riverMist.addColorStop(1.0, 'rgba(11, 27, 48, 0)');
+                ctx.fillStyle = riverMist;
+                ctx.fillRect(0, riverY - 6, width, 24 * scale);
+
+                ctx.restore();
+            }
+
+            /**
+             * 5. Foreground Framing Embankments, Pine Silhouettes, Cozy Study Cottage & Swaying Reeds
+             */
+            function drawForegroundFramingAndStudySanctuary(time) {
+                if (!layout) return;
+                const { scale, cabin } = layout;
+
+                ctx.save();
+                ctx.fillStyle = '#040811';
+                ctx.strokeStyle = '#040811';
+                ctx.lineCap = 'round';
+
+                // Rolling dark midnight-abyss (#040811) embankments framing the lower viewport
+                ctx.beginPath();
+                ctx.moveTo(-16, height + 8);
+                ctx.lineTo(-16, height * 0.86);
+                ctx.quadraticCurveTo(width * 0.14, height * 0.84, width * 0.30, height * 0.92);
+                ctx.quadraticCurveTo(width * 0.52, height * 0.96, width * 0.72, height * 0.89);
+                ctx.quadraticCurveTo(width * 0.86, height * 0.85, width + 16, height * 0.865);
+                ctx.lineTo(width + 16, height + 8);
+                ctx.closePath();
+                ctx.fill();
+
+                // Crisp pine silhouettes framing the lower-left and lower-right corners
+                drawConiferTree(ctx, width * 0.03, height * 0.92, height * 0.22, height * 0.09, '#040811');
+                drawConiferTree(ctx, width * 0.08, height * 0.94, height * 0.15, height * 0.065, '#040811');
+                drawConiferTree(ctx, width * 0.955, height * 0.90, height * 0.23, height * 0.095, '#040811');
+                drawConiferTree(ctx, width * 0.91, height * 0.92, height * 0.14, height * 0.06, '#040811');
+
+                // Cozy hillside signalman / study cottage overlooking the railway viaduct
+                const cx = cabin.x;
+                const cy = cabin.baseY;
+                const cw = cabin.w;
+                const ch = cabin.h;
+                const roofH = ch * 0.62;
+
+                ctx.fillStyle = '#040811';
+                ctx.fillRect(cx - cw * 0.5, cy - ch, cw, ch);
+
+                // Pitched roof & chimney
+                ctx.beginPath();
+                ctx.moveTo(cx - cw * 0.60, cy - ch);
+                ctx.lineTo(cx, cy - ch - roofH);
+                ctx.lineTo(cx + cw * 0.60, cy - ch);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillRect(cx + cw * 0.20, cy - ch - roofH * 0.85, cw * 0.10, roofH * 0.65);
+
+                // Single muted warm-amber (#e5a95c) study window glow
+                const winPulse = 0.94 + 0.06 * Math.sin(time * 0.55);
+                const winX = cx - cw * 0.10;
+                const winY = cy - ch * 0.52;
+                const winW = 7.8 * scale;
+                const winH = 6.4 * scale;
+
+                const haloR = 32 * scale;
+                const halo = ctx.createRadialGradient(winX, winY, 0, winX, winY, haloR);
+                halo.addColorStop(0.0, `rgba(229, 169, 92, ${0.38 * winPulse})`);
+                halo.addColorStop(0.45, `rgba(229, 169, 92, ${0.12 * winPulse})`);
+                halo.addColorStop(1.0, 'rgba(229, 169, 92, 0)');
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(winX, winY, haloR, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = `rgba(229, 169, 92, ${0.80 * winPulse})`;
+                ctx.fillRect(winX - winW * 0.5, winY - winH * 0.5, winW, winH);
+
+                // Window mullion bars
+                ctx.strokeStyle = '#040811';
+                ctx.lineWidth = 0.85 * scale;
+                ctx.beginPath();
+                ctx.moveTo(winX, winY - winH * 0.5);
+                ctx.lineTo(winX, winY + winH * 0.5);
+                ctx.moveTo(winX - winW * 0.5, winY);
+                ctx.lineTo(winX + winW * 0.5, winY);
+                ctx.stroke();
+
+                // Gently swaying shoreline reeds along the bottom frame
+                ctx.strokeStyle = '#040811';
+                ctx.fillStyle = '#040811';
+                for (let i = 0; i < foregroundReeds.length; i++) {
+                    const r = foregroundReeds[i];
+                    const sway = Math.sin(time * r.freq + r.phase) * (6.5 * scale) + r.lean;
+                    const tipX = r.x + sway;
+                    const tipY = r.y - r.h;
+                    const ctrlX = r.x + sway * 0.35;
+                    const ctrlY = r.y - r.h * 0.55;
+
+                    ctx.lineWidth = r.lineW;
+                    ctx.beginPath();
+                    ctx.moveTo(r.x, r.y);
+                    ctx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+                    ctx.stroke();
+
+                    if (r.hasPlume) {
+                        ctx.beginPath();
+                        ctx.ellipse(tipX, tipY + 2 * scale, 1.4 * scale, 4.5 * scale, sway * 0.015, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * 6. Three Depth Planes of Slowly Drifting Sapphire, Ice-Cyan & Warm-Amber Bokeh Orbs
+             */
+            function drawBokehPlane(planeName, time, dt) {
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+
+                for (let i = 0; i < bokehOrbs.length; i++) {
+                    const m = bokehOrbs[i];
+                    if (m.plane !== planeName) continue;
+
+                    m.x += m.vx * dt;
+                    m.y += m.vy * dt;
+
+                    const pad = m.size;
+                    if (m.y < -pad) {
+                        m.y = height + pad;
+                        m.x = (m.x + width * 0.31) % width;
+                    }
+                    if (m.x > width + pad) m.x = -pad;
+                    else if (m.x < -pad) m.x = width + pad;
+
+                    const swayX = Math.sin(time * m.freq + m.phase) * m.ampX;
+                    const swayY = m.isMote ? Math.cos(time * (m.freq * 0.82) + m.phase) * (m.ampX * 0.42) : 0;
+                    const wave = 0.5 + 0.5 * Math.sin(time * (m.freq * 1.2) + m.phase);
+                    const alpha = m.maxAlpha * (m.isMote ? (0.35 + 0.65 * wave) : (0.52 + 0.48 * wave));
+
+                    const sprite = bokehSprites[m.sprite];
+                    if (sprite && alpha > 0.003) {
+                        ctx.globalAlpha = alpha;
+                        ctx.drawImage(
+                            sprite,
+                            m.x + swayX - m.size * 0.5,
+                            m.y + swayY - m.size * 0.5,
+                            m.size,
+                            m.size
+                        );
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * 7. Subtle Organic Film/Paper Grain Overlay (< 0.025 opacity) & Eye-Comfort Vignette
+             */
+            function drawGrainAndVignette() {
+                if (grainPattern) {
+                    ctx.save();
+                    ctx.fillStyle = grainPattern;
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.restore();
+                }
+
+                const maxDim = Math.max(width, height);
+                const vig = ctx.createRadialGradient(
+                    width * 0.5,
+                    height * 0.5,
+                    maxDim * 0.28,
+                    width * 0.5,
+                    height * 0.5,
+                    maxDim * 0.78
+                );
+                vig.addColorStop(0.0, 'rgba(4, 8, 17, 0)');
+                vig.addColorStop(1.0, 'rgba(4, 8, 17, 0.34)');
+                ctx.fillStyle = vig;
+                ctx.fillRect(0, 0, width, height);
+            }
+
+            // Initialize grain, bokeh sprites, and initial viewport size
+            createOrganicGrainPattern();
+            createBokehSprites();
+            updateCanvasSize(window.innerWidth, window.innerHeight);
+
+            // Debounced window resize listener (only interactive/system listener permitted)
+            window.addEventListener('resize', function () {
+                if (resizeTimer) clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function () {
+                    updateCanvasSize(window.innerWidth, window.innerHeight);
+                }, 120);
+            });
+
+            let lastTime = performance.now();
+
+            function animate(now) {
+                const dt = Math.min(0.05, (now - lastTime) * 0.001);
+                lastTime = now;
+                const time = now * 0.001;
+
+                // 1. Sky, Stars, Crescent Moon Haze & Horizon Glow + Far Bokeh Plane
+                drawSkyAndCelestialAtmosphere(time);
+                drawBokehPlane('far', time, dt);
+
+                // 2. Far Valley, Multi-Arch Viaduct, 25kV Traction Substation, Dynamic Train & River Reflections
+                drawValleyViaductTrainAndRiver(time);
+                drawBokehPlane('mid', time, dt);
+
+                // 3. Crisp Foreground Embankments, Study Cottage, Reeds, Near Bokeh & Film Grain
+                drawForegroundFramingAndStudySanctuary(time);
+                drawBokehPlane('near', time, dt);
+                drawGrainAndVignette();
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>

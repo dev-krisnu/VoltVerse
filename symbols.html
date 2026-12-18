@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/vnode.css"><script src="js/vnode.js"></script>
+    <link rel="stylesheet" href="css/vnode.css"><script src="js/sx-theme.js"></script><script src="js/sx-assets.js"></script><script src="js/sx-intro.js"></script><script src="js/vnode.js"></script>
 <title>Electrical & Electronics Symbols Reference Guide - Diploma Course | Simulate-X Electrical</title>
     <link rel="icon" href="assets/brand/favicon.png" type="image/png"><link rel="apple-touch-icon" href="assets/brand/favicon-192.png"><meta name="theme-color" content="#080c14"><link rel="stylesheet" href="css/tailwind.css"><link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/fa/fa.css"><script src="vendor/lucide.min.js"></script>
     <!-- Tailwind CSS CDN -->
@@ -40,8 +40,8 @@
         }
     </style>
 <link rel="stylesheet" href="css/mobile.css"><script src="js/mobile.js"></script>
-<link rel="stylesheet" href="css/fx.css"><script src="js/sky.js" defer></script><script src="js/fx.js" defer></script>
-<link rel="stylesheet" href="css/glass.css"><script src="js/vx.js" defer></script></head>
+<link rel="stylesheet" href="css/fx.css"><script src="js/sx-backdrop.js" defer></script><script src="js/fx.js" defer></script>
+<link rel="stylesheet" href="css/glass.css"><link rel="stylesheet" href="css/sx.css"><link rel="stylesheet" href="css/sx-light.css"><script src="js/vx.js" defer></script></head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200 flex flex-col">
 
     <!-- Toast Notification -->
@@ -1204,23 +1204,9 @@
             }, 2500);
         }
 
-        function initTheme() {
-            if (localStorage.theme === 'dark' || !('theme' in localStorage)) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
-        }
-
-        function toggleTheme() {
-            if (document.documentElement.classList.contains('dark')) {
-                document.documentElement.classList.remove('dark');
-                localStorage.theme = 'light';
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.theme = 'dark';
-            }
-        }
+        /* the page follows the site-wide theme (js/sx-theme.js) */
+        function initTheme() { }
+        function toggleTheme() { if (window.SXTheme) window.SXTheme.toggle(); }
     </script>
 <nav class="app-nav app-nav-sticky" aria-label="Main"><a href="index.html" class="nav-tab"><svg class="vn-mark" aria-hidden="true"><use href="#vn-mark"/></svg><span>Home</span></a><a href="insulators.html" class="nav-tab"><i class="fa-solid fa-plug-circle-bolt"></i><span>Insulators</span></a><a href="wire-directory.html" class="nav-tab"><i class="fa-solid fa-bezier-curve"></i><span>Wires</span></a><a href="symbols.html" class="nav-tab" aria-current="page"><i class="fa-solid fa-shapes"></i><span>Symbols</span></a></nav>
 </body>

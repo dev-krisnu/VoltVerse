@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* sx-embed: quality cap, no audio, pausable animation, theme flag */
+(function(){var q=new URLSearchParams(location.search),cap=parseFloat(q.get('dpr')||'1.5'),real=window.devicePixelRatio||1;
+try{Object.defineProperty(window,'devicePixelRatio',{get:function(){return Math.min(real,cap)}})}catch(e){}
+window.AudioContext=window.webkitAudioContext=undefined;
+var paused=false,queue=[],raf=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raf(cb)};
+addEventListener('message',function(e){var d=e.data||{};if(d.type==='sx-pause')paused=true;else if(d.type==='sx-resume'&&paused){paused=false;var l=queue;queue=[];l.forEach(function(f){raf(f)})}});
+var t=q.get('theme')==='light'?'light':'dark';document.documentElement.setAttribute('data-sx-theme',t);if(t==='dark')document.documentElement.classList.add('dark');
+})();</script><style>@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2")}*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.block{display:block}.hidden{display:none}.resize{resize:both}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}html,body{margin:0;overflow:hidden}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aesthetic Warm Dark-Brown Lo-Fi Study Ambiance &amp; Ambient Music Background</title>
+    <style>
+        /* Unobstructed 100vw x 100vh passive viewport with zero scrollbars */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0e0a08;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 100% Passive, Unobstructed Full-Screen Warm Dark-Brown Study Ambiance Canvas -->
+    <canvas id="studyAmbianceCanvas"></canvas>
+
+    <script>
+        /**
+         * Aesthetic Warm Dark-Brown Lo-Fi Study Ambiance & Procedural Web Audio Soundscape
+         *
+         * Purely unobstructed full-screen ambient background:
+         * - Zero text, zero buttons, zero UI overlays, and zero pointer/touch hover effects.
+         * - Warm espresso-brown, roasted cocoa, walnut-umber, and golden candlelight palette.
+         * - Multi-plane depth-of-field blurred window panes, gentle glistening rain streaks,
+         *   diagonal volumetric light shafts, crisp minimalist study desk silhouette with
+         *   gooseneck lamp, ceramic mug with rising steam, stacked books, and three depth
+         *   planes of golden dust motes and aperture bokeh orbs.
+         * - Procedural Web Audio API warm lo-fi study music (felt-piano / Rhodes-style
+         *   filtered Fmaj7 -> Em7 -> Dm7 -> Cmaj7 progression, stereo delay, warm vinyl/rain
+         *   pink-noise bed, and gentle sub-pad).
+         */
+        window.onload = function () {
+            const canvas = document.getElementById('studyAmbianceCanvas');
+            const ctx = canvas.getContext('2d', { alpha: false });
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Offscreen cached layers for tactile organic texture, blurred window & bokeh sprites
+            let grainPattern = null;
+            let windowDofCanvas = null;
+            let windowBounds = null;
+            let bokehSprites = {};
+
+            // Animated scene collections
+            let rainStreaks = [];
+            let bokehOrbs = [];
+            let steamWisps = [];
+            let deskLayout = null;
+
+            /**
+             * Deterministic pseudo-random helper for consistent placement across resizes
+             */
+            function seededRandom(seed) {
+                const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+                return x - Math.floor(x);
+            }
+
+            /**
+             * Procedural Web Audio API Lo-Fi Study Soundscape Engine
+             * Plays soothing filtered felt-piano/Rhodes chords, soft vinyl/rain pink noise,
+             * and a warm low-frequency pad with zero UI elements.
+             */
+            const StudyAudioEngine = (function () {
+                let audioCtx = null;
+                let masterGain = null;
+                let chordBus = null;
+                let isStarted = false;
+                let chordTimer = null;
+                let chordStep = 0;
+
+                // Soothing jazzy lo-fi study progression: Fmaj7 -> Em7 -> Dm7 -> Cmaj7
+                const progression = [
+                    // Fmaj7 (F3, A3, C4, E4, G4)
+                    [174.61, 220.00, 261.63, 329.63, 392.00],
+                    // Em7 (E3, G3, B3, D4, G4)
+                    [164.81, 196.00, 246.94, 293.66, 392.00],
+                    // Dm7 (D3, F3, A3, C4, E4)
+                    [146.83, 174.61, 220.00, 261.63, 329.63],
+                    // Cmaj7 (C3, G3, B3, D4, E4)
+                    [130.81, 196.00, 246.94, 293.66, 329.63]
+                ];
+
+                function createPinkNoiseBuffer(context, durationSec) {
+                    const sampleRate = context.sampleRate;
+                    const length = Math.floor(sampleRate * durationSec);
+                    const buffer = context.createBuffer(1, length, sampleRate);
+                    const data = buffer.getChannelData(0);
+
+                    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                    for (let i = 0; i < length; i++) {
+                        const white = Math.random() * 2 - 1;
+                        b0 = 0.99886 * b0 + white * 0.0555179;
+                        b1 = 0.99332 * b1 + white * 0.0750759;
+                        b2 = 0.96900 * b2 + white * 0.1538520;
+                        b3 = 0.86650 * b3 + white * 0.3104856;
+                        b4 = 0.55000 * b4 + white * 0.5329522;
+                        b5 = -0.7616 * b5 - white * 0.0168980;
+                        let sample = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+                        b6 = white * 0.115926;
+
+                        // Subtle occasional soft vinyl dust pop
+                        if (Math.random() < 0.00018) {
+                            sample += (Math.random() * 2 - 1) * 0.14;
+                        }
+                        data[i] = sample;
+                    }
+                    return buffer;
+                }
+
+                function triggerFeltChord(freqs) {
+                    if (!audioCtx || audioCtx.state !== 'running') return;
+                    const now = audioCtx.currentTime;
+                    const chordDuration = 5.4;
+
+                    freqs.forEach((freq, idx) => {
+                        // Slight human arpeggio strum delay for organic felt-piano warmth
+                        const startTime = now + idx * 0.055;
+
+                        const osc1 = audioCtx.createOscillator();
+                        const osc2 = audioCtx.createOscillator();
+                        osc1.type = 'sine';
+                        osc2.type = 'triangle';
+
+                        // Subtle tape wow/detune for warm analog lo-fi character
+                        const detuneCents = (Math.sin(now * 0.7 + idx) * 3.5);
+                        osc1.frequency.setValueAtTime(freq, startTime);
+                        osc2.frequency.setValueAtTime(freq, startTime);
+                        osc1.detune.setValueAtTime(detuneCents, startTime);
+                        osc2.detune.setValueAtTime(-detuneCents - 2.2, startTime);
+
+                        const noteFilter = audioCtx.createBiquadFilter();
+                        noteFilter.type = 'lowpass';
+                        noteFilter.frequency.setValueAtTime(640, startTime);
+                        noteFilter.frequency.exponentialRampToValueAtTime(340, startTime + chordDuration);
+                        noteFilter.Q.setValueAtTime(0.7, startTime);
+
+                        const osc2Gain = audioCtx.createGain();
+                        osc2Gain.gain.setValueAtTime(0.22, startTime);
+
+                        const envGain = audioCtx.createGain();
+                        const peakGain = idx === 0 ? 0.042 : 0.028;
+                        envGain.gain.setValueAtTime(0.0001, startTime);
+                        envGain.gain.linearRampToValueAtTime(peakGain, startTime + 0.42);
+                        envGain.gain.exponentialRampToValueAtTime(0.0001, startTime + chordDuration);
+
+                        osc1.connect(noteFilter);
+                        osc2.connect(osc2Gain);
+                        osc2Gain.connect(noteFilter);
+                        noteFilter.connect(envGain);
+                        envGain.connect(chordBus);
+
+                        osc1.start(startTime);
+                        osc2.start(startTime);
+                        osc1.stop(startTime + chordDuration + 0.15);
+                        osc2.stop(startTime + chordDuration + 0.15);
+                    });
+                }
+
+                function initGraph() {
+                    if (isStarted) return;
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+
+                    audioCtx = new AudioContextClass();
+                    isStarted = true;
+
+                    masterGain = audioCtx.createGain();
+                    masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                    masterGain.gain.linearRampToValueAtTime(0.85, audioCtx.currentTime + 2.5);
+                    masterGain.connect(audioCtx.destination);
+
+                    // Warm Chord Bus with gentle low-pass & stereo ping-pong style delay
+                    chordBus = audioCtx.createGain();
+                    chordBus.gain.setValueAtTime(0.85, audioCtx.currentTime);
+
+                    const masterLowpass = audioCtx.createBiquadFilter();
+                    masterLowpass.type = 'lowpass';
+                    masterLowpass.frequency.setValueAtTime(680, audioCtx.currentTime);
+
+                    const delayL = audioCtx.createDelay(1.0);
+                    const delayR = audioCtx.createDelay(1.0);
+                    delayL.delayTime.setValueAtTime(0.36, audioCtx.currentTime);
+                    delayR.delayTime.setValueAtTime(0.54, audioCtx.currentTime);
+
+                    const feedbackL = audioCtx.createGain();
+                    const feedbackR = audioCtx.createGain();
+                    feedbackL.gain.setValueAtTime(0.28, audioCtx.currentTime);
+                    feedbackR.gain.setValueAtTime(0.28, audioCtx.currentTime);
+
+                    const wetGain = audioCtx.createGain();
+                    wetGain.gain.setValueAtTime(0.32, audioCtx.currentTime);
+
+                    const merger = audioCtx.createChannelMerger(2);
+
+                    chordBus.connect(masterLowpass);
+                    masterLowpass.connect(masterGain);
+
+                    masterLowpass.connect(delayL);
+                    masterLowpass.connect(delayR);
+                    delayL.connect(feedbackL);
+                    feedbackL.connect(delayR);
+                    delayR.connect(feedbackR);
+                    feedbackR.connect(delayL);
+
+                    delayL.connect(merger, 0, 0);
+                    delayR.connect(merger, 0, 1);
+                    merger.connect(wetGain);
+                    wetGain.connect(masterGain);
+
+                    // Soft warm vinyl / distant rain pink-noise bed (gain ~ 0.018)
+                    const noiseBuffer = createPinkNoiseBuffer(audioCtx, 6.0);
+                    const noiseSource = audioCtx.createBufferSource();
+                    noiseSource.buffer = noiseBuffer;
+                    noiseSource.loop = true;
+
+                    const noiseBand = audioCtx.createBiquadFilter();
+                    noiseBand.type = 'bandpass';
+                    noiseBand.frequency.setValueAtTime(950, audioCtx.currentTime);
+                    noiseBand.Q.setValueAtTime(0.45, audioCtx.currentTime);
+
+                    const noiseGain = audioCtx.createGain();
+                    noiseGain.gain.setValueAtTime(0.018, audioCtx.currentTime);
+
+                    noiseSource.connect(noiseBand);
+                    noiseBand.connect(noiseGain);
+                    noiseGain.connect(masterGain);
+                    noiseSource.start();
+
+                    // Subtle deep warm sub-pad hum (C2 / G2 fifth)
+                    [65.41, 98.00].forEach((subFreq, i) => {
+                        const subOsc = audioCtx.createOscillator();
+                        subOsc.type = 'sine';
+                        subOsc.frequency.setValueAtTime(subFreq, audioCtx.currentTime);
+
+                        const subFilter = audioCtx.createBiquadFilter();
+                        subFilter.type = 'lowpass';
+                        subFilter.frequency.setValueAtTime(160, audioCtx.currentTime);
+
+                        const subGain = audioCtx.createGain();
+                        subGain.gain.setValueAtTime(i === 0 ? 0.024 : 0.014, audioCtx.currentTime);
+
+                        subOsc.connect(subFilter);
+                        subFilter.connect(subGain);
+                        subGain.connect(masterGain);
+                        subOsc.start();
+                    });
+
+                    // Schedule recurring chord progression every 4.8 seconds
+                    const playStep = () => {
+                        if (audioCtx && audioCtx.state === 'running') {
+                            triggerFeltChord(progression[chordStep % progression.length]);
+                            chordStep++;
+                        }
+                    };
+
+                    playStep();
+                    chordTimer = setInterval(playStep, 4800);
+                }
+
+                function tryStartOrResume() {
+                    if (!isStarted) {
+                        initGraph();
+                    }
+                    if (audioCtx && audioCtx.state === 'suspended') {
+                        audioCtx.resume().then(() => {
+                            if (chordStep === 0) {
+                                triggerFeltChord(progression[0]);
+                                chordStep = 1;
+                            }
+                        }).catch(() => {});
+                    }
+                }
+
+                return {
+                    start: tryStartOrResume
+                };
+            })();
+
+            // Attempt immediate autoplay on load, plus silent one-time browser policy unlock if suspended
+            StudyAudioEngine.start();
+            const unlockOnce = () => {
+                StudyAudioEngine.start();
+                window.removeEventListener('pointerdown', unlockOnce);
+                window.removeEventListener('keydown', unlockOnce);
+            };
+            window.addEventListener('pointerdown', unlockOnce, { passive: true });
+            window.addEventListener('keydown', unlockOnce, { passive: true });
+
+            /**
+             * Generates a subtle organic paper/linen grain pattern for tactile lo-fi warmth
+             */
+            function createPaperGrainPattern() {
+                const size = 140;
+                const gCanvas = document.createElement('canvas');
+                gCanvas.width = size;
+                gCanvas.height = size;
+                const gctx = gCanvas.getContext('2d');
+                const imgData = gctx.createImageData(size, size);
+                const data = imgData.data;
+
+                for (let i = 0; i < data.length; i += 4) {
+                    const v = 180 + Math.floor(Math.random() * 75);
+                    data[i] = v;
+                    data[i + 1] = Math.floor(v * 0.86);
+                    data[i + 2] = Math.floor(v * 0.70);
+                    data[i + 3] = 7; // Ultra-subtle ~2.7% alpha tactile grain
+                }
+                gctx.putImageData(imgData, 0, 0);
+                grainPattern = ctx.createPattern(gCanvas, 'repeat');
+            }
+
+            /**
+             * Pre-renders warm aperture bokeh discs and golden honey dust mote sprites
+             */
+            function createBokehSprites() {
+                const configs = [
+                    { key: 'amberAperture', rgb: '212, 154, 90', isDisc: true, size: 150 },
+                    { key: 'honeyAperture', rgb: '230, 184, 125', isDisc: true, size: 150 },
+                    { key: 'cocoaAperture', rgb: '176, 118, 68', isDisc: true, size: 150 },
+                    { key: 'honeyMote', rgb: '230, 184, 125', isDisc: false, size: 76 },
+                    { key: 'amberMote', rgb: '212, 154, 90', isDisc: false, size: 76 }
+                ];
+
+                bokehSprites = {};
+                configs.forEach(cfg => {
+                    const c = document.createElement('canvas');
+                    c.width = cfg.size;
+                    c.height = cfg.size;
+                    const sctx = c.getContext('2d');
+                    const half = cfg.size * 0.5;
+                    const grad = sctx.createRadialGradient(half, half, 0, half, half, half);
+
+                    if (cfg.isDisc) {
+                        grad.addColorStop(0.0, `rgba(${cfg.rgb}, 0.14)`);
+                        grad.addColorStop(0.68, `rgba(${cfg.rgb}, 0.21)`);
+                        grad.addColorStop(0.87, `rgba(${cfg.rgb}, 0.34)`);
+                        grad.addColorStop(0.96, `rgba(${cfg.rgb}, 0.04)`);
+                        grad.addColorStop(1.0, `rgba(${cfg.rgb}, 0)`);
+                    } else {
+                        grad.addColorStop(0.0, `rgba(${cfg.rgb}, 0.90)`);
+                        grad.addColorStop(0.32, `rgba(${cfg.rgb}, 0.36)`);
+                        grad.addColorStop(0.68, `rgba(${cfg.rgb}, 0.08)`);
+                        grad.addColorStop(1.0, `rgba(${cfg.rgb}, 0)`);
+                    }
+
+                    sctx.fillStyle = grad;
+                    sctx.fillRect(0, 0, cfg.size, cfg.size);
+                    bokehSprites[cfg.key] = c;
+                });
+            }
+
+            /**
+             * Pre-renders the Depth-of-Field blurred minimalist study-room window & distant twilight
+             */
+            function renderBlurredWindowLayer() {
+                const pw = Math.max(1, Math.floor(width * dpr));
+                const ph = Math.max(1, Math.floor(height * dpr));
+                const isPortrait = height > width * 1.05;
+
+                windowDofCanvas = document.createElement('canvas');
+                windowDofCanvas.width = pw;
+                windowDofCanvas.height = ph;
+                const wctx = windowDofCanvas.getContext('2d');
+                wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                if (wctx.filter !== undefined) {
+                    wctx.filter = 'blur(5px)';
+                }
+
+                // Window position in the upper-left / center-left background
+                const winW = isPortrait ? width * 0.52 : width * 0.31;
+                const winH = isPortrait ? height * 0.42 : height * 0.52;
+                const winX = isPortrait ? width * 0.12 : width * 0.13;
+                const winY = isPortrait ? height * 0.10 : height * 0.11;
+
+                windowBounds = { x: winX, y: winY, w: winW, h: winH };
+
+                // Warm twilight sky glow inside window glass
+                const glassGrad = wctx.createLinearGradient(winX, winY, winX + winW * 0.6, winY + winH);
+                glassGrad.addColorStop(0.0, '#1e140e');
+                glassGrad.addColorStop(0.45, '#2c1c13');
+                glassGrad.addColorStop(0.85, '#3b2416');
+                glassGrad.addColorStop(1.0, '#24160e');
+                wctx.fillStyle = glassGrad;
+                wctx.fillRect(winX, winY, winW, winH);
+
+                // Soft blurred distant streetlamp / evening horizon amber glow outside window
+                const outGlow = wctx.createRadialGradient(
+                    winX + winW * 0.38,
+                    winY + winH * 0.68,
+                    0,
+                    winX + winW * 0.38,
+                    winY + winH * 0.68,
+                    winW * 0.65
+                );
+                outGlow.addColorStop(0.0, 'rgba(218, 155, 82, 0.34)');
+                outGlow.addColorStop(0.5, 'rgba(180, 115, 58, 0.14)');
+                outGlow.addColorStop(1.0, 'rgba(35, 23, 16, 0)');
+                wctx.fillStyle = outGlow;
+                wctx.fillRect(winX, winY, winW, winH);
+
+                // Distant blurred roofline / foliage silhouette outside the window
+                wctx.fillStyle = '#120b08';
+                wctx.beginPath();
+                wctx.moveTo(winX, winY + winH);
+                wctx.lineTo(winX, winY + winH * 0.76);
+                wctx.quadraticCurveTo(winX + winW * 0.28, winY + winH * 0.68, winX + winW * 0.55, winY + winH * 0.78);
+                wctx.quadraticCurveTo(winX + winW * 0.80, winY + winH * 0.84, winX + winW, winY + winH * 0.72);
+                wctx.lineTo(winX + winW, winY + winH);
+                wctx.closePath();
+                wctx.fill();
+
+                // Window outer frame and architectural mullion panes
+                wctx.strokeStyle = '#0c0806';
+                wctx.lineWidth = isPortrait ? 8 : 11;
+                wctx.strokeRect(winX, winY, winW, winH);
+
+                // Vertical & horizontal mullion bars
+                wctx.lineWidth = isPortrait ? 5 : 6.5;
+                wctx.beginPath();
+                wctx.moveTo(winX + winW * 0.5, winY);
+                wctx.lineTo(winX + winW * 0.5, winY + winH);
+                wctx.moveTo(winX, winY + winH * 0.48);
+                wctx.lineTo(winX + winW, winY + winH * 0.48);
+                wctx.stroke();
+
+                // Subtle window sill ledge
+                wctx.fillStyle = '#0b0705';
+                wctx.fillRect(winX - 10, winY + winH - 2, winW + 20, 10);
+            }
+
+            /**
+             * Builds responsive layout for rain streaks, study desk silhouette, steam & bokeh planes
+             */
+            function buildScene() {
+                const isPortrait = height > width * 1.05;
+                const s = isPortrait ? 0.78 : 1.0;
+
+                // 1. Render blurred background window layer
+                renderBlurredWindowLayer();
+
+                // 2. Gentle vertical rain streaks glistening softly inside the blurred window panes
+                rainStreaks = [];
+                const streakCount = isPortrait ? 26 : 38;
+                for (let i = 0; i < streakCount; i++) {
+                    const r1 = seededRandom(i * 2.3 + 7);
+                    const r2 = seededRandom(i * 4.1 + 19);
+                    const r3 = seededRandom(i * 6.7 + 31);
+                    rainStreaks.push({
+                        xFrac: 0.05 + r1 * 0.90,
+                        yFrac: r2,
+                        len: 14 + r3 * 28,
+                        speed: 0.14 + r3 * 0.18,
+                        alpha: 0.08 + r1 * 0.14
+                    });
+                }
+
+                // 3. Minimalist Foreground Study Desk Silhouette Layout (lower right/bottom corner)
+                const deskTopY = height * (isPortrait ? 0.85 : 0.84);
+                const deskLeftX = isPortrait ? width * 0.18 : width * 0.42;
+
+                // Gooseneck study lamp positioned on the right side of the desk
+                const lampBaseX = width * (isPortrait ? 0.82 : 0.83);
+                const lampHeadX = width * (isPortrait ? 0.68 : 0.71);
+                const lampHeadY = deskTopY - height * (isPortrait ? 0.23 : 0.28);
+
+                // Ceramic mug & closed book stack on the desk
+                const bookX = width * (isPortrait ? 0.34 : 0.53);
+                const mugX = width * (isPortrait ? 0.54 : 0.65);
+
+                deskLayout = {
+                    scale: s,
+                    deskTopY,
+                    deskLeftX,
+                    lamp: {
+                        baseX: lampBaseX,
+                        baseY: deskTopY,
+                        headX: lampHeadX,
+                        headY: lampHeadY
+                    },
+                    books: {
+                        x: bookX,
+                        y: deskTopY,
+                        w: 84 * s,
+                        h: 11 * s
+                    },
+                    mug: {
+                        x: mugX,
+                        y: deskTopY,
+                        w: 24 * s,
+                        h: 27 * s
+                    }
+                };
+
+                // 4. Delicate rising translucent steam wisps from the warm ceramic mug
+                steamWisps = [];
+                for (let i = 0; i < 6; i++) {
+                    steamWisps.push({
+                        progress: i / 6,
+                        speed: 0.055 + seededRandom(i * 3.1) * 0.02,
+                        phase: seededRandom(i * 5.7) * Math.PI * 2,
+                        amp: (5 + seededRandom(i * 7.3) * 5) * s
+                    });
+                }
+
+                // 5. Three depth planes of golden honey dust motes & soft out-of-focus bokeh orbs
+                const areaFactor = Math.min(1.4, Math.max(0.65, (width * height) / (1280 * 800)));
+                const minDim = Math.min(width, height);
+                bokehOrbs = [];
+
+                // Plane 1: Far blurred amber bokeh orbs
+                const farCount = Math.round(14 * areaFactor);
+                for (let i = 0; i < farCount; i++) {
+                    const r = seededRandom(i * 3.1 + 17);
+                    const sprite = r > 0.5 ? 'amberAperture' : 'cocoaAperture';
+                    bokehOrbs.push({
+                        plane: 'far',
+                        sprite,
+                        x: seededRandom(i * 2.7 + 11) * width,
+                        y: seededRandom(i * 4.9 + 23) * height,
+                        size: minDim * (0.045 + r * 0.055),
+                        vx: 1.5 + r * 2.5,
+                        vy: -1.8 - r * 2.2,
+                        ampX: 10 + r * 14,
+                        freq: 0.14 + r * 0.18,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: 0.07 + r * 0.06
+                    });
+                }
+
+                // Plane 2: Mid-plane golden honey dust motes floating lazily in warm light beams
+                const midCount = Math.round(36 * areaFactor);
+                for (let i = 0; i < midCount; i++) {
+                    const r = seededRandom(i * 4.3 + 41);
+                    const sprite = r > 0.45 ? 'honeyMote' : 'amberMote';
+                    bokehOrbs.push({
+                        plane: 'mid',
+                        sprite,
+                        x: seededRandom(i * 5.1 + 29) * width,
+                        y: seededRandom(i * 6.3 + 37) * height,
+                        size: 5 + r * 8,
+                        vx: 2.2 + r * 3.8,
+                        vy: -2.4 - r * 3.5,
+                        ampX: 12 + r * 18,
+                        freq: 0.22 + r * 0.28,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: 0.22 + r * 0.24
+                    });
+                }
+
+                // Plane 3: Near large subtle aperture bokeh circles
+                const nearCount = Math.round(11 * areaFactor);
+                for (let i = 0; i < nearCount; i++) {
+                    const r = seededRandom(i * 6.7 + 73);
+                    const sprite = r > 0.48 ? 'honeyAperture' : 'amberAperture';
+                    bokehOrbs.push({
+                        plane: 'near',
+                        sprite,
+                        x: seededRandom(i * 7.1 + 53) * width,
+                        y: seededRandom(i * 8.3 + 61) * height,
+                        size: minDim * (0.095 + r * 0.115),
+                        vx: 3.0 + r * 4.5,
+                        vy: -3.2 - r * 4.0,
+                        ampX: 18 + r * 24,
+                        freq: 0.12 + r * 0.16,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: 0.06 + r * 0.07
+                    });
+                }
+            }
+
+            /**
+             * Updates canvas dimensions and rebuilds responsive elements
+             */
+            function updateCanvasSize(newW, newH) {
+                width = Math.max(1, Math.floor(newW));
+                height = Math.max(1, Math.floor(newH));
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                buildScene();
+            }
+
+            /**
+             * Layer 1: Warm Espresso-Brown Backdrop, Diffused Window Glory & Volumetric Light Shafts
+             */
+            function drawEspressoBackdropAndLightShafts(time) {
+                // Deep espresso (#0e0a08) -> roasted mocha (#17100c) -> walnut horizon haze (#231710)
+                const bgGrad = ctx.createLinearGradient(0, 0, width * 0.35, height);
+                bgGrad.addColorStop(0.0, '#0e0a08');
+                bgGrad.addColorStop(0.48, '#17100c');
+                bgGrad.addColorStop(0.84, '#231710');
+                bgGrad.addColorStop(1.0, '#140d09');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                // Soft radial diffused window/ambient warmth in upper-left / center-left
+                const gx = windowBounds ? windowBounds.x + windowBounds.w * 0.5 : width * 0.26;
+                const gy = windowBounds ? windowBounds.y + windowBounds.h * 0.45 : height * 0.32;
+                const glowRadius = Math.max(width, height) * 0.68;
+                const breathe = 0.96 + 0.04 * Math.sin(time * 0.25);
+
+                const ambientGlory = ctx.createRadialGradient(gx, gy, 0, gx, gy, glowRadius * breathe);
+                ambientGlory.addColorStop(0.0, 'rgba(212, 154, 90, 0.16)');
+                ambientGlory.addColorStop(0.38, 'rgba(180, 120, 64, 0.07)');
+                ambientGlory.addColorStop(0.75, 'rgba(35, 23, 16, 0.02)');
+                ambientGlory.addColorStop(1.0, 'rgba(14, 10, 8, 0)');
+                ctx.fillStyle = ambientGlory;
+                ctx.fillRect(0, 0, width, height);
+
+                // Gentle volumetric light shafts slanting diagonally across the dark brown room
+                if (windowBounds) {
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'screen';
+
+                    const shaftShift = Math.sin(time * 0.18) * 14;
+                    const shafts = [
+                        { offset: 0.08, wTop: windowBounds.w * 0.36, wBot: windowBounds.w * 0.85, alpha: 0.045 },
+                        { offset: 0.54, wTop: windowBounds.w * 0.34, wBot: windowBounds.w * 0.80, alpha: 0.038 }
+                    ];
+
+                    shafts.forEach(sh => {
+                        const x0 = windowBounds.x + windowBounds.w * sh.offset;
+                        const y0 = windowBounds.y + windowBounds.h * 0.12;
+                        const x1 = x0 + width * 0.36 + shaftShift;
+                        const y1 = height;
+
+                        const shaftGrad = ctx.createLinearGradient(x0, y0, x1, y1);
+                        shaftGrad.addColorStop(0.0, `rgba(230, 184, 125, ${sh.alpha})`);
+                        shaftGrad.addColorStop(0.55, `rgba(212, 154, 90, ${sh.alpha * 0.45})`);
+                        shaftGrad.addColorStop(1.0, 'rgba(212, 154, 90, 0)');
+
+                        ctx.fillStyle = shaftGrad;
+                        ctx.beginPath();
+                        ctx.moveTo(x0, y0);
+                        ctx.lineTo(x0 + sh.wTop, y0);
+                        ctx.lineTo(x1 + sh.wBot, y1);
+                        ctx.lineTo(x1, y1);
+                        ctx.closePath();
+                        ctx.fill();
+                    });
+
+                    ctx.restore();
+                }
+            }
+
+            /**
+             * Layer 2: Depth-of-Field Blurred Study-Room Window & Glistening Rain Streaks
+             */
+            function drawBlurredWindowAndRain(time, dt) {
+                if (windowDofCanvas) {
+                    ctx.drawImage(windowDofCanvas, 0, 0, width, height);
+                }
+
+                if (!windowBounds) return;
+
+                // Gentle vertical rain streaks glistening softly in warm amber light inside window bounds
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(windowBounds.x + 4, windowBounds.y + 4, windowBounds.w - 8, windowBounds.h - 8);
+                ctx.clip();
+
+                ctx.lineCap = 'round';
+                for (let i = 0; i < rainStreaks.length; i++) {
+                    const r = rainStreaks[i];
+                    r.yFrac = (r.yFrac + r.speed * dt) % 1;
+
+                    const rx = windowBounds.x + r.xFrac * windowBounds.w + Math.sin(time * 0.3 + i) * 1.5;
+                    const ry = windowBounds.y + r.yFrac * (windowBounds.h + r.len) - r.len;
+
+                    const streakGrad = ctx.createLinearGradient(rx, ry, rx, ry + r.len);
+                    streakGrad.addColorStop(0.0, 'rgba(230, 184, 125, 0)');
+                    streakGrad.addColorStop(0.65, `rgba(230, 184, 125, ${r.alpha})`);
+                    streakGrad.addColorStop(1.0, `rgba(255, 226, 184, ${r.alpha * 1.4})`);
+
+                    ctx.strokeStyle = streakGrad;
+                    ctx.lineWidth = 1.1;
+                    ctx.beginPath();
+                    ctx.moveTo(rx, ry);
+                    ctx.lineTo(rx - 1.2, ry + r.len);
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * Layer 3: Crisp Minimalist Foreground Study Desk, Gooseneck Lamp, Book Stack & Mug Steam
+             */
+            function drawForegroundStudyDesk(time, dt) {
+                if (!deskLayout) return;
+                const { scale, deskTopY, deskLeftX, lamp, books, mug } = deskLayout;
+                const silhouette = '#090605';
+                const edgeHighlight = 'rgba(212, 154, 90, 0.14)';
+
+                ctx.save();
+
+                // 1. Soft golden cone of light cast by the gooseneck study lamp
+                const lampPulse = 0.94 + 0.06 * Math.sin(time * 0.7);
+                const coneSpread = 155 * scale;
+                const coneGrad = ctx.createRadialGradient(
+                    lamp.headX,
+                    lamp.headY + 6 * scale,
+                    4 * scale,
+                    lamp.headX - 18 * scale,
+                    deskTopY,
+                    (deskTopY - lamp.headY) * 1.25
+                );
+                coneGrad.addColorStop(0.0, `rgba(230, 184, 125, ${0.22 * lampPulse})`);
+                coneGrad.addColorStop(0.35, `rgba(218, 155, 82, ${0.09 * lampPulse})`);
+                coneGrad.addColorStop(0.85, `rgba(218, 155, 82, ${0.03 * lampPulse})`);
+                coneGrad.addColorStop(1.0, 'rgba(218, 155, 82, 0)');
+
+                ctx.fillStyle = coneGrad;
+                ctx.beginPath();
+                ctx.moveTo(lamp.headX - 10 * scale, lamp.headY + 4 * scale);
+                ctx.lineTo(lamp.headX + 10 * scale, lamp.headY + 4 * scale);
+                ctx.lineTo(lamp.headX + coneSpread, deskTopY);
+                ctx.lineTo(lamp.headX - coneSpread * 1.35, deskTopY);
+                ctx.closePath();
+                ctx.fill();
+
+                // 2. Dark walnut study desk corner silhouette
+                ctx.fillStyle = silhouette;
+                ctx.beginPath();
+                ctx.moveTo(deskLeftX, height);
+                ctx.lineTo(deskLeftX + 16 * scale, deskTopY);
+                ctx.lineTo(width, deskTopY);
+                ctx.lineTo(width, height);
+                ctx.closePath();
+                ctx.fill();
+
+                // Subtle warm candlelight rim along the top edge of the desk
+                ctx.strokeStyle = edgeHighlight;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(deskLeftX + 16 * scale, deskTopY + 0.5);
+                ctx.lineTo(width, deskTopY + 0.5);
+                ctx.stroke();
+
+                // 3. Closed notebook / hardcover book stack silhouette on the desk
+                ctx.fillStyle = '#0c0806';
+                // Bottom book
+                ctx.fillRect(books.x - books.w * 0.5, books.y - books.h, books.w, books.h);
+                // Top slightly offset notebook
+                ctx.fillRect(books.x - books.w * 0.43, books.y - books.h * 1.85, books.w * 0.86, books.h * 0.85);
+                // Subtle warm page-edge glint
+                ctx.fillStyle = 'rgba(230, 184, 125, 0.16)';
+                ctx.fillRect(books.x - books.w * 0.46, books.y - books.h + 2 * scale, books.w * 0.92, 1.5 * scale);
+
+                // 4. Small ceramic coffee/tea mug silhouette & delicate rising translucent steam wisps
+                ctx.fillStyle = silhouette;
+                ctx.beginPath();
+                ctx.roundRect(mug.x - mug.w * 0.5, mug.y - mug.h, mug.w, mug.h, [2 * scale, 2 * scale, 5 * scale, 5 * scale]);
+                ctx.fill();
+
+                // Mug handle
+                ctx.strokeStyle = silhouette;
+                ctx.lineWidth = 2.8 * scale;
+                ctx.beginPath();
+                ctx.arc(mug.x + mug.w * 0.5, mug.y - mug.h * 0.52, mug.h * 0.26, -Math.PI * 0.48, Math.PI * 0.48);
+                ctx.stroke();
+
+                // Delicate rising steam wisps
+                for (let i = 0; i < steamWisps.length; i++) {
+                    const wisp = steamWisps[i];
+                    wisp.progress = (wisp.progress + wisp.speed * dt) % 1;
+                    const p = wisp.progress;
+                    const fade = Math.sin(p * Math.PI) * 0.14;
+
+                    if (fade > 0.004) {
+                        const startY = mug.y - mug.h - 4 * scale;
+                        const riseH = 56 * scale;
+                        const curY = startY - p * riseH;
+                        const sway1 = Math.sin(time * 0.9 + wisp.phase + p * 3) * wisp.amp * p;
+                        const sway2 = Math.cos(time * 0.7 + wisp.phase + p * 4) * wisp.amp * (p + 0.3);
+
+                        ctx.strokeStyle = `rgba(230, 184, 125, ${fade})`;
+                        ctx.lineWidth = 1.4 * scale;
+                        ctx.lineCap = 'round';
+                        ctx.beginPath();
+                        ctx.moveTo(mug.x + sway1 * 0.3, curY + 14 * scale);
+                        ctx.quadraticCurveTo(mug.x + sway2, curY + 7 * scale, mug.x + sway1, curY);
+                        ctx.stroke();
+                    }
+                }
+
+                // 5. Minimalist gooseneck study lamp silhouette & warm-filament bulb glow
+                ctx.fillStyle = silhouette;
+                // Weighted circular base
+                ctx.beginPath();
+                ctx.ellipse(lamp.baseX, lamp.baseY, 22 * scale, 4.5 * scale, 0, Math.PI, 0);
+                ctx.fill();
+
+                // Slender curved gooseneck stem
+                ctx.strokeStyle = silhouette;
+                ctx.lineWidth = 3.2 * scale;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(lamp.baseX, lamp.baseY - 2 * scale);
+                ctx.bezierCurveTo(
+                    lamp.baseX + 8 * scale,
+                    lamp.headY - 46 * scale,
+                    lamp.headX + 26 * scale,
+                    lamp.headY - 38 * scale,
+                    lamp.headX,
+                    lamp.headY
+                );
+                ctx.stroke();
+
+                // Minimalist conical lamp shade
+                ctx.fillStyle = silhouette;
+                ctx.beginPath();
+                ctx.moveTo(lamp.headX - 4 * scale, lamp.headY - 6 * scale);
+                ctx.lineTo(lamp.headX + 7 * scale, lamp.headY - 4 * scale);
+                ctx.lineTo(lamp.headX + 14 * scale, lamp.headY + 9 * scale);
+                ctx.lineTo(lamp.headX - 15 * scale, lamp.headY + 7 * scale);
+                ctx.closePath();
+                ctx.fill();
+
+                // Warm amber filament bulb core under the shade
+                const bulbGlow = ctx.createRadialGradient(
+                    lamp.headX,
+                    lamp.headY + 8 * scale,
+                    0,
+                    lamp.headX,
+                    lamp.headY + 8 * scale,
+                    18 * scale
+                );
+                bulbGlow.addColorStop(0.0, `rgba(255, 224, 178, ${0.92 * lampPulse})`);
+                bulbGlow.addColorStop(0.35, `rgba(212, 154, 90, ${0.42 * lampPulse})`);
+                bulbGlow.addColorStop(1.0, 'rgba(212, 154, 90, 0)');
+
+                ctx.fillStyle = bulbGlow;
+                ctx.beginPath();
+                ctx.arc(lamp.headX, lamp.headY + 8 * scale, 18 * scale, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            /**
+             * Layer 4: Multi-Plane Golden Dust Motes & Soft Out-of-Focus Aperture Bokeh Orbs
+             */
+            function drawBokehPlane(planeName, time, dt) {
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+
+                for (let i = 0; i < bokehOrbs.length; i++) {
+                    const p = bokehOrbs[i];
+                    if (p.plane !== planeName) continue;
+
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+
+                    const pad = p.size;
+                    if (p.y < -pad) {
+                        p.y = height + pad;
+                        p.x = (p.x + width * 0.31) % width;
+                    }
+                    if (p.x > width + pad) {
+                        p.x = -pad;
+                    }
+
+                    const swayX = Math.sin(time * p.freq + p.phase) * p.ampX;
+                    const breath = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(time * (p.freq * 1.3) + p.phase));
+                    const alpha = p.maxAlpha * breath;
+
+                    const sprite = bokehSprites[p.sprite];
+                    if (sprite && alpha > 0.004) {
+                        ctx.globalAlpha = alpha;
+                        ctx.drawImage(
+                            sprite,
+                            p.x + swayX - p.size * 0.5,
+                            p.y - p.size * 0.5,
+                            p.size,
+                            p.size
+                        );
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * Layer 5: Subtle Tactile Organic Paper / Linen Grain Overlay
+             */
+            function drawPaperGrainOverlay() {
+                if (!grainPattern) return;
+                ctx.save();
+                ctx.fillStyle = grainPattern;
+                ctx.fillRect(0, 0, width, height);
+                ctx.restore();
+            }
+
+            // Initialize cached sprites, organic grain pattern & resize observer
+            createPaperGrainPattern();
+            createBokehSprites();
+
+            if (typeof ResizeObserver !== 'undefined') {
+                const observer = new ResizeObserver(entries => {
+                    for (const entry of entries) {
+                        const rect = entry.contentRect;
+                        updateCanvasSize(rect.width || window.innerWidth, rect.height || window.innerHeight);
+                    }
+                });
+                observer.observe(document.body);
+            } else {
+                window.addEventListener('resize', () => updateCanvasSize(window.innerWidth, window.innerHeight));
+            }
+
+            updateCanvasSize(window.innerWidth, window.innerHeight);
+
+            let lastTime = performance.now();
+
+            // Smooth 60fps passive ambient animation loop
+            function animate(now) {
+                const dt = Math.min(0.05, (now - lastTime) * 0.001);
+                lastTime = now;
+                const time = now * 0.001;
+
+                // 1. Deep espresso-brown backdrop, diffused window warmth & volumetric light shafts
+                drawEspressoBackdropAndLightShafts(time);
+
+                // 2. Far blurred amber bokeh orbs
+                drawBokehPlane('far', time, dt);
+
+                // 3. Depth-of-field blurred study window & gentle glistening rain streaks
+                drawBlurredWindowAndRain(time, dt);
+
+                // 4. Mid-plane golden honey dust motes drifting in warm light beams
+                drawBokehPlane('mid', time, dt);
+
+                // 5. Crisp minimalist foreground study desk, gooseneck lamp, book stack & mug steam
+                drawForegroundStudyDesk(time, dt);
+
+                // 6. Near large subtle aperture bokeh circles
+                drawBokehPlane('near', time, dt);
+
+                // 7. Subtle organic paper/linen grain texture overlay
+                drawPaperGrainOverlay();
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>

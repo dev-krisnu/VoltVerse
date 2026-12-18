@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="css/vnode.css"><script src="js/vnode.js"></script>
+<link rel="stylesheet" href="css/vnode.css"><script src="js/sx-theme.js"></script><script src="js/sx-assets.js"></script><script src="js/sx-intro.js"></script><script src="js/vnode.js"></script>
 <title>Hobby Electronics Lab | Simulate-X Electrical</title>
 <meta name="description" content="3D models of Arduino, ESP32, NodeMCU, motor drivers, servos and sensors with labelled pins, plus 17 buildable projects with circuit diagrams.">
 <meta name="theme-color" content="#080c14"><link rel="icon" href="assets/brand/favicon.png" type="image/png"><link rel="apple-touch-icon" href="assets/brand/favicon-192.png">
@@ -27,8 +27,19 @@ main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-ove
 </style>
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script>
 <link rel="stylesheet" href="css/mobile.css"><script src="js/mobile.js"></script>
-<link rel="stylesheet" href="css/fx.css"><script src="js/sky.js" defer></script><script src="js/fx.js" defer></script>
-<link rel="stylesheet" href="css/glass.css"><script src="js/vx.js" defer></script></head>
+<link rel="stylesheet" href="css/fx.css"><script src="js/sx-backdrop.js" defer></script><script src="js/fx.js" defer></script>
+<link rel="stylesheet" href="css/glass.css"><link rel="stylesheet" href="css/sx.css"><link rel="stylesheet" href="css/sx-light.css"><script src="js/vx.js" defer></script><style id="sx-light-page">html[data-theme=light] .hobby-item{border:1px solid rgb(207,213,223);background:rgba(242,244,248,0.6);color:rgb(27,34,43)}
+html[data-theme=light] .hobby-item i{color:rgb(21,117,132)}
+html[data-theme=light] .hobby-item strong{color:rgb(12,18,24)}
+html[data-theme=light] .hobby-item small{color:rgb(63,73,89)}
+html[data-theme=light] .hobby-item[aria-current=true]{border-color:rgb(75,181,197);background:rgba(205,233,240,0.18)}
+html[data-theme=light] .mode-btn{border:1px solid rgb(207,213,223);color:rgb(63,73,89)}
+html[data-theme=light] .mode-btn[aria-pressed=true]{background:rgba(205,233,240,0.25);color:rgb(14,108,120);border-color:rgb(75,181,197)}
+html[data-theme=light] .hobby-price{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.22);color:rgb(3,25,33)}
+html[data-theme=light] .hobby-price i{color:rgb(117,100,11)}
+html[data-theme=light] .hobby-price span{color:rgb(49,65,79)}
+html[data-theme=light] .hobby-item{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.16)}</style>
+</head>
 <body class="bg-[#080c14] text-slate-200 min-h-screen">
 <header class="w-full px-4 py-4 max-w-6xl mx-auto"><h1 class="text-2xl md:text-3xl font-bold text-white"><i class="fa-solid fa-microchip text-cyan-400 mr-2"></i>Hobby Electronics Lab</h1>
 <p class="text-sm text-slate-400 mt-1">Twenty-one boards and parts in 3D with labelled pins, and seventeen projects with wiring diagrams. Drag to rotate, scroll or pinch to zoom.</p></header>

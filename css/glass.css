@@ -81,6 +81,8 @@ header:has(#vx-tools.in-head) h1{white-space:normal;overflow-wrap:break-word}
 #vx-tools.compact.open>button:not(#vx-more){display:grid;position:absolute;right:0;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 #vx-tools.compact.open>#vx-music{top:calc(100% + 8px)}
 #vx-tools.compact.open>#vx-i{top:calc(100% + 52px)}
+#vx-tools.compact.open>#vx-theme{top:calc(100% + 96px)}
+#vx-tools.compact.open>#vx-bgm{top:calc(100% + 140px)}
 
 /* Phones: title rows wrap instead of squeezing the title; tab rows scroll sideways instead of squeezing their labels;
    sticky bars are opaque so content never shows through them. */

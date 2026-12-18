@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* sx-embed: quality cap, no audio, pausable animation, theme flag */
+(function(){var q=new URLSearchParams(location.search),cap=parseFloat(q.get('dpr')||'1.5'),real=window.devicePixelRatio||1;
+try{Object.defineProperty(window,'devicePixelRatio',{get:function(){return Math.min(real,cap)}})}catch(e){}
+window.AudioContext=window.webkitAudioContext=undefined;
+var paused=false,queue=[],raf=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raf(cb)};
+addEventListener('message',function(e){var d=e.data||{};if(d.type==='sx-pause')paused=true;else if(d.type==='sx-resume'&&paused){paused=false;var l=queue;queue=[];l.forEach(function(f){raf(f)})}});
+var t=q.get('theme')==='light'?'light':'dark';document.documentElement.setAttribute('data-sx-theme',t);if(t==='dark')document.documentElement.classList.add('dark');
+})();</script><style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.block{display:block}.grid{display:grid}.hidden{display:none}.h-screen{height:100vh}.w-screen{width:100vw}.resize{resize:both}.overflow-hidden{overflow:hidden}.bg-\[\#070b12\]{--tw-bg-opacity:1;background-color:rgb(7 11 18/var(--tw-bg-opacity,1))}.outline{outline-style:solid}html,body{margin:0;overflow:hidden}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Isometric Circuit-Lattice & Stator Winding Background</title>
+    
+    <style>
+        /* Unobstructed 100vw x 100vh passive viewport with zero scrollbars */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #070b12;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen overflow-hidden bg-[#070b12]">
+
+    <!-- Purely Passive, Unobstructed Full-Screen Ambient Canvas -->
+    <canvas id="isometricElectricalCanvas"></canvas>
+
+    <script>
+        /**
+         * Isometric Circuit-Lattice & Stator Slot Winding Symmetry Background
+         *
+         * Architectural layers (100% passive, zero pointer/mouse/touch listeners):
+         * 1. Deep matte carbon-navy (#070b12) radial base with an isometric 30-degree lattice grid
+         * 2. Meditative central stator slot & 3-phase distributed winding flux symmetry
+         * 3. Hairline 45-degree perimeter busbar traces with delicate amber-gold & ice-cyan energy packets
+         */
+        window.onload = function () {
+            const canvas = document.getElementById('isometricElectricalCanvas');
+            const ctx = canvas.getContext('2d', { alpha: false });
+
+            // Refined Matte Carbon-Navy, Ice-Cyan & Amber-Gold Palette
+            const PALETTE = {
+                bgCore: '#0c1320',
+                bgEdge: '#070b12',
+                isoMinor: 'rgba(125, 211, 252, 0.024)',
+                isoMajor: 'rgba(125, 211, 252, 0.052)',
+                isoNode: 'rgba(125, 211, 252, 0.09)',
+                statorRim: 'rgba(148, 163, 184, 0.11)',
+                statorTooth: 'rgba(125, 211, 252, 0.085)',
+                windingCyan: 'rgba(125, 211, 252, 0.14)',
+                windingAmber: 'rgba(251, 191, 36, 0.12)',
+                windingSlate: 'rgba(148, 163, 184, 0.09)',
+                busbarLine: 'rgba(148, 163, 184, 0.10)',
+                busbarSub: 'rgba(125, 211, 252, 0.075)',
+                viaFill: '#070b12',
+                viaStroke: 'rgba(125, 211, 252, 0.22)',
+                packetCyan: 'rgba(125, 211, 252, 0.72)',
+                packetAmber: 'rgba(251, 191, 36, 0.68)'
+            };
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Geometric busbar tracks and drifting packets
+            let busbars = [];
+            let packets = [];
+
+            /**
+             * Resizes the canvas cleanly with DPR scaling and rebuilds frame busbars
+             */
+            function handleResize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                buildPerimeterBusbars();
+            }
+
+            /**
+             * Precomputes segment lengths along a 45-degree polyline for constant-velocity packet drift
+             */
+            function createBusbar(points, primary) {
+                const segments = [];
+                let totalLength = 0;
+
+                for (let i = 0; i < points.length - 1; i++) {
+                    const p1 = points[i];
+                    const p2 = points[i + 1];
+                    const len = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+                    if (len > 0.5) {
+                        segments.push({ p1, p2, len, startDist: totalLength });
+                        totalLength += len;
+                    }
+                }
+
+                return { points, segments, totalLength, primary };
+            }
+
+            /**
+             * Samples an exact point at normalized progress t in [0, 1] along a busbar
+             */
+            function sampleBusbar(busbar, t) {
+                const target = Math.max(0, Math.min(1, t)) * busbar.totalLength;
+                for (let i = 0; i < busbar.segments.length; i++) {
+                    const seg = busbar.segments[i];
+                    if (target <= seg.startDist + seg.len || i === busbar.segments.length - 1) {
+                        const localT = seg.len > 0 ? (target - seg.startDist) / seg.len : 0;
+                        return {
+                            x: seg.p1.x + (seg.p2.x - seg.p1.x) * localT,
+                            y: seg.p1.y + (seg.p2.y - seg.p1.y) * localT
+                        };
+                    }
+                }
+                return busbar.points[0];
+            }
+
+            /**
+             * Constructs delicate 45-degree outer-frame busbar traces responsive to screen size
+             */
+            function buildPerimeterBusbars() {
+                busbars = [];
+                packets = [];
+
+                const isMobile = width < 640;
+                const insetX = isMobile ? Math.max(20, width * 0.06) : Math.max(40, width * 0.05);
+                const insetY = isMobile ? Math.max(28, height * 0.06) : Math.max(44, height * 0.065);
+                const chamfer = isMobile ? 22 : 34;
+
+                // Top-left 45-degree chamfered busbar pair
+                busbars.push(createBusbar([
+                    { x: 0, y: insetY },
+                    { x: width * 0.14, y: insetY },
+                    { x: width * 0.14 + chamfer, y: insetY + chamfer },
+                    { x: width * (isMobile ? 0.38 : 0.29), y: insetY + chamfer }
+                ], true));
+
+                busbars.push(createBusbar([
+                    { x: insetX, y: 0 },
+                    { x: insetX, y: height * 0.12 },
+                    { x: insetX + chamfer * 0.75, y: height * 0.12 + chamfer * 0.75 },
+                    { x: insetX + chamfer * 0.75, y: height * (isMobile ? 0.26 : 0.30) }
+                ], false));
+
+                // Top-right 45-degree chamfered busbar pair
+                busbars.push(createBusbar([
+                    { x: width, y: insetY + 14 },
+                    { x: width - width * 0.15, y: insetY + 14 },
+                    { x: width - width * 0.15 - chamfer, y: insetY + 14 + chamfer },
+                    { x: width * (isMobile ? 0.62 : 0.71), y: insetY + 14 + chamfer }
+                ], true));
+
+                // Bottom-left 45-degree busbar
+                busbars.push(createBusbar([
+                    { x: 0, y: height - insetY - 12 },
+                    { x: width * 0.17, y: height - insetY - 12 },
+                    { x: width * 0.17 + chamfer, y: height - insetY - 12 - chamfer },
+                    { x: width * (isMobile ? 0.40 : 0.31), y: height - insetY - 12 - chamfer }
+                ], false));
+
+                // Bottom-right 45-degree chamfered busbar pair
+                busbars.push(createBusbar([
+                    { x: width, y: height - insetY },
+                    { x: width - width * 0.14, y: height - insetY },
+                    { x: width - width * 0.14 - chamfer, y: height - insetY - chamfer },
+                    { x: width * (isMobile ? 0.60 : 0.69), y: height - insetY - chamfer }
+                ], true));
+
+                busbars.push(createBusbar([
+                    { x: width - insetX, y: height },
+                    { x: width - insetX, y: height - height * 0.13 },
+                    { x: width - insetX - chamfer * 0.75, y: height - height * 0.13 - chamfer * 0.75 },
+                    { x: width - insetX - chamfer * 0.75, y: height * (isMobile ? 0.74 : 0.68) }
+                ], false));
+
+                // Create one calm, slow-drifting low-opacity energy packet per trace
+                busbars.forEach((bar, idx) => {
+                    packets.push({
+                        barIndex: idx,
+                        progress: (idx * 0.19) % 1,
+                        speed: 0.036 + (idx % 3) * 0.009,
+                        isAmber: idx % 2 === 0
+                    });
+                });
+            }
+
+            /**
+             * Renders the deep matte carbon-navy background and isometric 30-degree circuit lattice
+             */
+            function drawIsometricLattice() {
+                const cx = width * 0.5;
+                const cy = height * 0.5;
+                const radius = Math.max(width, height) * 0.8;
+
+                // Matte carbon-navy radial vignette
+                const bgGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+                bgGrad.addColorStop(0, PALETTE.bgCore);
+                bgGrad.addColorStop(1, PALETTE.bgEdge);
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                // Isometric lattice geometry (30-degree & 150-degree diagonals + vertical axes)
+                const step = width < 640 ? 46 : 58;
+                const cos30 = Math.cos(Math.PI / 6);
+                const sin30 = 0.5;
+                const tan30 = sin30 / cos30;
+                const majorEvery = 4;
+
+                ctx.save();
+                ctx.lineWidth = 1;
+
+                // 1. Vertical lattice lines
+                const colHalfCount = Math.ceil((width * 0.5) / step) + 1;
+                for (let i = -colHalfCount; i <= colHalfCount; i++) {
+                    const x = Math.round(cx + i * step) + 0.5;
+                    ctx.beginPath();
+                    ctx.strokeStyle = (i % majorEvery === 0) ? PALETTE.isoMajor : PALETTE.isoMinor;
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                    ctx.stroke();
+                }
+
+                // 2. +30 degree isometric diagonal lines
+                const rowStep = step / cos30;
+                const spanY = height + width * tan30;
+                const diagCount = Math.ceil(spanY / rowStep) + 1;
+
+                for (let j = -diagCount; j <= diagCount; j++) {
+                    const yAtCenter = cy + j * rowStep;
+                    const x0 = 0;
+                    const y0 = yAtCenter - cx * tan30;
+                    const x1 = width;
+                    const y1 = yAtCenter + (width - cx) * tan30;
+
+                    ctx.beginPath();
+                    ctx.strokeStyle = (j % majorEvery === 0) ? PALETTE.isoMajor : PALETTE.isoMinor;
+                    ctx.moveTo(x0, y0);
+                    ctx.lineTo(x1, y1);
+                    ctx.stroke();
+
+                    // 3. -30 degree mirrored isometric diagonal lines
+                    const y0Neg = yAtCenter + cx * tan30;
+                    const y1Neg = yAtCenter - (width - cx) * tan30;
+
+                    ctx.beginPath();
+                    ctx.strokeStyle = (j % majorEvery === 0) ? PALETTE.isoMajor : PALETTE.isoMinor;
+                    ctx.moveTo(x0, y0Neg);
+                    ctx.lineTo(x1, y1Neg);
+                    ctx.stroke();
+                }
+
+                // 4. Subtle micro-crosshairs at major isometric intersections
+                ctx.strokeStyle = PALETTE.isoNode;
+                const majorStepX = step * majorEvery;
+                const majorStepY = rowStep * majorEvery;
+                for (let i = -Math.ceil(colHalfCount / majorEvery); i <= Math.ceil(colHalfCount / majorEvery); i++) {
+                    const ix = cx + i * majorStepX;
+                    for (let j = -Math.ceil(diagCount / majorEvery); j <= Math.ceil(diagCount / majorEvery); j++) {
+                        const iy = cy + j * majorStepY + (i % 2 !== 0 ? majorStepY * 0.5 : 0);
+                        if (ix >= -10 && ix <= width + 10 && iy >= -10 && iy <= height + 10) {
+                            ctx.beginPath();
+                            ctx.moveTo(ix - 2.5, iy);
+                            ctx.lineTo(ix + 2.5, iy);
+                            ctx.moveTo(ix, iy - 2.5);
+                            ctx.lineTo(ix, iy + 2.5);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * Draws a meditative, slow-rotating stator slot geometry & 3-phase distributed winding flux symmetry
+             */
+            function drawStatorWindingSymmetry(time) {
+                const cx = width * 0.5;
+                const cy = height * 0.5;
+                const minDim = Math.min(width, height);
+                const outerR = minDim * (width < 640 ? 0.34 : 0.31);
+                const slotOuterR = outerR * 0.86;
+                const slotInnerR = outerR * 0.66;
+                const rotorR = outerR * 0.54;
+                const slotCount = 24;
+
+                ctx.save();
+                ctx.translate(cx, cy);
+
+                // Subtle harmonic breathing factor for electromagnetic flux envelope
+                const breath = 1 + Math.sin(time * 0.45) * 0.015;
+
+                // 1. Outer stator yoke boundary rings
+                ctx.beginPath();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = PALETTE.statorRim;
+                ctx.arc(0, 0, outerR, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.setLineDash([3, 9]);
+                ctx.strokeStyle = 'rgba(125, 211, 252, 0.06)';
+                ctx.arc(0, 0, outerR * 1.12, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // 2. Slow-turning 24-slot stator core & trapezoidal slot cavities
+                ctx.save();
+                ctx.rotate(time * 0.025);
+
+                const slotPitch = (Math.PI * 2) / slotCount;
+                for (let s = 0; s < slotCount; s++) {
+                    const aCenter = s * slotPitch;
+                    const halfOpen = slotPitch * 0.24;
+                    const a1 = aCenter - halfOpen;
+                    const a2 = aCenter + halfOpen;
+
+                    // Trapezoidal stator slot outline
+                    ctx.beginPath();
+                    ctx.lineWidth = 0.9;
+                    ctx.strokeStyle = PALETTE.statorTooth;
+                    ctx.moveTo(Math.cos(a1) * slotInnerR, Math.sin(a1) * slotInnerR);
+                    ctx.lineTo(Math.cos(a1) * slotOuterR, Math.sin(a1) * slotOuterR);
+                    ctx.arc(0, 0, slotOuterR, a1, a2);
+                    ctx.lineTo(Math.cos(a2) * slotInnerR, Math.sin(a2) * slotInnerR);
+                    ctx.stroke();
+
+                    // Phase-colored conductor coil pair inside each slot (A, B, C 3-phase symmetry)
+                    const phaseGroup = Math.floor(s / 2) % 3;
+                    const coilPulse = 0.45 + 0.55 * Math.sin(time * 0.9 - (phaseGroup * Math.PI * 2) / 3);
+                    const coilR = (slotInnerR + slotOuterR) * 0.5;
+                    const coilX = Math.cos(aCenter) * coilR;
+                    const coilY = Math.sin(aCenter) * coilR;
+
+                    ctx.beginPath();
+                    ctx.arc(coilX, coilY, 2.1, 0, Math.PI * 2);
+                    if (phaseGroup === 0) {
+                        ctx.fillStyle = `rgba(125, 211, 252, ${0.14 + coilPulse * 0.22})`;
+                    } else if (phaseGroup === 1) {
+                        ctx.fillStyle = `rgba(251, 191, 36, ${0.12 + coilPulse * 0.20})`;
+                    } else {
+                        ctx.fillStyle = `rgba(148, 163, 184, ${0.12 + coilPulse * 0.16})`;
+                    }
+                    ctx.fill();
+                }
+
+                // 3. Distributed lap-winding end-turn chords spanning 5 stator slots (1-6 coil pitch)
+                const coilSpan = 5;
+                for (let s = 0; s < slotCount; s += 2) {
+                    const aStart = s * slotPitch;
+                    const aEnd = (s + coilSpan) * slotPitch;
+                    const aMid = (aStart + aEnd) * 0.5;
+
+                    const phaseGroup = (s / 2) % 3;
+                    ctx.beginPath();
+                    ctx.lineWidth = 0.85;
+                    if (phaseGroup === 0) ctx.strokeStyle = PALETTE.windingCyan;
+                    else if (phaseGroup === 1) ctx.strokeStyle = PALETTE.windingAmber;
+                    else ctx.strokeStyle = PALETTE.windingSlate;
+
+                    const pStart = { x: Math.cos(aStart) * slotOuterR, y: Math.sin(aStart) * slotOuterR };
+                    const pEnd = { x: Math.cos(aEnd) * slotOuterR, y: Math.sin(aEnd) * slotOuterR };
+                    const pCtrl = {
+                        x: Math.cos(aMid) * (outerR * 0.97 * breath),
+                        y: Math.sin(aMid) * (outerR * 0.97 * breath)
+                    };
+
+                    ctx.moveTo(pStart.x, pStart.y);
+                    ctx.quadraticCurveTo(pCtrl.x, pCtrl.y, pEnd.x, pEnd.y);
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+
+                // 4. Counter-rotating internal rotor & 6-pole harmonic magnetic flux symmetry petals
+                ctx.save();
+                ctx.rotate(-time * 0.038);
+
+                ctx.beginPath();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = 'rgba(125, 211, 252, 0.11)';
+                ctx.arc(0, 0, rotorR, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Closed 6-pole polar harmonic flux contour (r = R0 + A * cos(3 * theta))
+                const polePairs = 3;
+                const steps = 180;
+                for (let layer = 0; layer < 2; layer++) {
+                    const baseFluxR = rotorR * (0.72 - layer * 0.24) * breath;
+                    const rippleAmp = rotorR * (0.14 - layer * 0.04);
+
+                    ctx.beginPath();
+                    ctx.lineWidth = layer === 0 ? 1.05 : 0.8;
+                    ctx.strokeStyle = layer === 0
+                        ? 'rgba(125, 211, 252, 0.16)'
+                        : 'rgba(251, 191, 36, 0.13)';
+
+                    for (let i = 0; i <= steps; i++) {
+                        const theta = (i / steps) * Math.PI * 2;
+                        const r = baseFluxR + Math.cos(theta * polePairs) * rippleAmp;
+                        const x = Math.cos(theta) * r;
+                        const y = Math.sin(theta) * r;
+                        if (i === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.closePath();
+                    ctx.stroke();
+                }
+
+                // Minimalist hexagonal shaft core at exact center
+                const hexR = rotorR * 0.16;
+                ctx.beginPath();
+                ctx.lineWidth = 0.9;
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+                for (let h = 0; h < 6; h++) {
+                    const ha = (h * Math.PI) / 3;
+                    const hx = Math.cos(ha) * hexR;
+                    const hy = Math.sin(ha) * hexR;
+                    if (h === 0) ctx.moveTo(hx, hy);
+                    else ctx.lineTo(hx, hy);
+                }
+                ctx.closePath();
+                ctx.stroke();
+
+                ctx.restore();
+                ctx.restore();
+            }
+
+            /**
+             * Draws hairline 45-degree perimeter busbar traces and calm drifting energy packets
+             */
+            function drawPerimeterBusbars(dt) {
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                // 1. Hairline busbar conductors & micro-via terminals
+                for (let i = 0; i < busbars.length; i++) {
+                    const bar = busbars[i];
+                    ctx.beginPath();
+                    ctx.lineWidth = bar.primary ? 1.1 : 0.85;
+                    ctx.strokeStyle = bar.primary ? PALETTE.busbarLine : PALETTE.busbarSub;
+
+                    ctx.moveTo(bar.points[0].x, bar.points[0].y);
+                    for (let p = 1; p < bar.points.length; p++) {
+                        ctx.lineTo(bar.points[p].x, bar.points[p].y);
+                    }
+                    ctx.stroke();
+
+                    // Hollow micro-via pad at interior termination point
+                    const endPt = bar.points[bar.points.length - 1];
+                    ctx.beginPath();
+                    ctx.arc(endPt.x, endPt.y, 2.4, 0, Math.PI * 2);
+                    ctx.fillStyle = PALETTE.viaFill;
+                    ctx.fill();
+                    ctx.lineWidth = 0.95;
+                    ctx.strokeStyle = PALETTE.viaStroke;
+                    ctx.stroke();
+                }
+
+                // 2. Faint, calm amber-gold & ice-cyan energy packets drifting smoothly
+                for (let i = 0; i < packets.length; i++) {
+                    const pkt = packets[i];
+                    const bar = busbars[pkt.barIndex];
+                    if (!bar) continue;
+
+                    pkt.progress = (pkt.progress + pkt.speed * dt) % 1;
+
+                    // Smooth sine envelope so packets fade gently at viewport edges and vias
+                    const fade = Math.sin(pkt.progress * Math.PI);
+                    if (fade <= 0.02) continue;
+
+                    const head = sampleBusbar(bar, pkt.progress);
+                    const tailSpan = 0.16;
+                    const tailT = Math.max(0, pkt.progress - tailSpan);
+                    const tail = sampleBusbar(bar, tailT);
+
+                    const color = pkt.isAmber ? PALETTE.packetAmber : PALETTE.packetCyan;
+                    const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+                    grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+                    grad.addColorStop(1, color);
+
+                    ctx.save();
+                    ctx.globalAlpha = fade * 0.65;
+                    ctx.beginPath();
+                    ctx.lineWidth = 1.4;
+                    ctx.strokeStyle = grad;
+
+                    const trailSteps = 10;
+                    for (let s = 0; s <= trailSteps; s++) {
+                        const st = tailT + ((pkt.progress - tailT) * s) / trailSteps;
+                        const pt = sampleBusbar(bar, st);
+                        if (s === 0) ctx.moveTo(pt.x, pt.y);
+                        else ctx.lineTo(pt.x, pt.y);
+                    }
+                    ctx.stroke();
+
+                    // Soft low-opacity luminous packet head
+                    ctx.beginPath();
+                    ctx.arc(head.x, head.y, 1.6, 0, Math.PI * 2);
+                    ctx.fillStyle = color;
+                    ctx.shadowBlur = 6;
+                    ctx.shadowColor = color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                ctx.restore();
+            }
+
+            window.addEventListener('resize', handleResize);
+            handleResize();
+
+            // Serene 60fps passive animation loop
+            let lastTime = performance.now();
+            function animate(now) {
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+                const time = now * 0.001;
+
+                drawIsometricLattice();
+                drawStatorWindingSymmetry(time);
+                drawPerimeterBusbars(dt);
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>
