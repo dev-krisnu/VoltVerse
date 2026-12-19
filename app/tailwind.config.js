@@ -3,7 +3,7 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
-      colors: { ink: { 950: '#080c14', 900: '#0b1424', 800: '#111b2e', 700: '#1c2a42' }, cyan: { glow: '#00f2fe' } },
+      colors: { ink: { 950: 'var(--c-bg)', 900: 'var(--c-surface)', 800: 'var(--c-surface2)', 700: 'var(--c-line)' }, fg: 'var(--c-fg)', muted: 'var(--c-muted)', accent: 'var(--c-accent)', 'on-accent': 'var(--c-on-accent)' },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['"Space Grotesk"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],

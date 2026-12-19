@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* sx-embed: quality cap, no audio, pausable animation, theme flag */
+(function(){var q=new URLSearchParams(location.search),cap=parseFloat(q.get('dpr')||'1.5'),real=window.devicePixelRatio||1;
+try{Object.defineProperty(window,'devicePixelRatio',{get:function(){return Math.min(real,cap)}})}catch(e){}
+window.AudioContext=window.webkitAudioContext=undefined;
+var paused=false,queue=[],raf=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raf(cb)};
+addEventListener('message',function(e){var d=e.data||{};if(d.type==='sx-pause')paused=true;else if(d.type==='sx-resume'&&paused){paused=false;var l=queue;queue=[];l.forEach(function(f){raf(f)})}});
+var t=q.get('theme')==='light'?'light':'dark';document.documentElement.setAttribute('data-sx-theme',t);if(t==='dark')document.documentElement.classList.add('dark');
+})();</script><style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.block{display:block}.grid{display:grid}.hidden{display:none}.resize{resize:both}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}html,body{margin:0;overflow:hidden}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nocturnal Blue-Vibe Coastal Wind Farm & Highway Study Background</title>
+    <style>
+        /* Strict unobstructed 100vw x 100vh passive viewport with zero scrollbars */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #040811;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 100% Silent, Passive, Unobstructed Full-Screen Coastal Wind Farm & Highway Canvas -->
+    <canvas id="coastalWindHighwayCanvas"></canvas>
+
+    <script>
+        /**
+         * Nocturnal Blue-Vibe Coastal Wind Farm, Transmission Grid & Winding Highway Study Ambiance
+         *
+         * Strict Constraints:
+         * - 100% silent: ZERO Web Audio API, ZERO audio elements, ZERO sound code.
+         * - 100% unobstructed: ZERO text, ZERO labels, ZERO buttons, ZERO UI overlays.
+         * - 100% passive: ZERO pointer, mouse, or touch listeners (only debounced window 'resize' & rAF).
+         * - Eye-comfort blue-vibe palette: midnight-abyss (#040811), sapphire-navy (#091324),
+         *   twilight cerulean (#10233d), slate-cyan misty horizon (#183656), ice-blue (#7dd3fc),
+         *   soft cyan (#38bdf8), muted warm tungsten-amber (#e5a95c), and soft crimson-amber (#d96b6b).
+         */
+        window.onload = function () {
+            const canvas = document.getElementById('coastalWindHighwayCanvas');
+            const ctx = canvas.getContext('2d', { alpha: false });
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Cached offscreen layers for optical depth-of-field & organic film grain
+            let farRidgeDofCanvas = null;
+            let midBluffDofCanvas = null;
+            let bokehSprites = {};
+            let grainPattern = null;
+
+            // Scene entities & responsive geometry
+            let stars = [];
+            let farTurbines = [];
+            let midTurbines = [];
+            let cars = [];
+            let bokehOrbs = [];
+            let foregroundFlora = [];
+            let layout = null;
+            let resizeTimer = null;
+
+            function seededRandom(seed) {
+                const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+                return x - Math.floor(x);
+            }
+
+            /**
+             * Pre-renders subtle organic film/paper grain (< 0.025 opacity)
+             */
+            function createOrganicGrainPattern() {
+                const size = 144;
+                const gCanvas = document.createElement('canvas');
+                gCanvas.width = size;
+                gCanvas.height = size;
+                const gctx = gCanvas.getContext('2d');
+                const imgData = gctx.createImageData(size, size);
+                const data = imgData.data;
+
+                for (let i = 0; i < data.length; i += 4) {
+                    const v = 185 + Math.floor(Math.random() * 70);
+                    data[i] = Math.floor(v * 0.85);
+                    data[i + 1] = Math.floor(v * 0.94);
+                    data[i + 2] = v;
+                    data[i + 3] = 5; // ~1.96% opacity
+                }
+                gctx.putImageData(imgData, 0, 0);
+                grainPattern = ctx.createPattern(gCanvas, 'repeat');
+            }
+
+            /**
+             * Pre-renders out-of-focus sapphire, ice-blue, and soft amber aperture bokeh sprites
+             */
+            function createBokehSprites() {
+                const specs = [
+                    { key: 'sapphireBokeh', rgb: '59, 130, 246', isDisc: true, size: 168 },
+                    { key: 'cyanBokeh', rgb: '56, 189, 248', isDisc: true, size: 164 },
+                    { key: 'iceBokeh', rgb: '125, 211, 252', isDisc: true, size: 160 },
+                    { key: 'amberBokeh', rgb: '229, 169, 92', isDisc: true, size: 152 },
+                    { key: 'iceMote', rgb: '125, 211, 252', isDisc: false, size: 58 },
+                    { key: 'cyanMote', rgb: '56, 189, 248', isDisc: false, size: 56 },
+                    { key: 'amberMote', rgb: '229, 169, 92', isDisc: false, size: 52 }
+                ];
+
+                bokehSprites = {};
+                specs.forEach(spec => {
+                    const c = document.createElement('canvas');
+                    c.width = spec.size;
+                    c.height = spec.size;
+                    const sctx = c.getContext('2d');
+                    const half = spec.size * 0.5;
+                    const grad = sctx.createRadialGradient(half, half, 0, half, half, half);
+
+                    if (spec.isDisc) {
+                        grad.addColorStop(0.0, `rgba(${spec.rgb}, 0.042)`);
+                        grad.addColorStop(0.68, `rgba(${spec.rgb}, 0.10)`);
+                        grad.addColorStop(0.89, `rgba(${spec.rgb}, 0.175)`);
+                        grad.addColorStop(0.97, `rgba(${spec.rgb}, 0.03)`);
+                        grad.addColorStop(1.0, `rgba(${spec.rgb}, 0)`);
+                    } else {
+                        grad.addColorStop(0.0, `rgba(${spec.rgb}, 0.85)`);
+                        grad.addColorStop(0.32, `rgba(${spec.rgb}, 0.28)`);
+                        grad.addColorStop(0.68, `rgba(${spec.rgb}, 0.06)`);
+                        grad.addColorStop(1.0, `rgba(${spec.rgb}, 0)`);
+                    }
+
+                    sctx.fillStyle = grad;
+                    sctx.fillRect(0, 0, spec.size, spec.size);
+                    bokehSprites[spec.key] = c;
+                });
+            }
+
+            /**
+             * Evaluates cubic Bezier point & tangent at parameter t in [0, 1]
+             */
+            function evalCubicBezier(p0, p1, p2, p3, t) {
+                const u = 1 - t;
+                const tt = t * t;
+                const uu = u * u;
+                const uuu = uu * u;
+                const ttt = tt * t;
+
+                const x = uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x;
+                const y = uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y;
+
+                const dx = 3 * uu * (p1.x - p0.x) + 6 * u * t * (p2.x - p1.x) + 3 * tt * (p3.x - p2.x);
+                const dy = 3 * uu * (p1.y - p0.y) + 6 * u * t * (p2.y - p1.y) + 3 * tt * (p3.y - p2.y);
+
+                return { x, y, dx, dy };
+            }
+
+            /**
+             * Draws a coastal conifer silhouette
+             */
+            function drawConiferTree(targetCtx, x, baseY, h, w, fillColor) {
+                targetCtx.fillStyle = fillColor;
+                const tiers = 4;
+                for (let t = 0; t < tiers; t++) {
+                    const yTop = baseY - h * (1 - (t / tiers) * 0.72);
+                    const yBot = baseY - h * Math.max(0.06, 1 - ((t + 1.32) / tiers) * 0.76);
+                    const halfW = w * (0.21 + (t / tiers) * 0.34);
+
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(x, yTop);
+                    targetCtx.quadraticCurveTo(x + halfW * 0.44, (yTop + yBot) * 0.58, x + halfW, yBot);
+                    targetCtx.quadraticCurveTo(x, yBot - h * 0.025, x - halfW, yBot);
+                    targetCtx.quadraticCurveTo(x - halfW * 0.44, (yTop + yBot) * 0.58, x, yTop);
+                    targetCtx.closePath();
+                    targetCtx.fill();
+                }
+                targetCtx.fillRect(x - w * 0.04, baseY - h * 0.11, w * 0.08, h * 0.13);
+            }
+
+            /**
+             * Draws a tapered wind turbine tower, aerodynamic nacelle & rotating 3-blade rotor
+             */
+            function drawWindTurbine(targetCtx, turbine, time, isDistant) {
+                const { x, baseY, towerH, bladeR, rpm, phase, beaconPhase, towerColor, bladeColor } = turbine;
+                const hubY = baseY - towerH;
+                const baseW = Math.max(2.2, towerH * 0.036);
+                const topW = Math.max(1.0, towerH * 0.015);
+
+                targetCtx.save();
+
+                // Tapered monopole tower
+                targetCtx.fillStyle = towerColor;
+                targetCtx.beginPath();
+                targetCtx.moveTo(x - baseW * 0.5, baseY);
+                targetCtx.lineTo(x - topW * 0.5, hubY);
+                targetCtx.lineTo(x + topW * 0.5, hubY);
+                targetCtx.lineTo(x + baseW * 0.5, baseY);
+                targetCtx.closePath();
+                targetCtx.fill();
+
+                // Subtle moonlight rim highlight along tower edge
+                targetCtx.strokeStyle = isDistant ? 'rgba(125, 211, 252, 0.08)' : 'rgba(125, 211, 252, 0.16)';
+                targetCtx.lineWidth = 0.75;
+                targetCtx.beginPath();
+                targetCtx.moveTo(x - topW * 0.5, hubY);
+                targetCtx.lineTo(x - baseW * 0.5, baseY);
+                targetCtx.stroke();
+
+                // Streamlined nacelle housing
+                const nacW = topW * 3.1;
+                const nacH = topW * 1.45;
+                targetCtx.fillStyle = towerColor;
+                targetCtx.beginPath();
+                targetCtx.roundRect
+                    ? targetCtx.roundRect(x - nacW * 0.42, hubY - nacH * 0.52, nacW, nacH, nacH * 0.4)
+                    : targetCtx.rect(x - nacW * 0.42, hubY - nacH * 0.52, nacW, nacH);
+                targetCtx.fill();
+
+                // Rotating 3-blade aerodynamic rotor
+                const angle = time * rpm + phase;
+                targetCtx.save();
+                targetCtx.translate(x, hubY);
+                targetCtx.rotate(angle);
+
+                for (let b = 0; b < 3; b++) {
+                    targetCtx.save();
+                    targetCtx.rotate((b * Math.PI * 2) / 3);
+
+                    const rootW = Math.max(1.1, bladeR * 0.044);
+                    const midW = Math.max(1.4, bladeR * 0.056);
+
+                    targetCtx.fillStyle = bladeColor;
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(-rootW * 0.5, 0);
+                    targetCtx.lineTo(-midW * 0.55, -bladeR * 0.24);
+                    targetCtx.lineTo(-0.35, -bladeR);
+                    targetCtx.lineTo(0.45, -bladeR);
+                    targetCtx.lineTo(midW * 0.35, -bladeR * 0.24);
+                    targetCtx.lineTo(rootW * 0.45, 0);
+                    targetCtx.closePath();
+                    targetCtx.fill();
+
+                    // Subtle leading-edge catchlight on midground turbines
+                    if (!isDistant) {
+                        targetCtx.strokeStyle = 'rgba(125, 211, 252, 0.15)';
+                        targetCtx.lineWidth = 0.65;
+                        targetCtx.beginPath();
+                        targetCtx.moveTo(-rootW * 0.5, -2);
+                        targetCtx.lineTo(-midW * 0.55, -bladeR * 0.24);
+                        targetCtx.lineTo(-0.35, -bladeR * 0.96);
+                        targetCtx.stroke();
+                    }
+
+                    targetCtx.restore();
+                }
+
+                // Nose cone spinner
+                targetCtx.fillStyle = towerColor;
+                targetCtx.beginPath();
+                targetCtx.arc(0, 0, topW * 0.85, 0, Math.PI * 2);
+                targetCtx.fill();
+                targetCtx.restore();
+
+                // Slow synchronized aviation obstruction beacon atop nacelle
+                const beaconWave = Math.sin(time * 1.45 + beaconPhase);
+                const beaconIntensity = Math.pow(Math.max(0, beaconWave), 4);
+                if (beaconIntensity > 0.02) {
+                    const bx = x + nacW * 0.28;
+                    const by = hubY - nacH * 0.65;
+                    const glowR = isDistant ? 8.5 : 11.5;
+
+                    const bGrad = targetCtx.createRadialGradient(bx, by, 0, bx, by, glowR);
+                    bGrad.addColorStop(0.0, `rgba(235, 110, 95, ${0.65 * beaconIntensity})`);
+                    bGrad.addColorStop(0.45, `rgba(217, 107, 107, ${0.22 * beaconIntensity})`);
+                    bGrad.addColorStop(1.0, 'rgba(217, 107, 107, 0)');
+                    targetCtx.fillStyle = bGrad;
+                    targetCtx.beginPath();
+                    targetCtx.arc(bx, by, glowR, 0, Math.PI * 2);
+                    targetCtx.fill();
+
+                    targetCtx.fillStyle = `rgba(255, 195, 175, ${0.85 * beaconIntensity})`;
+                    targetCtx.beginPath();
+                    targetCtx.arc(bx, by, isDistant ? 1.0 : 1.3, 0, Math.PI * 2);
+                    targetCtx.fill();
+                }
+
+                targetCtx.restore();
+            }
+
+            /**
+             * Draws a slender lattice steel transmission tower with cross-arms & disc insulators
+             */
+            function drawTransmissionTower(targetCtx, cx, baseY, towerH, baseHalfW, strokeColor, lineW, coronaAlpha) {
+                targetCtx.save();
+                targetCtx.strokeStyle = strokeColor;
+                targetCtx.lineWidth = lineW;
+                targetCtx.lineCap = 'round';
+                targetCtx.lineJoin = 'round';
+
+                const topY = baseY - towerH;
+                const apexHalfW = baseHalfW * 0.15;
+
+                // Main tapered legs
+                targetCtx.beginPath();
+                targetCtx.moveTo(cx - baseHalfW, baseY);
+                targetCtx.lineTo(cx - apexHalfW, topY);
+                targetCtx.moveTo(cx + baseHalfW, baseY);
+                targetCtx.lineTo(cx + apexHalfW, topY);
+                targetCtx.stroke();
+
+                // Earth shield spire
+                const peakTopY = topY - towerH * 0.085;
+                targetCtx.beginPath();
+                targetCtx.moveTo(cx - apexHalfW, topY);
+                targetCtx.lineTo(cx, peakTopY);
+                targetCtx.lineTo(cx + apexHalfW, topY);
+                targetCtx.stroke();
+
+                // Horizontal girts & X-bracing
+                const bays = 6;
+                for (let b = 0; b < bays; b++) {
+                    const t0 = b / bays;
+                    const t1 = (b + 1) / bays;
+                    const y0 = baseY - t0 * towerH;
+                    const y1 = baseY - t1 * towerH;
+                    const w0 = baseHalfW * (1 - t0) + apexHalfW * t0;
+                    const w1 = baseHalfW * (1 - t1) + apexHalfW * t1;
+
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(cx - w1, y1);
+                    targetCtx.lineTo(cx + w1, y1);
+                    targetCtx.moveTo(cx - w0, y0);
+                    targetCtx.lineTo(cx + w1, y1);
+                    targetCtx.moveTo(cx + w0, y0);
+                    targetCtx.lineTo(cx - w1, y1);
+                    targetCtx.stroke();
+                }
+
+                // Dual cross-arms & ceramic disc insulator strings
+                const arms = [
+                    { frac: 0.72, span: baseHalfW * 1.48 },
+                    { frac: 0.89, span: baseHalfW * 1.12 }
+                ];
+
+                arms.forEach(arm => {
+                    const ay = baseY - towerH * arm.frac;
+                    const bodyW = baseHalfW * (1 - arm.frac) + apexHalfW * arm.frac;
+
+                    targetCtx.strokeStyle = strokeColor;
+                    targetCtx.lineWidth = lineW;
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(cx - arm.span, ay);
+                    targetCtx.lineTo(cx + arm.span, ay);
+                    targetCtx.moveTo(cx - arm.span * 0.68, ay);
+                    targetCtx.lineTo(cx - bodyW, ay - towerH * 0.075);
+                    targetCtx.moveTo(cx + arm.span * 0.68, ay);
+                    targetCtx.lineTo(cx + bodyW, ay - towerH * 0.075);
+                    targetCtx.stroke();
+
+                    const insDrop = Math.max(5.0, towerH * 0.052);
+                    [-1, 1].forEach(side => {
+                        const ix = cx + side * arm.span * 0.93;
+                        const iyEnd = ay + insDrop;
+
+                        targetCtx.strokeStyle = `rgba(125, 211, 252, ${coronaAlpha * 0.92})`;
+                        targetCtx.lineWidth = Math.max(0.85, lineW * 0.85);
+                        targetCtx.beginPath();
+                        targetCtx.moveTo(ix, ay);
+                        targetCtx.lineTo(ix, iyEnd);
+                        targetCtx.stroke();
+
+                        const cGrad = targetCtx.createRadialGradient(ix, iyEnd, 0, ix, iyEnd, 5.8 * lineW);
+                        cGrad.addColorStop(0.0, `rgba(125, 211, 252, ${coronaAlpha})`);
+                        cGrad.addColorStop(0.55, `rgba(56, 189, 248, ${coronaAlpha * 0.35})`);
+                        cGrad.addColorStop(1.0, 'rgba(125, 211, 252, 0)');
+                        targetCtx.fillStyle = cGrad;
+                        targetCtx.beginPath();
+                        targetCtx.arc(ix, iyEnd, 5.8 * lineW, 0, Math.PI * 2);
+                        targetCtx.fill();
+                    });
+                });
+
+                targetCtx.restore();
+            }
+
+            /**
+             * Pre-renders cached offscreen terrain layers:
+             * 1) Distant Blurred Coastal Hills & Headland (blur(4.5px))
+             * 2) Midground Blurred Coastal Bluffs & Wind Farm Ridge (blur(1.8px))
+             */
+            function renderBlurredTerrainLayers() {
+                const pw = Math.max(1, Math.floor(width * dpr));
+                const ph = Math.max(1, Math.floor(height * dpr));
+                const isPortrait = height > width * 1.05;
+                const bayY = height * (isPortrait ? 0.56 : 0.55);
+
+                // --- 1. Distant Blurred Coastal Hills & Headland (blur(4.5px)) ---
+                farRidgeDofCanvas = document.createElement('canvas');
+                farRidgeDofCanvas.width = pw;
+                farRidgeDofCanvas.height = ph;
+                const fctx = farRidgeDofCanvas.getContext('2d');
+                fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (fctx.filter !== undefined) {
+                    fctx.filter = 'blur(4.5px)';
+                }
+
+                // Softly rolling distant coastal mountain range across the bay
+                fctx.fillStyle = '#081426';
+                fctx.beginPath();
+                fctx.moveTo(-30, bayY + 6);
+                fctx.lineTo(-30, bayY - height * 0.16);
+                fctx.quadraticCurveTo(width * 0.16, bayY - height * 0.23, width * 0.34, bayY - height * 0.14);
+                fctx.quadraticCurveTo(width * 0.52, bayY - height * 0.07, width * 0.70, bayY - height * 0.18);
+                fctx.quadraticCurveTo(width * 0.86, bayY - height * 0.24, width + 30, bayY - height * 0.15);
+                fctx.lineTo(width + 30, bayY + 6);
+                fctx.closePath();
+                fctx.fill();
+
+                // Secondary softer headland ridge
+                fctx.fillStyle = '#061020';
+                fctx.beginPath();
+                fctx.moveTo(-30, bayY + 6);
+                fctx.lineTo(-30, bayY - height * 0.10);
+                fctx.quadraticCurveTo(width * 0.24, bayY - height * 0.15, width * 0.48, bayY - height * 0.08);
+                fctx.quadraticCurveTo(width * 0.76, bayY - height * 0.04, width + 30, bayY - height * 0.12);
+                fctx.lineTo(width + 30, bayY + 6);
+                fctx.closePath();
+                fctx.fill();
+
+                // --- 2. Midground Blurred Coastal Bluffs & Wind Farm Ridge (blur(1.8px)) ---
+                midBluffDofCanvas = document.createElement('canvas');
+                midBluffDofCanvas.width = pw;
+                midBluffDofCanvas.height = ph;
+                const mctx = midBluffDofCanvas.getContext('2d');
+                mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (mctx.filter !== undefined) {
+                    mctx.filter = 'blur(1.8px)';
+                }
+
+                // Left-to-center coastal wind ridge overlooking the bay & highway
+                mctx.fillStyle = '#050c18';
+                mctx.beginPath();
+                mctx.moveTo(-24, height * 0.74);
+                mctx.lineTo(-24, bayY - height * 0.06);
+                mctx.quadraticCurveTo(width * 0.18, bayY - height * 0.11, width * 0.38, bayY - height * 0.04);
+                mctx.quadraticCurveTo(width * 0.56, bayY + height * 0.03, width * 0.72, bayY + height * 0.07);
+                mctx.lineTo(width * 0.72, height * 0.74);
+                mctx.closePath();
+                mctx.fill();
+
+                // Soft twilight rim highlight along the coastal bluff crest
+                mctx.strokeStyle = 'rgba(56, 189, 248, 0.09)';
+                mctx.lineWidth = 1.4;
+                mctx.beginPath();
+                mctx.moveTo(-24, bayY - height * 0.06);
+                mctx.quadraticCurveTo(width * 0.18, bayY - height * 0.11, width * 0.38, bayY - height * 0.04);
+                mctx.quadraticCurveTo(width * 0.56, bayY + height * 0.03, width * 0.72, bayY + height * 0.07);
+                mctx.stroke();
+
+                // Distant blurred conifer clusters tucked into the coastal bluff saddle
+                const pineCount = isPortrait ? 14 : 24;
+                for (let i = 0; i < pineCount; i++) {
+                    const r1 = seededRandom(i * 3.7 + 19);
+                    const r2 = seededRandom(i * 5.3 + 41);
+                    const px = width * (0.02 + r1 * 0.56);
+                    const ridgeY = bayY - height * 0.05 + Math.sin(r1 * Math.PI) * (-height * 0.03) + r1 * height * 0.04;
+                    const phine = height * (0.036 + r2 * 0.042);
+                    drawConiferTree(mctx, px, ridgeY + 4, phine, phine * 0.44, '#050c18');
+                }
+            }
+
+            /**
+             * Evaluates the elevation Y of the midground wind farm coastal bluff at horizontal X
+             */
+            function getMidBluffY(x, bayY) {
+                const t = Math.max(0, Math.min(1, x / (width * 0.72)));
+                // Smooth quadratic interpolation matching the bluff contour
+                if (t < 0.53) {
+                    const u = t / 0.53;
+                    const p0 = bayY - height * 0.06;
+                    const p1 = bayY - height * 0.11;
+                    const p2 = bayY - height * 0.04;
+                    return (1 - u) * (1 - u) * p0 + 2 * (1 - u) * u * p1 + u * u * p2;
+                } else {
+                    const u = (t - 0.53) / 0.47;
+                    const p0 = bayY - height * 0.04;
+                    const p1 = bayY + height * 0.03;
+                    const p2 = bayY + height * 0.07;
+                    return (1 - u) * (1 - u) * p0 + 2 * (1 - u) * u * p1 + u * u * p2;
+                }
+            }
+
+            /**
+             * Builds responsive layout metrics, wind turbines, transmission grid,
+             * sweeping coastal highway Bezier spline, cars, study cabin, and bokeh orbs
+             */
+            function buildScene() {
+                const isPortrait = height > width * 1.05;
+                const s = isPortrait ? 0.74 : 1.0;
+                const bayY = height * (isPortrait ? 0.56 : 0.55);
+                const minDim = Math.min(width, height);
+                const areaScale = Math.min(1.35, Math.max(0.65, (width * height) / (1280 * 800)));
+
+                renderBlurredTerrainLayers();
+
+                // Diffused silver-cyan moonlight/aurora horizon glow
+                const glowX = width * 0.44;
+                const glowY = bayY - height * (isPortrait ? 0.21 : 0.23);
+
+                // --- 1. Distant Blurred Wind Turbines along far coastal headland ---
+                farTurbines = [];
+                const farSpecs = isPortrait
+                    ? [
+                        { xf: 0.14, yf: bayY - height * 0.175, h: height * 0.105, rpm: 0.28 },
+                        { xf: 0.26, yf: bayY - height * 0.16, h: height * 0.095, rpm: 0.25 },
+                        { xf: 0.74, yf: bayY - height * 0.165, h: height * 0.10, rpm: 0.27 },
+                        { xf: 0.87, yf: bayY - height * 0.175, h: height * 0.11, rpm: 0.24 }
+                    ]
+                    : [
+                        { xf: 0.10, yf: bayY - height * 0.175, h: height * 0.115, rpm: 0.27 },
+                        { xf: 0.19, yf: bayY - height * 0.185, h: height * 0.125, rpm: 0.24 },
+                        { xf: 0.28, yf: bayY - height * 0.155, h: height * 0.10, rpm: 0.29 },
+                        { xf: 0.71, yf: bayY - height * 0.165, h: height * 0.11, rpm: 0.26 },
+                        { xf: 0.80, yf: bayY - height * 0.185, h: height * 0.125, rpm: 0.23 },
+                        { xf: 0.89, yf: bayY - height * 0.17, h: height * 0.115, rpm: 0.28 }
+                    ];
+
+                farSpecs.forEach((sp, idx) => {
+                    farTurbines.push({
+                        x: width * sp.xf,
+                        baseY: sp.yf + 3,
+                        towerH: sp.h,
+                        bladeR: sp.h * 0.48,
+                        rpm: sp.rpm,
+                        phase: idx * 1.15,
+                        beaconPhase: idx * 0.45,
+                        towerColor: '#071325',
+                        bladeColor: 'rgba(13, 30, 54, 0.92)'
+                    });
+                });
+
+                // --- 2. Midground Coastal Bluff Wind Turbines ---
+                midTurbines = [];
+                const midSpecs = isPortrait
+                    ? [
+                        { xf: 0.11, h: height * 0.175, rpm: 0.34 },
+                        { xf: 0.27, h: height * 0.16, rpm: 0.31 },
+                        { xf: 0.44, h: height * 0.145, rpm: 0.36 }
+                    ]
+                    : [
+                        { xf: 0.08, h: height * 0.195, rpm: 0.33 },
+                        { xf: 0.21, h: height * 0.18, rpm: 0.30 },
+                        { xf: 0.34, h: height * 0.165, rpm: 0.35 },
+                        { xf: 0.48, h: height * 0.145, rpm: 0.32 }
+                    ];
+
+                midSpecs.forEach((sp, idx) => {
+                    const tx = width * sp.xf;
+                    const ty = getMidBluffY(tx, bayY) + 3;
+                    midTurbines.push({
+                        x: tx,
+                        baseY: ty,
+                        towerH: sp.h,
+                        bladeR: sp.h * 0.49,
+                        rpm: sp.rpm,
+                        phase: idx * 1.42 + 0.4,
+                        beaconPhase: idx * 0.35 + 0.2,
+                        towerColor: '#050c18',
+                        bladeColor: '#060f1e'
+                    });
+                });
+
+                // --- 3. Compact Collector Substation & Lattice Transmission Towers ---
+                const subX = width * (isPortrait ? 0.54 : 0.56);
+                const subBaseY = getMidBluffY(subX, bayY) + 2;
+
+                const tower1 = {
+                    cx: width * (isPortrait ? 0.62 : 0.63),
+                    baseY: getMidBluffY(width * (isPortrait ? 0.62 : 0.63), bayY) + 3,
+                    h: height * (isPortrait ? 0.14 : 0.16),
+                    w: 12 * s
+                };
+
+                const tower2 = {
+                    cx: width * (isPortrait ? 0.86 : 0.87),
+                    baseY: bayY + height * 0.055,
+                    h: height * (isPortrait ? 0.125 : 0.145),
+                    w: 11 * s
+                };
+
+                function getTowerAttachmentPoints(t) {
+                    const arms = [
+                        { frac: 0.72, span: t.w * 1.48 },
+                        { frac: 0.89, span: t.w * 1.12 }
+                    ];
+                    const insDrop = Math.max(5.0, t.h * 0.052);
+                    const tips = [];
+                    arms.forEach(arm => {
+                        const ay = t.baseY - t.h * arm.frac;
+                        [-1, 1].forEach(side => {
+                            tips.push({
+                                x: t.cx + side * arm.span * 0.93,
+                                y: ay + insDrop
+                            });
+                        });
+                    });
+                    return {
+                        peak: { x: t.cx, y: t.baseY - t.h * 1.085 },
+                        tips
+                    };
+                }
+
+                const t1Pts = getTowerAttachmentPoints(tower1);
+                const t2Pts = getTowerAttachmentPoints(tower2);
+                const subGantryTopY = subBaseY - 16 * s;
+
+                const conductors = [];
+                t1Pts.tips.forEach((p1, idx) => {
+                    const p2 = t2Pts.tips[idx];
+                    const isIce = idx % 2 === 0;
+
+                    // Collector substation gantry -> Tower 1
+                    const gAnchor = {
+                        x: subX + (idx - 1.5) * 4.5 * s,
+                        y: subGantryTopY + (idx % 2) * 2 * s
+                    };
+                    conductors.push({
+                        p0: gAnchor,
+                        p1: {
+                            x: (gAnchor.x + p1.x) * 0.5,
+                            y: Math.max(gAnchor.y, p1.y) + height * 0.015
+                        },
+                        p2: p1,
+                        phaseOffset: idx * 0.25,
+                        isIce,
+                        speed: 0.036,
+                        direction: 1
+                    });
+
+                    // Main bay crossing: Tower 1 -> Tower 2
+                    const spanW = Math.abs(p2.x - p1.x);
+                    conductors.push({
+                        p0: p1,
+                        p1: {
+                            x: (p1.x + p2.x) * 0.5,
+                            y: (p1.y + p2.y) * 0.5 + spanW * (isPortrait ? 0.095 : 0.075)
+                        },
+                        p2: p2,
+                        phaseOffset: idx * 0.25 + 0.35,
+                        isIce,
+                        speed: 0.028,
+                        direction: 1
+                    });
+
+                    // Tower 2 -> right coastal headland
+                    const pRight = { x: width * 1.04, y: p2.y - height * 0.02 };
+                    conductors.push({
+                        p0: p2,
+                        p1: {
+                            x: (p2.x + pRight.x) * 0.5,
+                            y: (p2.y + pRight.y) * 0.5 + height * 0.016
+                        },
+                        p2: pRight,
+                        phaseOffset: idx * 0.25 + 0.72,
+                        isIce,
+                        speed: 0.036,
+                        direction: 1
+                    });
+                });
+
+                // Ground shield wire
+                conductors.push({
+                    p0: t1Pts.peak,
+                    p1: {
+                        x: (t1Pts.peak.x + t2Pts.peak.x) * 0.5,
+                        y: (t1Pts.peak.y + t2Pts.peak.y) * 0.5 + Math.abs(t2Pts.peak.x - t1Pts.peak.x) * 0.06
+                    },
+                    p2: t2Pts.peak,
+                    isShield: true
+                });
+
+                // --- 4. Winding Coastal / Valley Highway Bezier Spline ---
+                const roadCurve = {
+                    p0: { x: -width * 0.04, y: height * (isPortrait ? 0.84 : 0.85) },
+                    p1: { x: width * 0.30, y: height * (isPortrait ? 0.77 : 0.78) },
+                    p2: { x: width * 0.64, y: height * (isPortrait ? 0.72 : 0.70) },
+                    p3: { x: width * 1.04, y: height * (isPortrait ? 0.66 : 0.64) }
+                };
+
+                // --- 5. Calm Distant Cars Gliding Smoothly in Both Directions ---
+                cars = [];
+                const carCount = isPortrait ? 6 : 9;
+                for (let i = 0; i < carCount; i++) {
+                    const oncoming = i % 2 === 0; // oncoming = moving toward left-foreground (t: 1 -> 0)
+                    const r1 = seededRandom(i * 3.9 + 17);
+                    cars.push({
+                        t: (i / carCount) + r1 * 0.08,
+                        speed: (0.016 + r1 * 0.008) * (oncoming ? -1 : 1),
+                        oncoming,
+                        laneOffset: oncoming ? 1 : -1
+                    });
+                }
+
+                // --- 6. Cozy Hillside Study Cabin on Lower-Right Overlook ---
+                const cabin = {
+                    x: width * (isPortrait ? 0.83 : 0.86),
+                    baseY: height * (isPortrait ? 0.885 : 0.89),
+                    w: 36 * s,
+                    h: 20 * s
+                };
+
+                layout = {
+                    scale: s,
+                    isPortrait,
+                    bayY,
+                    glowX,
+                    glowY,
+                    subX,
+                    subBaseY,
+                    subGantryTopY,
+                    tower1,
+                    tower2,
+                    conductors,
+                    roadCurve,
+                    cabin
+                };
+
+                // Sparse twinkling stars in deep midnight-abyss sky
+                stars = [];
+                const starCount = isPortrait ? 28 : 44;
+                for (let i = 0; i < starCount; i++) {
+                    const r1 = seededRandom(i * 3.1 + 11);
+                    const r2 = seededRandom(i * 5.7 + 23);
+                    const r3 = seededRandom(i * 7.9 + 37);
+                    stars.push({
+                        x: r1 * width,
+                        y: r2 * (bayY * 0.56),
+                        radius: 0.55 + r3 * 0.85,
+                        baseAlpha: 0.12 + r3 * 0.24,
+                        freq: 0.24 + r1 * 0.36,
+                        phase: r2 * Math.PI * 2
+                    });
+                }
+
+                // Foreground hillside pines & gently swaying coastal grasses
+                foregroundFlora = [];
+                const grassCount = isPortrait ? 40 : 68;
+                for (let i = 0; i < grassCount; i++) {
+                    const r1 = seededRandom(i * 2.9 + 13);
+                    const r2 = seededRandom(i * 4.3 + 29);
+                    const r3 = seededRandom(i * 6.1 + 43);
+                    const rx = width * (r1 * 1.04 - 0.02);
+                    foregroundFlora.push({
+                        x: rx,
+                        y: height + 4,
+                        h: height * (0.042 + r3 * 0.075),
+                        lean: (r2 - 0.5) * 14 * s,
+                        freq: 0.42 + r2 * 0.34,
+                        phase: r3 * Math.PI * 2,
+                        lineW: (1.1 + r1 * 1.2) * s
+                    });
+                }
+
+                // Three depth planes of floating sapphire, ice-blue & soft amber out-of-focus bokeh orbs
+                bokehOrbs = [];
+
+                // Far plane: large, soft out-of-focus sapphire & cyan aperture discs
+                const farCount = Math.round(13 * areaScale);
+                for (let i = 0; i < farCount; i++) {
+                    const r = seededRandom(i * 3.7 + 17);
+                    const sprite = r > 0.62 ? 'iceBokeh' : (r > 0.30 ? 'cyanBokeh' : 'sapphireBokeh');
+                    bokehOrbs.push({
+                        plane: 'far',
+                        sprite,
+                        x: seededRandom(i * 2.3 + 13) * width,
+                        y: seededRandom(i * 4.9 + 31) * height * 0.86,
+                        size: minDim * (0.056 + r * 0.062),
+                        vx: 1.0 + r * 1.4,
+                        vy: -0.95 - r * 1.35,
+                        ampX: 12 + r * 14,
+                        freq: 0.15 + r * 0.14,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: 0.052 + r * 0.048,
+                        isMote: false
+                    });
+                }
+
+                // Mid plane: medium ice-blue, sapphire & subtle warm amber bokeh + motes
+                const midCount = Math.round(18 * areaScale);
+                for (let i = 0; i < midCount; i++) {
+                    const r = seededRandom(i * 4.1 + 71);
+                    const isDisc = i % 3 === 0;
+                    let sprite = r > 0.5 ? 'iceMote' : 'cyanMote';
+                    if (isDisc) {
+                        sprite = r > 0.72 ? 'amberBokeh' : (r > 0.36 ? 'iceBokeh' : 'sapphireBokeh');
+                    }
+                    bokehOrbs.push({
+                        plane: 'mid',
+                        sprite,
+                        x: seededRandom(i * 3.3 + 79) * width,
+                        y: seededRandom(i * 5.9 + 83) * height * 0.92,
+                        size: isDisc ? minDim * (0.04 + r * 0.044) : (4.2 + r * 4.8),
+                        vx: (r - 0.5) * 2.0 + 0.85,
+                        vy: -1.15 - r * 1.5,
+                        ampX: 11 + r * 12,
+                        freq: 0.18 + r * 0.16,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: isDisc ? (0.048 + r * 0.042) : (0.19 + r * 0.19),
+                        isMote: !isDisc
+                    });
+                }
+
+                // Near plane: drifting dust motes & large foreground bokeh
+                const nearCount = Math.round(22 * areaScale);
+                for (let i = 0; i < nearCount; i++) {
+                    const r = seededRandom(i * 4.7 + 41);
+                    const isLargeBokeh = i % 5 === 0;
+                    let sprite = 'iceMote';
+                    if (isLargeBokeh) {
+                        sprite = r > 0.68 ? 'amberBokeh' : (r > 0.34 ? 'iceBokeh' : 'sapphireBokeh');
+                    } else if (r > 0.86) {
+                        sprite = 'amberMote';
+                    } else if (r > 0.44) {
+                        sprite = 'cyanMote';
+                    }
+
+                    bokehOrbs.push({
+                        plane: 'near',
+                        sprite,
+                        x: seededRandom(i * 5.3 + 47) * width,
+                        y: seededRandom(i * 6.7 + 59) * height * 0.95,
+                        size: isLargeBokeh ? minDim * (0.064 + r * 0.058) : (4.8 + r * 5.4),
+                        vx: (r - 0.5) * 2.4 + 1.0,
+                        vy: -1.3 - r * 1.7,
+                        ampX: 13 + r * 14,
+                        freq: 0.21 + r * 0.18,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: isLargeBokeh ? (0.042 + r * 0.038) : (0.21 + r * 0.21),
+                        isMote: !isLargeBokeh
+                    });
+                }
+            }
+
+            function updateCanvasSize(newW, newH) {
+                width = Math.max(1, Math.floor(newW));
+                height = Math.max(1, Math.floor(newH));
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                buildScene();
+            }
+
+            /**
+             * 1. Nocturnal Sky & Diffused Silver-Cyan Moonlight / Aurora Horizon Glow
+             */
+            function drawSkyAndHorizonGlory(time) {
+                const bayY = layout ? layout.bayY : height * 0.55;
+                const glowX = layout ? layout.glowX : width * 0.44;
+                const glowY = layout ? layout.glowY : bayY - height * 0.23;
+
+                // Midnight-abyss (#040811) -> sapphire-navy (#091324) -> twilight cerulean (#10233d) -> slate-cyan (#183656)
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, bayY);
+                skyGrad.addColorStop(0.0, '#040811');
+                skyGrad.addColorStop(0.50, '#091324');
+                skyGrad.addColorStop(0.84, '#10233d');
+                skyGrad.addColorStop(1.0, '#183656');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, width, bayY + 4);
+
+                // Sparse twinkling stars
+                for (let i = 0; i < stars.length; i++) {
+                    const st = stars[i];
+                    const twinkle = 0.52 + 0.48 * Math.sin(time * st.freq + st.phase);
+                    ctx.fillStyle = `rgba(186, 230, 253, ${st.baseAlpha * twinkle})`;
+                    ctx.beginPath();
+                    ctx.arc(st.x, st.y, st.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Diffused silver-cyan moonlight / aurora horizon halo
+                const driftX = Math.sin(time * 0.085) * 26;
+                const breath = 0.92 + 0.08 * Math.sin(time * 0.20);
+                const haloR = Math.max(width, height) * 0.48;
+
+                const auroraGrad = ctx.createRadialGradient(
+                    glowX + driftX,
+                    glowY,
+                    0,
+                    glowX + driftX,
+                    glowY,
+                    haloR
+                );
+                auroraGrad.addColorStop(0.0, `rgba(125, 211, 252, ${0.14 * breath})`);
+                auroraGrad.addColorStop(0.24, `rgba(56, 189, 248, ${0.09 * breath})`);
+                auroraGrad.addColorStop(0.55, `rgba(24, 54, 86, ${0.06 * breath})`);
+                auroraGrad.addColorStop(1.0, 'rgba(4, 8, 17, 0)');
+                ctx.fillStyle = auroraGrad;
+                ctx.fillRect(0, 0, width, bayY + 4);
+            }
+
+            /**
+             * 2. Distant Blurred Coastal Hills, Rotating Wind Turbines & Calm Bay Reflections
+             */
+            function drawDistantHillsWindAndBay(time) {
+                if (!layout) return;
+                const { bayY, glowX, roadCurve } = layout;
+
+                // Cached optically blurred distant coastal hills (blur(4.5px))
+                if (farRidgeDofCanvas) {
+                    ctx.drawImage(farRidgeDofCanvas, 0, 0, width, height);
+                }
+
+                // Distant rotating wind turbines with slow blinking aviation beacons
+                ctx.save();
+                if (ctx.filter !== undefined) {
+                    ctx.filter = 'blur(1.4px)';
+                }
+                for (let i = 0; i < farTurbines.length; i++) {
+                    drawWindTurbine(ctx, farTurbines[i], time, true);
+                }
+                ctx.restore();
+
+                // Faint drifting valley/coastal mist ribbon across the bay shoreline
+                const mistShift = Math.sin(time * 0.075) * 38;
+                const bayMist = ctx.createLinearGradient(0, bayY - height * 0.08, 0, bayY + height * 0.02);
+                bayMist.addColorStop(0.0, 'rgba(125, 211, 252, 0)');
+                bayMist.addColorStop(0.55, 'rgba(125, 211, 252, 0.045)');
+                bayMist.addColorStop(1.0, 'rgba(24, 54, 86, 0.11)');
+                ctx.fillStyle = bayMist;
+                ctx.fillRect(mistShift - 45, bayY - height * 0.08, width + 90, height * 0.10);
+
+                // Deep coastal navy bay water (#060e1c -> #040811)
+                const bayH = height * 0.25;
+                const waterGrad = ctx.createLinearGradient(0, bayY, 0, bayY + bayH);
+                waterGrad.addColorStop(0.0, '#0b1b30');
+                waterGrad.addColorStop(0.45, '#060e1c');
+                waterGrad.addColorStop(1.0, '#040811');
+                ctx.fillStyle = waterGrad;
+                ctx.fillRect(0, bayY, width, bayH);
+
+                // Horizon silver-cyan shimmer & distant turbine beacon reflections on bay water
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(0, bayY, width, bayH);
+                ctx.clip();
+
+                const driftX = Math.sin(time * 0.085) * 26;
+                const waterGlow = ctx.createRadialGradient(
+                    glowX + driftX,
+                    bayY + bayH * 0.08,
+                    0,
+                    glowX + driftX,
+                    bayY + bayH * 0.25,
+                    width * 0.34
+                );
+                waterGlow.addColorStop(0.0, 'rgba(125, 211, 252, 0.12)');
+                waterGlow.addColorStop(0.55, 'rgba(56, 189, 248, 0.045)');
+                waterGlow.addColorStop(1.0, 'rgba(6, 14, 28, 0)');
+                ctx.fillStyle = waterGlow;
+                ctx.fillRect(0, bayY, width, bayH);
+
+                // Gentle horizontal water ripples reflecting horizon light & car headlights
+                ctx.lineCap = 'round';
+                const rippleCount = 22;
+                for (let i = 0; i < rippleCount; i++) {
+                    const frac = (i + 0.5) / rippleCount;
+                    const ry = bayY + 3 + frac * (bayH * 0.85);
+                    const sway = Math.sin(time * 0.42 + i * 1.3) * (6 + frac * 11);
+                    const rw = 24 + (1 - frac) * (width * 0.22);
+                    const alpha = (1 - frac * 0.72) * 0.11;
+
+                    ctx.strokeStyle = `rgba(125, 211, 252, ${alpha})`;
+                    ctx.lineWidth = 0.85 + frac * 0.45;
+                    ctx.beginPath();
+                    ctx.moveTo(glowX + driftX - rw * 0.5 + sway, ry);
+                    ctx.lineTo(glowX + driftX + rw * 0.5 + sway, ry);
+                    ctx.stroke();
+                }
+
+                // Faint reflection of distant turbine aviation beacons on bay surface
+                for (let i = 0; i < farTurbines.length; i++) {
+                    const ft = farTurbines[i];
+                    const beaconWave = Math.sin(time * 1.45 + ft.beaconPhase);
+                    const bInt = Math.pow(Math.max(0, beaconWave), 4);
+                    if (bInt > 0.05) {
+                        const reflY = bayY + (bayY - (ft.baseY - ft.towerH)) * 0.42;
+                        const sway = Math.sin(time * 0.6 + i) * 3;
+                        ctx.strokeStyle = `rgba(217, 107, 107, ${0.18 * bInt})`;
+                        ctx.lineWidth = 1.1;
+                        ctx.beginPath();
+                        ctx.moveTo(ft.x - 4 + sway, reflY);
+                        ctx.lineTo(ft.x + 4 + sway, reflY);
+                        ctx.stroke();
+                    }
+                }
+
+                // Faint warm-amber car headlight glints reflected on adjacent bay water
+                for (let i = 0; i < cars.length; i++) {
+                    const c = cars[i];
+                    if (c.t > 0.45 && c.t < 0.98) {
+                        const pt = evalCubicBezier(roadCurve.p0, roadCurve.p1, roadCurve.p2, roadCurve.p3, c.t);
+                        const reflY = bayY + Math.max(4, (pt.y - bayY) * 0.36);
+                        if (reflY < bayY + bayH) {
+                            const sway = Math.sin(time * 0.7 + i * 2) * 3.5;
+                            ctx.strokeStyle = c.oncoming
+                                ? 'rgba(229, 169, 92, 0.14)'
+                                : 'rgba(217, 107, 107, 0.11)';
+                            ctx.lineWidth = 1.2;
+                            ctx.beginPath();
+                            ctx.moveTo(pt.x - 6 + sway, reflY);
+                            ctx.lineTo(pt.x + 6 + sway, reflY);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * 3. Midground Wind Farm, Collector Substation & High-Voltage Transmission Lines
+             */
+            function drawMidgroundWindFarmAndGrid(time) {
+                if (!layout) return;
+                const { scale, subX, subBaseY, subGantryTopY, tower1, tower2, conductors } = layout;
+
+                // Cached midground coastal bluff silhouette (blur(1.8px))
+                if (midBluffDofCanvas) {
+                    ctx.drawImage(midBluffDofCanvas, 0, 0, width, height);
+                }
+
+                // Smoothly rotating 3-blade aerodynamic wind turbines along the coastal bluff
+                for (let i = 0; i < midTurbines.length; i++) {
+                    drawWindTurbine(ctx, midTurbines[i], time, false);
+                }
+
+                // Compact Wind Farm Collector Substation on the eastern slope
+                ctx.save();
+                ctx.strokeStyle = 'rgba(125, 211, 252, 0.24)';
+                ctx.lineWidth = 0.95 * scale;
+
+                const gLeft = subX - 11 * scale;
+                const gRight = subX + 11 * scale;
+                [gLeft, gRight].forEach(gx => {
+                    const spread = 4.5 * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(gx - spread, subBaseY);
+                    ctx.lineTo(gx, subGantryTopY);
+                    ctx.lineTo(gx + spread, subBaseY);
+                    ctx.stroke();
+                });
+
+                // Collector overhead busbar
+                ctx.beginPath();
+                ctx.moveTo(gLeft - 3 * scale, subGantryTopY);
+                ctx.lineTo(gRight + 3 * scale, subGantryTopY);
+                ctx.stroke();
+
+                // Step-up collector transformer tank & telemetry indicator
+                const txW = 12 * scale;
+                const txH = 9 * scale;
+                ctx.fillStyle = '#050a14';
+                ctx.fillRect(subX - txW * 0.5, subBaseY - txH, txW, txH);
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+                ctx.strokeRect(subX - txW * 0.5, subBaseY - txH, txW, txH);
+
+                const indPulse = 0.5 + 0.5 * Math.sin(time * 0.85);
+                ctx.fillStyle = `rgba(56, 189, 248, ${0.42 + 0.35 * indPulse})`;
+                ctx.fillRect(subX - 1.1 * scale, subBaseY - txH * 0.55, 2.2 * scale, 1.6 * scale);
+                ctx.restore();
+
+                // Slender high-voltage lattice transmission towers
+                const coronaPulse = 0.32 + 0.14 * Math.sin(time * 0.80);
+                drawTransmissionTower(
+                    ctx,
+                    tower1.cx,
+                    tower1.baseY,
+                    tower1.h,
+                    tower1.w,
+                    'rgba(125, 211, 252, 0.25)',
+                    1.0 * scale,
+                    coronaPulse
+                );
+                drawTransmissionTower(
+                    ctx,
+                    tower2.cx,
+                    tower2.baseY,
+                    tower2.h,
+                    tower2.w,
+                    'rgba(125, 211, 252, 0.22)',
+                    0.95 * scale,
+                    coronaPulse * 0.92
+                );
+
+                // Catenary power lines with slow, low-glare ice-cyan energy pulses
+                ctx.save();
+                ctx.lineCap = 'round';
+                conductors.forEach(line => {
+                    const { p0, p1, p2, phaseOffset, isIce, speed, direction, isShield } = line;
+
+                    if (isShield) {
+                        ctx.strokeStyle = 'rgba(125, 211, 252, 0.13)';
+                        ctx.lineWidth = 0.7 * scale;
+                        ctx.beginPath();
+                        ctx.moveTo(p0.x, p0.y);
+                        ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y);
+                        ctx.stroke();
+                        return;
+                    }
+
+                    ctx.strokeStyle = 'rgba(56, 189, 248, 0.20)';
+                    ctx.lineWidth = 0.8 * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(p0.x, p0.y);
+                    ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y);
+                    ctx.stroke();
+
+                    for (let p = 0; p < 2; p++) {
+                        let rawT = ((time * speed + phaseOffset + p * 0.5) % 1 + 1) % 1;
+                        if (direction < 0) rawT = 1 - rawT;
+
+                        const invT = 1 - rawT;
+                        const px = invT * invT * p0.x + 2 * invT * rawT * p1.x + rawT * rawT * p2.x;
+                        const py = invT * invT * p0.y + 2 * invT * rawT * p1.y + rawT * rawT * p2.y;
+
+                        const edgeFade = Math.sin(rawT * Math.PI);
+                        const alpha = 0.25 * Math.pow(edgeFade, 0.85);
+                        const r = 7.6 * scale;
+
+                        const pulseGrad = ctx.createRadialGradient(px, py, 0, px, py, r);
+                        if (isIce) {
+                            pulseGrad.addColorStop(0.0, `rgba(125, 211, 252, ${alpha})`);
+                            pulseGrad.addColorStop(0.45, `rgba(56, 189, 248, ${alpha * 0.34})`);
+                            pulseGrad.addColorStop(1.0, 'rgba(125, 211, 252, 0)');
+                        } else {
+                            pulseGrad.addColorStop(0.0, `rgba(56, 189, 248, ${alpha})`);
+                            pulseGrad.addColorStop(0.45, `rgba(96, 165, 250, ${alpha * 0.36})`);
+                            pulseGrad.addColorStop(1.0, 'rgba(56, 189, 248, 0)');
+                        }
+
+                        ctx.fillStyle = pulseGrad;
+                        ctx.beginPath();
+                        ctx.arc(px, py, r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+                ctx.restore();
+            }
+
+            /**
+             * 4. Winding Coastal / Valley Highway & Gliding Cars with Headlight Cones & Taillight Ribbons
+             */
+            function drawCoastalHighwayAndCars(dt) {
+                if (!layout) return;
+                const { scale, roadCurve } = layout;
+                const { p0, p1, p2, p3 } = roadCurve;
+
+                // Coastal embankment terrain supporting the winding highway
+                ctx.save();
+                ctx.fillStyle = '#050a14';
+                ctx.beginPath();
+                ctx.moveTo(-24, height + 10);
+                ctx.lineTo(-24, p0.y - 16 * scale);
+                ctx.bezierCurveTo(
+                    p1.x, p1.y - 12 * scale,
+                    p2.x, p2.y - 9 * scale,
+                    p3.x, p3.y - 7 * scale
+                );
+                ctx.lineTo(width + 24, height + 10);
+                ctx.closePath();
+                ctx.fill();
+
+                // Sample tapered road ribbon along the Bezier curve for natural perspective narrowing
+                const steps = 64;
+                const topEdge = [];
+                const botEdge = [];
+                const centerPts = [];
+
+                for (let i = 0; i <= steps; i++) {
+                    const t = i / steps;
+                    const pt = evalCubicBezier(p0, p1, p2, p3, t);
+                    const len = Math.hypot(pt.dx, pt.dy) || 1;
+                    const nx = -pt.dy / len;
+                    const ny = pt.dx / len;
+                    // Road widens gently from distant right (t=1) toward foreground left (t=0)
+                    const halfRoadW = (13.5 * (1 - t) + 4.2 * t) * scale;
+
+                    centerPts.push({ x: pt.x, y: pt.y, nx, ny, halfRoadW, angle: Math.atan2(pt.dy, pt.dx) });
+                    topEdge.push({ x: pt.x + nx * halfRoadW, y: pt.y + ny * halfRoadW });
+                    botEdge.push({ x: pt.x - nx * halfRoadW, y: pt.y - ny * halfRoadW });
+                }
+
+                // Dark damp asphalt road surface
+                const roadGrad = ctx.createLinearGradient(0, p3.y, 0, p0.y + 16 * scale);
+                roadGrad.addColorStop(0.0, '#070e1b');
+                roadGrad.addColorStop(0.5, '#091324');
+                roadGrad.addColorStop(1.0, '#060c18');
+
+                ctx.fillStyle = roadGrad;
+                ctx.beginPath();
+                ctx.moveTo(topEdge[0].x, topEdge[0].y);
+                for (let i = 1; i <= steps; i++) {
+                    ctx.lineTo(topEdge[i].x, topEdge[i].y);
+                }
+                for (let i = steps; i >= 0; i--) {
+                    ctx.lineTo(botEdge[i].x, botEdge[i].y);
+                }
+                ctx.closePath();
+                ctx.fill();
+
+                // Subtle slate-blue coastal guardrail & edge lines
+                ctx.strokeStyle = 'rgba(125, 211, 252, 0.14)';
+                ctx.lineWidth = 0.9 * scale;
+                ctx.beginPath();
+                ctx.moveTo(topEdge[0].x, topEdge[0].y);
+                for (let i = 1; i <= steps; i++) {
+                    ctx.lineTo(topEdge[i].x, topEdge[i].y);
+                }
+                ctx.stroke();
+
+                ctx.strokeStyle = 'rgba(96, 165, 250, 0.10)';
+                ctx.beginPath();
+                ctx.moveTo(botEdge[0].x, botEdge[0].y);
+                for (let i = 1; i <= steps; i++) {
+                    ctx.lineTo(botEdge[i].x, botEdge[i].y);
+                }
+                ctx.stroke();
+
+                // Faint dashed centerline
+                ctx.strokeStyle = 'rgba(125, 211, 252, 0.11)';
+                ctx.lineWidth = 0.75 * scale;
+                ctx.setLineDash([7 * scale, 11 * scale]);
+                ctx.beginPath();
+                ctx.moveTo(centerPts[0].x, centerPts[0].y);
+                for (let i = 1; i <= steps; i++) {
+                    ctx.lineTo(centerPts[i].x, centerPts[i].y);
+                }
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Subtle slate-blue guardrail reflector posts along the shoreline shoulder
+                for (let i = 3; i < steps; i += 5) {
+                    const t = i / steps;
+                    const pScale = 1 - t * 0.58;
+                    const rx = topEdge[i].x;
+                    const ry = topEdge[i].y - 1.5 * scale * pScale;
+                    ctx.fillStyle = `rgba(125, 211, 252, ${0.24 * pScale})`;
+                    ctx.fillRect(rx - 0.7 * scale, ry - 0.7 * scale, 1.4 * scale * pScale, 1.4 * scale * pScale);
+                }
+
+                // --- Update & Render Gliding Cars ---
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+
+                for (let i = 0; i < cars.length; i++) {
+                    const car = cars[i];
+                    car.t += car.speed * dt;
+                    if (car.t < -0.06) car.t = 1.06;
+                    else if (car.t > 1.06) car.t = -0.06;
+
+                    const clampedT = Math.max(0, Math.min(1, car.t));
+                    const pt = evalCubicBezier(p0, p1, p2, p3, clampedT);
+                    const len = Math.hypot(pt.dx, pt.dy) || 1;
+                    const nx = -pt.dy / len;
+                    const ny = pt.dx / len;
+                    const roadAngle = Math.atan2(pt.dy, pt.dx);
+
+                    // Perspective scale shrinks smoothly toward the distant right coastline (t -> 1)
+                    const pScale = (1.0 - clampedT * 0.62) * scale;
+                    const laneShift = car.laneOffset * (4.2 * pScale);
+                    const cx = pt.x + nx * laneShift;
+                    const cy = pt.y + ny * laneShift;
+
+                    // Travel angle (oncoming moves toward p0 = roadAngle + PI)
+                    const dirAngle = car.oncoming ? roadAngle + Math.PI : roadAngle;
+
+                    // 1) Smooth light trail ribbon behind the car along the road curve
+                    const trailSteps = 10;
+                    const trailSpanT = car.oncoming ? 0.055 : -0.055;
+                    ctx.lineCap = 'round';
+                    for (let sIdx = 0; sIdx < trailSteps; sIdx++) {
+                        const f0 = sIdx / trailSteps;
+                        const f1 = (sIdx + 1) / trailSteps;
+                        const tA = Math.max(0, Math.min(1, clampedT + trailSpanT * f0));
+                        const tB = Math.max(0, Math.min(1, clampedT + trailSpanT * f1));
+                        const ptA = evalCubicBezier(p0, p1, p2, p3, tA);
+                        const ptB = evalCubicBezier(p0, p1, p2, p3, tB);
+                        const lenA = Math.hypot(ptA.dx, ptA.dy) || 1;
+                        const lenB = Math.hypot(ptB.dx, ptB.dy) || 1;
+
+                        const ax = ptA.x + (-ptA.dy / lenA) * laneShift;
+                        const ay = ptA.y + (ptA.dx / lenA) * laneShift;
+                        const bx = ptB.x + (-ptB.dy / lenB) * laneShift;
+                        const by = ptB.y + (ptB.dx / lenB) * laneShift;
+
+                        const fade = (1 - f0) * 0.16 * pScale;
+                        ctx.strokeStyle = car.oncoming
+                            ? `rgba(229, 169, 92, ${fade})`
+                            : `rgba(217, 107, 107, ${fade * 1.15})`;
+                        ctx.lineWidth = Math.max(0.8, 2.6 * pScale * (1 - f0 * 0.5));
+                        ctx.beginPath();
+                        ctx.moveTo(ax, ay);
+                        ctx.lineTo(bx, by);
+                        ctx.stroke();
+                    }
+
+                    // 2) Headlight cone (oncoming) or taillight glow (departing)
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.rotate(dirAngle);
+
+                    if (car.oncoming) {
+                        // Soft muted warm-amber (#e5a95c) headlight beam cone onto damp asphalt
+                        const beamLen = 58 * pScale;
+                        const beamHalfW = 14 * pScale;
+                        const coneGrad = ctx.createLinearGradient(4 * pScale, 0, beamLen, 0);
+                        coneGrad.addColorStop(0.0, 'rgba(229, 169, 92, 0.28)');
+                        coneGrad.addColorStop(0.45, 'rgba(229, 169, 92, 0.10)');
+                        coneGrad.addColorStop(1.0, 'rgba(229, 169, 92, 0)');
+
+                        ctx.fillStyle = coneGrad;
+                        ctx.beginPath();
+                        ctx.moveTo(4 * pScale, -2.2 * pScale);
+                        ctx.lineTo(beamLen, -beamHalfW);
+                        ctx.lineTo(beamLen, beamHalfW);
+                        ctx.lineTo(4 * pScale, 2.2 * pScale);
+                        ctx.closePath();
+                        ctx.fill();
+
+                        // Dual warm-amber headlight points
+                        [-1.8 * pScale, 1.8 * pScale].forEach(ly => {
+                            const hGlow = ctx.createRadialGradient(4.5 * pScale, ly, 0, 4.5 * pScale, ly, 5.5 * pScale);
+                            hGlow.addColorStop(0.0, 'rgba(255, 224, 178, 0.85)');
+                            hGlow.addColorStop(0.45, 'rgba(229, 169, 92, 0.30)');
+                            hGlow.addColorStop(1.0, 'rgba(229, 169, 92, 0)');
+                            ctx.fillStyle = hGlow;
+                            ctx.beginPath();
+                            ctx.arc(4.5 * pScale, ly, 5.5 * pScale, 0, Math.PI * 2);
+                            ctx.fill();
+                        });
+                    } else {
+                        // Soft muted crimson-amber (#d96b6b) taillight halo & dual tail lamps
+                        const tGlow = ctx.createRadialGradient(-4.5 * pScale, 0, 0, -4.5 * pScale, 0, 12 * pScale);
+                        tGlow.addColorStop(0.0, 'rgba(217, 107, 107, 0.36)');
+                        tGlow.addColorStop(0.55, 'rgba(217, 107, 107, 0.11)');
+                        tGlow.addColorStop(1.0, 'rgba(217, 107, 107, 0)');
+                        ctx.fillStyle = tGlow;
+                        ctx.beginPath();
+                        ctx.arc(-4.5 * pScale, 0, 12 * pScale, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        [-1.7 * pScale, 1.7 * pScale].forEach(ly => {
+                            ctx.fillStyle = 'rgba(244, 143, 143, 0.85)';
+                            ctx.beginPath();
+                            ctx.arc(-4.5 * pScale, ly, Math.max(0.7, 1.15 * pScale), 0, Math.PI * 2);
+                            ctx.fill();
+                        });
+                    }
+
+                    ctx.restore();
+
+                    // 3) Minimalist dark car silhouette body
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.translate(cx, cy);
+                    ctx.rotate(dirAngle);
+                    const carL = 10.5 * pScale;
+                    const carW = 4.6 * pScale;
+                    ctx.fillStyle = '#040811';
+                    ctx.beginPath();
+                    ctx.roundRect
+                        ? ctx.roundRect(-carL * 0.5, -carW * 0.5, carL, carW, 1.4 * pScale)
+                        : ctx.rect(-carL * 0.5, -carW * 0.5, carL, carW);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                ctx.restore();
+                ctx.restore();
+            }
+
+            /**
+             * 5. Crisp Foreground Hillside Silhouette, Cozy Study Cabin & Swaying Flora
+             */
+            function drawForegroundHillsideAndStudyCabin(time) {
+                if (!layout) return;
+                const { scale, cabin } = layout;
+
+                ctx.save();
+                ctx.fillStyle = '#040811';
+                ctx.strokeStyle = '#040811';
+                ctx.lineCap = 'round';
+
+                // Framing dark midnight foreground hillside along the lower viewport edge
+                ctx.beginPath();
+                ctx.moveTo(-16, height + 8);
+                ctx.lineTo(-16, height * 0.90);
+                ctx.quadraticCurveTo(width * 0.14, height * 0.88, width * 0.30, height * 0.93);
+                ctx.quadraticCurveTo(width * 0.54, height * 0.96, width * 0.72, height * 0.90);
+                ctx.quadraticCurveTo(width * 0.86, height * 0.865, width + 16, height * 0.875);
+                ctx.lineTo(width + 16, height + 8);
+                ctx.closePath();
+                ctx.fill();
+
+                // Framing foreground pine silhouettes on the far left and right edges
+                drawConiferTree(ctx, width * 0.035, height * 0.93, height * 0.19, height * 0.082, '#040811');
+                drawConiferTree(ctx, width * 0.085, height * 0.95, height * 0.13, height * 0.058, '#040811');
+                drawConiferTree(ctx, width * 0.955, height * 0.91, height * 0.20, height * 0.085, '#040811');
+
+                // Cozy hillside observation / study cabin overlooking the wind farm & coastal highway
+                const cx = cabin.x;
+                const cy = cabin.baseY;
+                const cw = cabin.w;
+                const ch = cabin.h;
+                const roofH = ch * 0.62;
+
+                ctx.fillStyle = '#040811';
+                ctx.fillRect(cx - cw * 0.5, cy - ch, cw, ch);
+
+                // Pitched roof & chimney
+                ctx.beginPath();
+                ctx.moveTo(cx - cw * 0.60, cy - ch);
+                ctx.lineTo(cx, cy - ch - roofH);
+                ctx.lineTo(cx + cw * 0.60, cy - ch);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillRect(cx + cw * 0.20, cy - ch - roofH * 0.85, cw * 0.10, roofH * 0.65);
+
+                // Single muted warm tungsten-amber (#e5a95c) study window glow
+                const winPulse = 0.94 + 0.06 * Math.sin(time * 0.55);
+                const winX = cx - cw * 0.10;
+                const winY = cy - ch * 0.52;
+                const winW = 7.5 * scale;
+                const winH = 6.2 * scale;
+
+                const haloR = 30 * scale;
+                const halo = ctx.createRadialGradient(winX, winY, 0, winX, winY, haloR);
+                halo.addColorStop(0.0, `rgba(229, 169, 92, ${0.38 * winPulse})`);
+                halo.addColorStop(0.45, `rgba(229, 169, 92, ${0.12 * winPulse})`);
+                halo.addColorStop(1.0, 'rgba(229, 169, 92, 0)');
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(winX, winY, haloR, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = `rgba(229, 169, 92, ${0.78 * winPulse})`;
+                ctx.fillRect(winX - winW * 0.5, winY - winH * 0.5, winW, winH);
+
+                // Window mullion bars
+                ctx.strokeStyle = '#040811';
+                ctx.lineWidth = 0.85 * scale;
+                ctx.beginPath();
+                ctx.moveTo(winX, winY - winH * 0.5);
+                ctx.lineTo(winX, winY + winH * 0.5);
+                ctx.moveTo(winX - winW * 0.5, winY);
+                ctx.lineTo(winX + winW * 0.5, winY);
+                ctx.stroke();
+
+                // Gently swaying hillside grass blades along the bottom frame
+                ctx.strokeStyle = '#040811';
+                for (let i = 0; i < foregroundFlora.length; i++) {
+                    const b = foregroundFlora[i];
+                    const sway = Math.sin(time * b.freq + b.phase) * (6.2 * scale) + b.lean;
+                    const tipX = b.x + sway;
+                    const tipY = b.y - b.h;
+                    const ctrlX = b.x + sway * 0.35;
+                    const ctrlY = b.y - b.h * 0.55;
+
+                    ctx.lineWidth = b.lineW;
+                    ctx.beginPath();
+                    ctx.moveTo(b.x, b.y);
+                    ctx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * 6. Multi-Plane Floating Sapphire, Ice-Blue & Soft Amber Bokeh Orbs
+             */
+            function drawBokehPlane(planeName, time, dt) {
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+
+                for (let i = 0; i < bokehOrbs.length; i++) {
+                    const m = bokehOrbs[i];
+                    if (m.plane !== planeName) continue;
+
+                    m.x += m.vx * dt;
+                    m.y += m.vy * dt;
+
+                    const pad = m.size;
+                    if (m.y < -pad) {
+                        m.y = height + pad;
+                        m.x = (m.x + width * 0.31) % width;
+                    }
+                    if (m.x > width + pad) m.x = -pad;
+                    else if (m.x < -pad) m.x = width + pad;
+
+                    const swayX = Math.sin(time * m.freq + m.phase) * m.ampX;
+                    const swayY = m.isMote ? Math.cos(time * (m.freq * 0.82) + m.phase) * (m.ampX * 0.42) : 0;
+                    const wave = 0.5 + 0.5 * Math.sin(time * (m.freq * 1.2) + m.phase);
+                    const alpha = m.maxAlpha * (m.isMote ? (0.35 + 0.65 * wave) : (0.52 + 0.48 * wave));
+
+                    const sprite = bokehSprites[m.sprite];
+                    if (sprite && alpha > 0.003) {
+                        ctx.globalAlpha = alpha;
+                        ctx.drawImage(
+                            sprite,
+                            m.x + swayX - m.size * 0.5,
+                            m.y + swayY - m.size * 0.5,
+                            m.size,
+                            m.size
+                        );
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * 7. Subtle Organic Film/Paper Grain Overlay (< 0.025 opacity) & Eye-Comfort Vignette
+             */
+            function drawGrainAndVignette() {
+                if (grainPattern) {
+                    ctx.save();
+                    ctx.fillStyle = grainPattern;
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.restore();
+                }
+
+                const maxDim = Math.max(width, height);
+                const vig = ctx.createRadialGradient(
+                    width * 0.5,
+                    height * 0.5,
+                    maxDim * 0.28,
+                    width * 0.5,
+                    height * 0.5,
+                    maxDim * 0.78
+                );
+                vig.addColorStop(0.0, 'rgba(4, 8, 17, 0)');
+                vig.addColorStop(1.0, 'rgba(4, 8, 17, 0.34)');
+                ctx.fillStyle = vig;
+                ctx.fillRect(0, 0, width, height);
+            }
+
+            // Initialize grain, bokeh sprites, and initial viewport size
+            createOrganicGrainPattern();
+            createBokehSprites();
+            updateCanvasSize(window.innerWidth, window.innerHeight);
+
+            // Debounced window resize listener (only interactive/system listener permitted)
+            window.addEventListener('resize', function () {
+                if (resizeTimer) clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function () {
+                    updateCanvasSize(window.innerWidth, window.innerHeight);
+                }, 120);
+            });
+
+            let lastTime = performance.now();
+
+            function animate(now) {
+                const dt = Math.min(0.05, (now - lastTime) * 0.001);
+                lastTime = now;
+                const time = now * 0.001;
+
+                // 1. Nocturnal Sky, Stars & Silver-Cyan Horizon Glow + Far Bokeh Plane
+                drawSkyAndHorizonGlory(time);
+                drawBokehPlane('far', time, dt);
+
+                // 2. Distant Blurred Coastal Hills, Rotating Wind Turbines & Calm Bay Reflections
+                drawDistantHillsWindAndBay(time);
+
+                // 3. Midground Wind Farm, Collector Substation & Transmission Lines + Mid Bokeh Plane
+                drawMidgroundWindFarmAndGrid(time);
+                drawBokehPlane('mid', time, dt);
+
+                // 4. Winding Coastal Highway & Gliding Cars with Headlight Cones & Taillight Ribbons
+                drawCoastalHighwayAndCars(dt);
+
+                // 5. Crisp Foreground Hillside Silhouette, Study Cabin, Near Bokeh & Organic Film Grain
+                drawForegroundHillsideAndStudyCabin(time);
+                drawBokehPlane('near', time, dt);
+                drawGrainAndVignette();
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>

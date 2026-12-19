@@ -20,8 +20,10 @@ describe('library data', () => {
 });
 
 describe('strangler links', () => {
+  it('sends migrated catalogue pages to the new route', () => {
+    expect(toolLink('breakers.html')).toEqual({ kind: 'app', to: '/breakers' });
+  });
   it('sends unmigrated tools to the legacy page', () => {
-    expect(toolLink('breakers.html')).toEqual({ kind: 'legacy', href: '/breakers.html' });
     expect(toolLink('transformer-explorer.html#parts')).toEqual({ kind: 'legacy', href: '/transformer-explorer.html#parts' });
   });
 });

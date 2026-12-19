@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+<script>/* sx-embed: quality cap, no audio, pausable animation, theme flag */
+(function(){var q=new URLSearchParams(location.search),cap=parseFloat(q.get('dpr')||'1.5'),real=window.devicePixelRatio||1;
+try{Object.defineProperty(window,'devicePixelRatio',{get:function(){return Math.min(real,cap)}})}catch(e){}
+window.AudioContext=window.webkitAudioContext=undefined;
+var paused=false,queue=[],raf=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raf(cb)};
+addEventListener('message',function(e){var d=e.data||{};if(d.type==='sx-pause')paused=true;else if(d.type==='sx-resume'&&paused){paused=false;var l=queue;queue=[];l.forEach(function(f){raf(f)})}});
+var t=q.get('theme')==='light'?'light':'dark';document.documentElement.setAttribute('data-sx-theme',t);if(t==='dark')document.documentElement.classList.add('dark');
+})();</script><style>@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2")}*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.z-50{z-index:50}.mb-1\.5{margin-bottom:.375rem}.mt-2{margin-top:.5rem}.mt-8{margin-top:2rem}.flex{display:flex}.h-1{height:.25rem}.h-56{height:14rem}.h-\[340px\]{height:340px}.h-full{height:100%}.w-0{width:0}.w-60{width:15rem}.w-64{width:16rem}.w-\[340px\]{width:340px}.w-full{width:100%}.translate-y-4{--tw-translate-y:1rem}.transform,.translate-y-4{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse-slow{animation:pulse 4s cubic-bezier(.4,0,.6,1) infinite}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.rounded-full{border-radius:9999px}.bg-\[\#F4F3EF\]{--tw-bg-opacity:1;background-color:rgb(244 243 239/var(--tw-bg-opacity,1))}.bg-cyan-500\/15{background-color:rgba(6,182,212,.15)}.bg-slate-300\/70{background-color:rgba(203,213,225,.7)}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgba(37,99,235,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-cyan-400{--tw-gradient-to:rgba(34,211,238,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#22d3ee var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-teal-400{--tw-gradient-to:#2dd4bf var(--tw-gradient-to-position)}.px-6{padding-left:1.5rem;padding-right:1.5rem}.text-center{text-align:center}.font-mono{font-family:JetBrains Mono,monospace}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-\[0\.22em\]{letter-spacing:.22em}.tracking-\[0\.28em\]{letter-spacing:.28em}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.opacity-0{opacity:0}.blur{--tw-blur:blur(8px)}.blur,.blur-3xl{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-3xl{--tw-blur:blur(64px)}.drop-shadow-2xl{--tw-drop-shadow:drop-shadow(0 25px 25px rgba(0,0,0,.15))}.drop-shadow-2xl,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-1000{transition-duration:1s}.duration-150{transition-duration:.15s}.duration-700{transition-duration:.7s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.dark\:bg-\[\#060B16\]:is(.dark *){--tw-bg-opacity:1;background-color:rgb(6 11 22/var(--tw-bg-opacity,1))}.dark\:bg-cyan-400\/10:is(.dark *){background-color:rgba(34,211,238,.1)}.dark\:bg-slate-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.dark\:text-cyan-300\/90:is(.dark *){color:rgba(103,232,249,.9)}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:h-64{height:16rem}.sm\:h-\[460px\]{height:460px}.sm\:w-72{width:18rem}.sm\:w-80{width:20rem}.sm\:w-\[460px\]{width:460px}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:h-72{height:18rem}.md\:w-80{width:20rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-base{font-size:1rem;line-height:1.5rem}}#replayBtn,#replayButton,#skip-intro-btn,#replay-intro-btn{display:none!important}html,body{overflow:hidden}</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulate-X Electrical</title><style>
+        /* Custom animations for SVG Logo Assembly & Electrical Waveforms */
+        @keyframes facetAssemble {
+            0% {
+                opacity: 0;
+                transform: scale(0.85) translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes drawWireframe {
+            0% {
+                stroke-dashoffset: 400;
+                opacity: 0;
+            }
+            40% {
+                opacity: 1;
+            }
+            100% {
+                stroke-dashoffset: 0;
+                opacity: 0.85;
+            }
+        }
+
+        @keyframes pulseFlow {
+            0% {
+                stroke-dashoffset: 600;
+            }
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes nodeGlow {
+            0%, 100% {
+                r: 3.5;
+                opacity: 0.75;
+            }
+            50% {
+                r: 5.5;
+                opacity: 1;
+            }
+        }
+
+        .logo-facet {
+            transform-origin: center;
+            opacity: 0;
+        }
+
+        .animate-intro .logo-facet {
+            animation: facetAssemble 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .logo-wireframe {
+            stroke-dasharray: 400;
+            stroke-dashoffset: 400;
+        }
+
+        .animate-intro .logo-wireframe {
+            animation: drawWireframe 1.2s ease-out 0.45s forwards;
+        }
+
+        .logo-pulse-wave {
+            stroke-dasharray: 600;
+            stroke-dashoffset: 0;
+            animation: pulseFlow 2.6s linear infinite;
+        }
+
+        .logo-node {
+            animation: nodeGlow 2.4s ease-in-out infinite;
+        }
+
+        /* Glassmorphism utilities */
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(56, 189, 248, 0.5);
+        }
+    </style></head><body><div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F4F3EF] dark:bg-[#060B16] transition-all duration-1000 ease-in-out">
+        <!-- Subtle Radial Glow behind Logo -->
+        <div class="absolute w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] rounded-full bg-cyan-500/15 dark:bg-cyan-400/10 blur-3xl pointer-events-none animate-pulse-slow"></div>
+
+        <!-- Centerpiece Animated Logo Container -->
+        <div id="intro-logo-wrapper" class="relative flex flex-col items-center justify-center px-6">
+            <!-- Faithful Geometric Faceted Crystal 'X' SVG -->
+            <svg id="intro-svg-logo" viewBox="0 0 400 360" class="w-60 h-56 sm:w-72 sm:h-64 md:w-80 md:h-72 drop-shadow-2xl overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Deep Navy & Cobalt Gradients -->
+                    <linearGradient id="grad-navy-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#172A56"/>
+                        <stop offset="100%" stop-color="#25548F"/>
+                    </linearGradient>
+                    <linearGradient id="grad-teal-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1E6091"/>
+                        <stop offset="100%" stop-color="#2A9D8F"/>
+                    </linearGradient>
+                    <!-- Amber-Gold Accent Facet (Left & Right Inner Flanks) -->
+                    <linearGradient id="grad-amber-left" x1="0%" y1="20%" x2="100%" y2="80%">
+                        <stop offset="0%" stop-color="#D49B4B"/>
+                        <stop offset="55%" stop-color="#4A7C88"/>
+                        <stop offset="100%" stop-color="#1D3557"/>
+                    </linearGradient>
+                    <linearGradient id="grad-amber-right" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#E09F3E"/>
+                        <stop offset="50%" stop-color="#458B8E"/>
+                        <stop offset="100%" stop-color="#2EC4B6"/>
+                    </linearGradient>
+                    <!-- Cyan & Turquoise Gradients -->
+                    <linearGradient id="grad-cyan-tr" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#38D9D6"/>
+                        <stop offset="60%" stop-color="#2892B0"/>
+                        <stop offset="100%" stop-color="#1A4B7C"/>
+                    </linearGradient>
+                    <linearGradient id="grad-deep-bl" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#132247"/>
+                        <stop offset="65%" stop-color="#1F568D"/>
+                        <stop offset="100%" stop-color="#2892B0"/>
+                    </linearGradient>
+                    <linearGradient id="grad-center-core" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#16325C"/>
+                        <stop offset="50%" stop-color="#1F6E9C"/>
+                        <stop offset="100%" stop-color="#14365D"/>
+                    </linearGradient>
+
+                    <!-- Luminous Glow Filter for Oscilloscope Wave & Nodes -->
+                    <filter id="cyan-glow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- TOP-LEFT ARM FACETS -->
+                <g class="logo-arm-tl">
+                    <!-- Outer Dark Navy Facet -->
+                    <polygon points="88,45 148,45 142,92" fill="url(#grad-navy-tl)" class="logo-facet" style="animation-delay: 0.05s;"/>
+                    <!-- Upper Inner Teal-Blue Facet -->
+                    <polygon points="148,45 200,122 142,92" fill="url(#grad-teal-tl)" class="logo-facet" style="animation-delay: 0.12s;"/>
+                    <!-- Mid-Left Warm Amber-Gold Facet -->
+                    <polygon points="88,45 142,92 162,175" fill="url(#grad-amber-left)" class="logo-facet" style="animation-delay: 0.18s;"/>
+                    <!-- Inner Core Bridge Facet -->
+                    <polygon points="142,92 200,122 162,175" fill="#1B4370" class="logo-facet" style="animation-delay: 0.24s;"/>
+                </g>
+
+                <!-- TOP-RIGHT ARM FACETS -->
+                <g class="logo-arm-tr">
+                    <!-- Top-Right Bright Turquoise Facet -->
+                    <polygon points="252,45 312,45 258,92" fill="#46D6D2" class="logo-facet" style="animation-delay: 0.10s;"/>
+                    <!-- Upper-Inner Light Cyan Facet -->
+                    <polygon points="252,45 258,92 200,122" fill="#67C7D4" class="logo-facet" style="animation-delay: 0.16s;"/>
+                    <!-- Outer-Right Deep Blue/Teal Facet -->
+                    <polygon points="312,45 238,175 258,92" fill="url(#grad-cyan-tr)" class="logo-facet" style="animation-delay: 0.22s;"/>
+                    <!-- Inner-Right Crystal Facet -->
+                    <polygon points="258,92 238,175 200,122" fill="#2A7B9B" class="logo-facet" style="animation-delay: 0.28s;"/>
+                </g>
+
+                <!-- BOTTOM-LEFT ARM FACETS -->
+                <g class="logo-arm-bl">
+                    <!-- Upper-Outer Teal Facet -->
+                    <polygon points="162,175 142,258 88,305" fill="#28949E" class="logo-facet" style="animation-delay: 0.20s;"/>
+                    <!-- Inner-Left Deep Cobalt Facet -->
+                    <polygon points="162,175 200,228 142,258" fill="#1E5B94" class="logo-facet" style="animation-delay: 0.26s;"/>
+                    <!-- Bottom-Outer Deep Navy Facet -->
+                    <polygon points="88,305 142,258 148,305" fill="url(#grad-deep-bl)" class="logo-facet" style="animation-delay: 0.32s;"/>
+                    <!-- Bottom-Inner Steel Blue Facet -->
+                    <polygon points="142,258 200,228 148,305" fill="#26649E" class="logo-facet" style="animation-delay: 0.38s;"/>
+                </g>
+
+                <!-- BOTTOM-RIGHT ARM FACETS -->
+                <g class="logo-arm-br">
+                    <!-- Upper-Outer Amber-Gold to Teal Facet -->
+                    <polygon points="238,175 312,305 258,258" fill="url(#grad-amber-right)" class="logo-facet" style="animation-delay: 0.24s;"/>
+                    <!-- Inner-Right Deep Navy Facet -->
+                    <polygon points="238,175 258,258 200,228" fill="#163560" class="logo-facet" style="animation-delay: 0.30s;"/>
+                    <!-- Bottom-Inner Teal Facet -->
+                    <polygon points="200,228 258,258 252,305" fill="#247BA0" class="logo-facet" style="animation-delay: 0.36s;"/>
+                    <!-- Bottom-Outer Vibrant Turquoise Facet -->
+                    <polygon points="258,258 312,305 252,305" fill="#35B8B8" class="logo-facet" style="animation-delay: 0.42s;"/>
+                </g>
+
+                <!-- CENTER DIAMOND CORE -->
+                <polygon points="200,122 238,175 200,228 162,175" fill="url(#grad-center-core)" class="logo-facet" style="animation-delay: 0.35s;"/>
+
+                <!-- INTERNAL LUMINOUS WIREFRAME CIRCUIT LINES -->
+                <g stroke="#A5F3FC" stroke-width="1.3" fill="none" opacity="0.85" filter="url(#cyan-glow)">
+                    <!-- Arm Spine Ridge Lines -->
+                    <polyline points="96,52 142,92 162,175" class="logo-wireframe"/>
+                    <polyline points="304,52 258,92 238,175" class="logo-wireframe"/>
+                    <polyline points="96,298 142,258 162,175" class="logo-wireframe"/>
+                    <polyline points="304,298 258,258 238,175" class="logo-wireframe"/>
+
+                    <!-- Central Geometric Lattice Box & Diamond -->
+                    <polygon points="178,153 222,153 222,197 178,197" class="logo-wireframe" stroke-width="1.2"/>
+                    <polygon points="200,122 238,175 200,228 162,175" class="logo-wireframe" stroke-width="1.1"/>
+                    <line x1="142" y1="92" x2="178" y2="153" class="logo-wireframe" stroke-width="0.9"/>
+                    <line x1="258" y1="92" x2="222" y2="153" class="logo-wireframe" stroke-width="0.9"/>
+                    <line x1="142" y1="258" x2="178" y2="197" class="logo-wireframe" stroke-width="0.9"/>
+                    <line x1="258" y1="258" x2="222" y2="197" class="logo-wireframe" stroke-width="0.9"/>
+                </g>
+
+                <!-- GLOWING CIRCUIT NODES -->
+                <g fill="#CFFAFE" filter="url(#cyan-glow)">
+                    <circle cx="178" cy="153" r="3.5" class="logo-node" style="animation-delay: 0.1s;"/>
+                    <circle cx="222" cy="153" r="3.5" class="logo-node" style="animation-delay: 0.4s;"/>
+                    <circle cx="222" cy="197" r="3.5" class="logo-node" style="animation-delay: 0.7s;"/>
+                    <circle cx="178" cy="197" r="3.5" class="logo-node" style="animation-delay: 1.0s;"/>
+                    <circle cx="142" cy="92" r="2.5" opacity="0.8"/>
+                    <circle cx="258" cy="92" r="2.5" opacity="0.8"/>
+                    <circle cx="142" cy="258" r="2.5" opacity="0.8"/>
+                    <circle cx="258" cy="258" r="2.5" opacity="0.8"/>
+                </g>
+
+                <!-- CENTRAL ELECTRICAL OSCILLOSCOPE PULSE WAVEFORM -->
+                <g filter="url(#cyan-glow)">
+                    <!-- Subtle background trace -->
+                    <polyline points="162,175 186,175 200,145 200,205 214,175 238,175"
+                              fill="none" stroke="#22D3EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+                    <!-- Crisp Animated Electrical Pulse -->
+                    <polyline points="162,175 186,175 200,145 200,205 214,175 238,175"
+                              fill="none" stroke="#ECFEFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="logo-pulse-wave"/>
+                </g>
+            </svg>
+
+            <!-- Brand Typography matching 1000087969.png -->
+            <div id="intro-typography" class="mt-2 text-center opacity-0 translate-y-4 transition-all duration-700">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[0.22em] text-slate-900 dark:text-white uppercase">
+                    SIMULATE X
+                </h1>
+                <p class="mt-2 text-xs sm:text-sm md:text-base font-medium tracking-[0.28em] text-slate-600 dark:text-cyan-300/90 uppercase">
+                    (ELECTRICAL)
+                </p>
+            </div>
+
+            <!-- Initialization Telemetry Bar -->
+            <div class="mt-8 w-64 sm:w-80">
+                <div class="flex justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-1.5">
+                    <span id="intro-status-text">INITIALIZING SPICE SOLVER...</span>
+                    <span id="intro-percent">0%</span>
+                </div>
+                <div class="w-full h-1 bg-slate-300/70 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="intro-progress-bar" class="h-full w-0 bg-gradient-to-r from-blue-600 via-cyan-400 to-teal-400 rounded-full transition-all duration-150"></div>
+                </div>
+            </div>
+
+            <!-- Skip Intro Button -->
+            
+        </div>
+    </div><script>(function(){var $=function(i){return document.getElementById(i)},bar=$('intro-progress-bar'),pct=$('intro-percent'),st=$('intro-status-text'),ty=$('intro-typography'),svg=$('intro-svg-logo');
+var steps=[[15,'ASSEMBLING GEOMETRY...'],[45,'LOADING 3D CORE...'],[75,'PREPARING THE LIBRARY...'],[100,'SIMULATE-X ELECTRICAL READY']];
+svg.classList.add('animate-intro');setTimeout(function(){ty.classList.remove('opacity-0','translate-y-4')},550);
+var p=0,t=setInterval(function(){p=Math.min(100,p+2);bar.style.width=p+'%';pct.textContent=p+'%';for(var i=0;i<steps.length;i++){if(p<=steps[i][0]){st.textContent=steps[i][1];break}}if(p>=100)clearInterval(t)},42);})();</script></body></html>

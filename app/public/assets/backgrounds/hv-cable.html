@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* sx-embed: quality cap, no audio, pausable animation, theme flag */
+(function(){var q=new URLSearchParams(location.search),cap=parseFloat(q.get('dpr')||'1.5'),real=window.devicePixelRatio||1;
+try{Object.defineProperty(window,'devicePixelRatio',{get:function(){return Math.min(real,cap)}})}catch(e){}
+window.AudioContext=window.webkitAudioContext=undefined;
+var paused=false,queue=[],raf=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raf(cb)};
+addEventListener('message',function(e){var d=e.data||{};if(d.type==='sx-pause')paused=true;else if(d.type==='sx-resume'&&paused){paused=false;var l=queue;queue=[];l.forEach(function(f){raf(f)})}});
+var t=q.get('theme')==='light'?'light':'dark';document.documentElement.setAttribute('data-sx-theme',t);if(t==='dark')document.documentElement.classList.add('dark');
+})();</script><style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.static{position:static}.block{display:block}.grid{display:grid}.hidden{display:none}.h-screen{height:100vh}.w-screen{width:100vw}.resize{resize:both}.overflow-hidden{overflow:hidden}.bg-\[\#070709\]{--tw-bg-opacity:1;background-color:rgb(7 7 9/var(--tw-bg-opacity,1))}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}html,body{margin:0;overflow:hidden}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Minimalist Neon 3-Core HV Power Cable & Dielectric Field</title>
+    
+    <style>
+        /* Unobstructed 100vw x 100vh passive viewport with zero scrollbars */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #070709;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen overflow-hidden bg-[#070709]">
+
+    <!-- Purely Passive, Unobstructed Full-Screen 3-Core HV Cable & Dielectric Field Canvas -->
+    <canvas id="hvCableCanvas"></canvas>
+
+    <script>
+        /**
+         * Minimalist Neon 3-Core High-Voltage Power Cable & Concentric Dielectric Field
+         *
+         * Architectural layers (100% passive, zero pointer/mouse/touch listeners):
+         * 1. Deep matte charcoal-obsidian (#070709) with subtle radial vignette and ultra-faint (1.8% opacity)
+         *    precision engineering dot-and-crosshair matrix.
+         * 2. Sparse, symmetrical 45-degree orthogonal neon hairline perimeter conduit traces with slow,
+         *    smoothly gliding luminous micro-pulses.
+         * 3. Delicate equipotential dielectric field ripples expanding slowly outward from the cable sheath.
+         * 4. Centerpiece architectural cross-section of a 3-core armored underground HV power cable:
+         *    - Outer sheath & subtle radial electric-field stress ticks
+         *    - Slowly rotating Steel-Wire-Armor (SWA) ring of tiny uniform neon-accented circles
+         *    - Dashed semiconductor screen ring & concentric dielectric insulation layers
+         *    - Three trefoil-arranged phase conductors (120° apart) with concentric hairlines,
+         *      internal copper strand dots, and smooth 120° phase-shifted AC luminance breathing.
+         */
+        window.onload = function () {
+            const canvas = document.getElementById('hvCableCanvas');
+            const ctx = canvas.getContext('2d', { alpha: false });
+
+            // Neon Copper-Orange, Molten Amber, Electric Teal & Titanium-Gray Palette
+            const PALETTE = {
+                bgCenter: '#0d0e14',
+                bgEdge: '#070709',
+                gridDot: 'rgba(180, 195, 220, 0.018)',
+                gridCross: 'rgba(180, 195, 220, 0.032)',
+                titanium: '#3a4252',
+                titaniumSoft: 'rgba(58, 66, 82, 0.45)',
+                titaniumFaint: 'rgba(58, 66, 82, 0.24)',
+                copper: '#ff6b1a',
+                copperRgb: '255, 107, 26',
+                amber: '#ffb703',
+                amberRgb: '255, 183, 3',
+                teal: '#00f5d4',
+                tealRgb: '0, 245, 212'
+            };
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Responsive geometry & ambient pulse state
+            let layout = null;
+            let conduits = [];
+            let pulses = [];
+
+            /**
+             * Handles viewport resizing and crisp high-DPI canvas scaling
+             */
+            function handleResize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                buildLayout();
+            }
+
+            /**
+             * Computes responsive geometry for the 3-core cable cross-section
+             * and symmetrical 45-degree perimeter conduit traces
+             */
+            function buildLayout() {
+                const cx = width * 0.5;
+                const cy = height * 0.5;
+                const minDim = Math.min(width, height);
+                const isMobile = width < 700;
+
+                // Generous negative space around centerpiece
+                const outerRadius = Math.min(minDim * (isMobile ? 0.30 : 0.27), 210);
+                const armorRadius = outerRadius * 0.895;
+                const semiScreenRadius = outerRadius * 0.785;
+                const innerDielectricRadius = outerRadius * 0.735;
+
+                // Trefoil 3-core conductor geometry (120 degrees apart)
+                const coreOrbitRadius = innerDielectricRadius * 0.455;
+                const coreOuterRadius = innerDielectricRadius * 0.405;
+                const coreInnerRadius = coreOuterRadius * 0.62;
+
+                layout = {
+                    cx,
+                    cy,
+                    isMobile,
+                    outerRadius,
+                    armorRadius,
+                    semiScreenRadius,
+                    innerDielectricRadius,
+                    coreOrbitRadius,
+                    coreOuterRadius,
+                    coreInnerRadius
+                };
+
+                // Build symmetrical 45-degree orthogonal conduit traces extending toward viewport edges
+                conduits = [];
+                pulses = [];
+
+                const startR = outerRadius * 1.18;
+                const diagLen = Math.min(width, height) * (isMobile ? 0.10 : 0.13);
+                const padX = isMobile ? 16 : 28;
+                const padY = isMobile ? 16 : 28;
+
+                // Four symmetrical diagonal-to-orthogonal corner conduits
+                const cornerDirs = [
+                    { sx: -1, sy: -1, color: PALETTE.copper, rgb: PALETTE.copperRgb },
+                    { sx: 1, sy: -1, color: PALETTE.teal, rgb: PALETTE.tealRgb },
+                    { sx: 1, sy: 1, color: PALETTE.amber, rgb: PALETTE.amberRgb },
+                    { sx: -1, sy: 1, color: PALETTE.teal, rgb: PALETTE.tealRgb }
+                ];
+
+                cornerDirs.forEach((dir, idx) => {
+                    const angle = Math.atan2(dir.sy, dir.sx);
+                    const p0 = {
+                        x: cx + Math.cos(angle) * startR,
+                        y: cy + Math.sin(angle) * startR
+                    };
+                    const p1 = {
+                        x: p0.x + dir.sx * diagLen,
+                        y: p0.y + dir.sy * diagLen
+                    };
+
+                    // Extend horizontally on landscape, vertically on portrait for clean framing
+                    const p2 = isMobile
+                        ? { x: p1.x, y: dir.sy < 0 ? padY : height - padY }
+                        : { x: dir.sx < 0 ? padX : width - padX, y: p1.y };
+
+                    const path = buildPolyline([p0, p1, p2], dir.color, dir.rgb);
+                    conduits.push(path);
+
+                    pulses.push({
+                        conduitIndex: conduits.length - 1,
+                        progress: (idx * 0.27) % 1,
+                        speed: 0.085 + (idx % 2) * 0.015,
+                        color: dir.color,
+                        rgb: dir.rgb
+                    });
+                });
+
+                // Two symmetrical axial hairline feeds (left/right on desktop, top/bottom on mobile)
+                if (!isMobile) {
+                    const leftPath = buildPolyline([
+                        { x: cx - startR * 1.06, y: cy },
+                        { x: padX, y: cy }
+                    ], PALETTE.amber, PALETTE.amberRgb);
+                    const rightPath = buildPolyline([
+                        { x: cx + startR * 1.06, y: cy },
+                        { x: width - padX, y: cy }
+                    ], PALETTE.copper, PALETTE.copperRgb);
+
+                    conduits.push(leftPath, rightPath);
+                    pulses.push(
+                        { conduitIndex: conduits.length - 2, progress: 0.15, speed: 0.072, color: PALETTE.amber, rgb: PALETTE.amberRgb },
+                        { conduitIndex: conduits.length - 1, progress: 0.65, speed: 0.072, color: PALETTE.copper, rgb: PALETTE.copperRgb }
+                    );
+                } else {
+                    const topPath = buildPolyline([
+                        { x: cx, y: cy - startR * 1.06 },
+                        { x: cx, y: padY }
+                    ], PALETTE.amber, PALETTE.amberRgb);
+                    const botPath = buildPolyline([
+                        { x: cx, y: cy + startR * 1.06 },
+                        { x: cx, y: height - padY }
+                    ], PALETTE.copper, PALETTE.copperRgb);
+
+                    conduits.push(topPath, botPath);
+                    pulses.push(
+                        { conduitIndex: conduits.length - 2, progress: 0.2, speed: 0.072, color: PALETTE.amber, rgb: PALETTE.amberRgb },
+                        { conduitIndex: conduits.length - 1, progress: 0.7, speed: 0.072, color: PALETTE.copper, rgb: PALETTE.copperRgb }
+                    );
+                }
+            }
+
+            /**
+             * Precomputes segment lengths for smooth constant-speed pulse interpolation along a polyline
+             */
+            function buildPolyline(points, color, rgb) {
+                const segments = [];
+                let totalLength = 0;
+                for (let i = 0; i < points.length - 1; i++) {
+                    const dx = points[i + 1].x - points[i].x;
+                    const dy = points[i + 1].y - points[i].y;
+                    const len = Math.hypot(dx, dy);
+                    segments.push({ p0: points[i], p1: points[i + 1], len, startDist: totalLength });
+                    totalLength += len;
+                }
+                return { points, segments, totalLength, color, rgb };
+            }
+
+            /**
+             * Samples an (x, y) point at normalized distance t (0..1) along a polyline
+             */
+            function samplePolyline(poly, t) {
+                const targetDist = Math.max(0, Math.min(1, t)) * poly.totalLength;
+                for (let i = 0; i < poly.segments.length; i++) {
+                    const seg = poly.segments[i];
+                    if (targetDist <= seg.startDist + seg.len || i === poly.segments.length - 1) {
+                        const localT = seg.len > 0 ? (targetDist - seg.startDist) / seg.len : 0;
+                        return {
+                            x: seg.p0.x + (seg.p1.x - seg.p0.x) * localT,
+                            y: seg.p0.y + (seg.p1.y - seg.p0.y) * localT
+                        };
+                    }
+                }
+                return poly.points[poly.points.length - 1];
+            }
+
+            /**
+             * Layer 1: Deep matte charcoal-obsidian (#070709) with subtle radial vignette
+             * and ultra-faint (1.8% opacity) precision engineering dot-and-crosshair matrix
+             */
+            function drawBackdropAndMatrix() {
+                const cx = width * 0.5;
+                const cy = height * 0.5;
+                const maxR = Math.max(width, height) * 0.75;
+
+                // Subtle radial vignette
+                const bgGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR);
+                bgGrad.addColorStop(0, PALETTE.bgCenter);
+                bgGrad.addColorStop(0.55, '#09090d');
+                bgGrad.addColorStop(1, PALETTE.bgEdge);
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                // Ultra-faint precision engineering dot-and-crosshair matrix
+                const step = width < 700 ? 28 : 34;
+                const cols = Math.ceil(width / step);
+                const rows = Math.ceil(height / step);
+                const offsetX = (width % step) * 0.5;
+                const offsetY = (height % step) * 0.5;
+
+                ctx.lineWidth = 0.8;
+
+                for (let c = 0; c <= cols; c++) {
+                    const x = offsetX + c * step;
+                    const isMajorC = c % 4 === 0;
+                    for (let r = 0; r <= rows; r++) {
+                        const y = offsetY + r * step;
+                        if (isMajorC && r % 4 === 0) {
+                            // Tiny precision crosshair at major grid intersections
+                            ctx.strokeStyle = PALETTE.gridCross;
+                            ctx.beginPath();
+                            ctx.moveTo(x - 3, y);
+                            ctx.lineTo(x + 3, y);
+                            ctx.moveTo(x, y - 3);
+                            ctx.lineTo(x, y + 3);
+                            ctx.stroke();
+                        } else {
+                            ctx.fillStyle = PALETTE.gridDot;
+                            ctx.fillRect(x, y, 1, 1);
+                        }
+                    }
+                }
+            }
+
+            /**
+             * Layer 2: Minimal 45-degree orthogonal perimeter conduit traces & glowing micro-pulses
+             */
+            function drawPerimeterConduits(dt) {
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                // Draw static titanium-gray structural conduit hairlines with terminal rings
+                conduits.forEach(poly => {
+                    ctx.beginPath();
+                    ctx.lineWidth = 1;
+                    ctx.strokeStyle = PALETTE.titaniumFaint;
+                    ctx.moveTo(poly.points[0].x, poly.points[0].y);
+                    for (let i = 1; i < poly.points.length; i++) {
+                        ctx.lineTo(poly.points[i].x, poly.points[i].y);
+                    }
+                    ctx.stroke();
+
+                    // Start & end micro-terminal nodes
+                    const pStart = poly.points[0];
+                    const pEnd = poly.points[poly.points.length - 1];
+
+                    ctx.beginPath();
+                    ctx.arc(pStart.x, pStart.y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = PALETTE.bgEdge;
+                    ctx.fill();
+                    ctx.strokeStyle = PALETTE.titaniumSoft;
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(pEnd.x, pEnd.y, 1.8, 0, Math.PI * 2);
+                    ctx.fillStyle = PALETTE.titaniumSoft;
+                    ctx.fill();
+                });
+
+                // Draw calm glowing micro-pulses gliding outward along conduits
+                pulses.forEach(pulse => {
+                    pulse.progress = (pulse.progress + pulse.speed * dt) % 1;
+                    const poly = conduits[pulse.conduitIndex];
+                    if (!poly || poly.totalLength <= 0) return;
+
+                    const fade = Math.sin(pulse.progress * Math.PI);
+                    if (fade <= 0.02) return;
+
+                    const tailSpan = Math.min(0.22, 46 / poly.totalLength);
+                    const tHead = pulse.progress;
+                    const tTail = Math.max(0, tHead - tailSpan);
+
+                    const pHead = samplePolyline(poly, tHead);
+                    const pTail = samplePolyline(poly, tTail);
+
+                    const grad = ctx.createLinearGradient(pTail.x, pTail.y, pHead.x, pHead.y);
+                    grad.addColorStop(0, `rgba(${pulse.rgb}, 0)`);
+                    grad.addColorStop(1, `rgba(${pulse.rgb}, ${0.85 * fade})`);
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.lineWidth = 1.4;
+                    ctx.strokeStyle = grad;
+                    const steps = 10;
+                    for (let s = 0; s <= steps; s++) {
+                        const pt = samplePolyline(poly, tTail + (tHead - tTail) * (s / steps));
+                        if (s === 0) ctx.moveTo(pt.x, pt.y);
+                        else ctx.lineTo(pt.x, pt.y);
+                    }
+                    ctx.stroke();
+
+                    // Glowing pulse bead head
+                    ctx.beginPath();
+                    ctx.arc(pHead.x, pHead.y, 1.7, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.shadowBlur = 9;
+                    ctx.shadowColor = pulse.color;
+                    ctx.globalAlpha = fade * 0.9;
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                ctx.restore();
+            }
+
+            /**
+             * Layer 3: Delicate equipotential dielectric field ripples expanding slowly outward
+             */
+            function drawEquipotentialRipples(time) {
+                if (!layout) return;
+                const { cx, cy, outerRadius } = layout;
+
+                const rippleCount = 3;
+                const cycleDuration = 12; // Very slow, meditative 12-second expansion
+                const maxExpand = outerRadius * 0.72;
+
+                ctx.save();
+                for (let i = 0; i < rippleCount; i++) {
+                    const phase = ((time / cycleDuration) + (i / rippleCount)) % 1;
+                    const r = outerRadius * 1.02 + phase * maxExpand;
+                    // Smooth bell-like fade in and long gentle fade out
+                    const alpha = Math.sin(phase * Math.PI) * (1 - phase) * 0.22;
+
+                    if (alpha > 0.005) {
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                        ctx.lineWidth = 0.9;
+                        ctx.strokeStyle = i % 2 === 0
+                            ? `rgba(${PALETTE.tealRgb}, ${alpha})`
+                            : `rgba(${PALETTE.copperRgb}, ${alpha * 0.85})`;
+                        ctx.stroke();
+                    }
+                }
+                ctx.restore();
+            }
+
+            /**
+             * Layer 4: Centerpiece 3-Core High-Voltage Armored Power Cable Cross-Section
+             */
+            function drawCableCrossSection(time) {
+                if (!layout) return;
+                const {
+                    cx, cy,
+                    outerRadius, armorRadius, semiScreenRadius,
+                    innerDielectricRadius, coreOrbitRadius,
+                    coreOuterRadius, coreInnerRadius
+                } = layout;
+
+                ctx.save();
+
+                // 1. Subtle radial electric-field stress ticks around the outer cable sheath
+                const tickCount = 72;
+                for (let i = 0; i < tickCount; i++) {
+                    const angle = (i * Math.PI * 2) / tickCount;
+                    const isMajor = i % 6 === 0;
+                    const r1 = outerRadius + 3;
+                    const r2 = outerRadius + (isMajor ? 9 : 5.5);
+
+                    ctx.beginPath();
+                    ctx.lineWidth = isMajor ? 1 : 0.7;
+                    ctx.strokeStyle = isMajor ? PALETTE.titaniumSoft : PALETTE.titaniumFaint;
+                    ctx.moveTo(cx + Math.cos(angle) * r1, cy + Math.sin(angle) * r1);
+                    ctx.lineTo(cx + Math.cos(angle) * r2, cy + Math.sin(angle) * r2);
+                    ctx.stroke();
+                }
+
+                // 2. Outer PVC/PE Cable Sheath (double hairline)
+                ctx.beginPath();
+                ctx.arc(cx, cy, outerRadius, 0, Math.PI * 2);
+                ctx.lineWidth = 1.2;
+                ctx.strokeStyle = PALETTE.titanium;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, outerRadius * 0.96, 0, Math.PI * 2);
+                ctx.lineWidth = 0.7;
+                ctx.strokeStyle = PALETTE.titaniumFaint;
+                ctx.stroke();
+
+                // 3. Slowly Rotating Steel-Wire-Armor (SWA) Ring (tiny uniform neon-accented circles)
+                const swaCount = 42;
+                const swaWireRadius = Math.max(2.2, (outerRadius - armorRadius) * 0.28);
+                const swaRotation = time * 0.045; // Meditative slow rotation
+
+                for (let i = 0; i < swaCount; i++) {
+                    const theta = swaRotation + (i * Math.PI * 2) / swaCount;
+                    const wx = cx + Math.cos(theta) * armorRadius;
+                    const wy = cy + Math.sin(theta) * armorRadius;
+
+                    // Subtle traveling neon highlight around the armor wires
+                    const highlight = 0.5 + 0.5 * Math.sin(theta * 3 - time * 0.7);
+                    const isAccent = i % 7 === 0;
+
+                    ctx.beginPath();
+                    ctx.arc(wx, wy, swaWireRadius, 0, Math.PI * 2);
+                    ctx.lineWidth = 0.85;
+                    if (isAccent) {
+                        ctx.strokeStyle = `rgba(${PALETTE.tealRgb}, ${0.28 + highlight * 0.35})`;
+                    } else {
+                        ctx.strokeStyle = `rgba(90, 104, 128, ${0.30 + highlight * 0.25})`;
+                    }
+                    ctx.stroke();
+                }
+
+                // 4. Dashed Semiconductor Screen Ring & Concentric Dielectric Insulation Layer
+                ctx.save();
+                ctx.setLineDash([4, 5]);
+                ctx.lineDashOffset = -time * 4;
+                ctx.beginPath();
+                ctx.arc(cx, cy, semiScreenRadius, 0, Math.PI * 2);
+                ctx.lineWidth = 0.9;
+                ctx.strokeStyle = `rgba(${PALETTE.tealRgb}, 0.28)`;
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, innerDielectricRadius, 0, Math.PI * 2);
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = PALETTE.titaniumSoft;
+                ctx.stroke();
+
+                // Delicate center filler star lines separating the 3 trefoil cores
+                for (let i = 0; i < 3; i++) {
+                    const sepAngle = -Math.PI / 2 + Math.PI / 3 + (i * Math.PI * 2) / 3;
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy);
+                    ctx.lineTo(
+                        cx + Math.cos(sepAngle) * innerDielectricRadius,
+                        cy + Math.sin(sepAngle) * innerDielectricRadius
+                    );
+                    ctx.lineWidth = 0.7;
+                    ctx.strokeStyle = PALETTE.titaniumFaint;
+                    ctx.stroke();
+                }
+
+                // 5. Three Trefoil-Arranged Phase Conductors (120° apart) with 120° AC Phase Breathing
+                const phases = [
+                    { angle: -Math.PI / 2, phaseShift: 0, color: PALETTE.copper, rgb: PALETTE.copperRgb },
+                    { angle: -Math.PI / 2 + (Math.PI * 2) / 3, phaseShift: (Math.PI * 2) / 3, color: PALETTE.amber, rgb: PALETTE.amberRgb },
+                    { angle: -Math.PI / 2 + (Math.PI * 4) / 3, phaseShift: (Math.PI * 4) / 3, color: PALETTE.teal, rgb: PALETTE.tealRgb }
+                ];
+
+                const acAngularFreq = 0.9; // Calm, meditative AC breathing cadence
+
+                phases.forEach(phase => {
+                    const px = cx + Math.cos(phase.angle) * coreOrbitRadius;
+                    const py = cy + Math.sin(phase.angle) * coreOrbitRadius;
+
+                    // Smooth 120° phase-shifted luminance envelope (0.35 -> 1.0)
+                    const breath = 0.5 + 0.5 * Math.sin(time * acAngularFreq + phase.phaseShift);
+                    const glowAlpha = 0.35 + breath * 0.65;
+
+                    // Subtle internal dielectric glow behind each phase core
+                    const coreGlow = ctx.createRadialGradient(px, py, 0, px, py, coreOuterRadius * 1.15);
+                    coreGlow.addColorStop(0, `rgba(${phase.rgb}, ${0.12 * glowAlpha})`);
+                    coreGlow.addColorStop(0.65, `rgba(${phase.rgb}, ${0.035 * glowAlpha})`);
+                    coreGlow.addColorStop(1, `rgba(${phase.rgb}, 0)`);
+                    ctx.fillStyle = coreGlow;
+                    ctx.beginPath();
+                    ctx.arc(px, py, coreOuterRadius * 1.15, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Outer XLPE dielectric insulation hairline
+                    ctx.beginPath();
+                    ctx.arc(px, py, coreOuterRadius, 0, Math.PI * 2);
+                    ctx.lineWidth = 1.1;
+                    ctx.strokeStyle = `rgba(${phase.rgb}, ${0.26 + 0.34 * glowAlpha})`;
+                    ctx.stroke();
+
+                    // Mid conductor screen hairline
+                    ctx.beginPath();
+                    ctx.arc(px, py, coreOuterRadius * 0.81, 0, Math.PI * 2);
+                    ctx.lineWidth = 0.75;
+                    ctx.strokeStyle = PALETTE.titaniumSoft;
+                    ctx.stroke();
+
+                    // Luminous inner phase conductor ring
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(px, py, coreInnerRadius, 0, Math.PI * 2);
+                    ctx.lineWidth = 1.35;
+                    ctx.strokeStyle = phase.color;
+                    ctx.shadowBlur = 8 + breath * 10;
+                    ctx.shadowColor = phase.color;
+                    ctx.globalAlpha = 0.45 + 0.55 * glowAlpha;
+                    ctx.stroke();
+                    ctx.restore();
+
+                    // Delicate internal compacted copper strand dots (1 center + 6 inner + 12 outer)
+                    const strandDotR = Math.max(1.1, coreInnerRadius * 0.055);
+                    ctx.fillStyle = `rgba(${phase.rgb}, ${0.38 + 0.52 * glowAlpha})`;
+
+                    // Center strand
+                    ctx.beginPath();
+                    ctx.arc(px, py, strandDotR, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Inner ring of 6 strands
+                    const rRing1 = coreInnerRadius * 0.36;
+                    for (let s = 0; s < 6; s++) {
+                        const a = (s * Math.PI * 2) / 6;
+                        ctx.beginPath();
+                        ctx.arc(px + Math.cos(a) * rRing1, py + Math.sin(a) * rRing1, strandDotR, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // Outer ring of 12 strands
+                    const rRing2 = coreInnerRadius * 0.70;
+                    for (let s = 0; s < 12; s++) {
+                        const a = (s * Math.PI * 2) / 12 + Math.PI / 12;
+                        ctx.beginPath();
+                        ctx.arc(px + Math.cos(a) * rRing2, py + Math.sin(a) * rRing2, strandDotR * 0.9, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+
+                // Center interstitial neutral earth micro-ring
+                ctx.beginPath();
+                ctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+                ctx.fillStyle = PALETTE.bgEdge;
+                ctx.fill();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = PALETTE.titanium;
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            window.addEventListener('resize', handleResize);
+            handleResize();
+
+            // Smooth 60fps passive animation loop
+            let lastTime = performance.now();
+            function animate(now) {
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+                const time = now * 0.001;
+
+                drawBackdropAndMatrix();
+                drawPerimeterConduits(dt);
+                drawEquipotentialRipples(time);
+                drawCableCrossSection(time);
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>

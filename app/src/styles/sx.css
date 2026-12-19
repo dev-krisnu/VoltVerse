@@ -1,0 +1,39 @@
+/* Simulate-X: backdrop, opening animation overlay, theme tokens. Loaded after the other site CSS. */
+:root{--sx-scrim:linear-gradient(rgba(5,9,18,.42),rgba(5,9,18,.64));--sx-intro-bg:#070D19}
+html[data-theme=light]{--sx-scrim:rgba(244,247,252,.88);--sx-intro-bg:#F3F2EE}
+
+#sx-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#05080f}
+html[data-theme=light] #sx-bg{background:#e8eef7}
+#sx-bg .sx-bg-layer{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease}
+#sx-bg .sx-bg-layer.on{opacity:1}
+#sx-bg .sx-bg-layer img{width:100%;height:100%;object-fit:cover;display:block}
+#sx-bg .sx-bg-frame{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 1.2s ease;background:transparent}
+#sx-bg .sx-bg-frame.on{opacity:1}
+#sx-bg .sx-bg-scrim{position:absolute;inset:0;background:var(--sx-scrim)}
+#sx-bg.sx-off .sx-bg-layer{display:none}
+/* the old animated page background is replaced by the rotating backdrop */
+html:has(#sx-bg) #vx-bg,html:has(#sx-bg) #vn-sky,html:has(#sx-bg) canvas#vn-sky{display:none!important}
+
+#vn.vn-sx{position:fixed;inset:0;z-index:99999;background:var(--sx-intro-bg);transition:opacity .7s ease;display:block}
+#vn.vn-sx.vn-out{opacity:0;pointer-events:none}
+#vn.vn-sx iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#vn.vn-sx .vn-skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));top:auto;left:auto;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(120,150,190,.45);background:rgba(10,20,36,.55);color:#e6eefc;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}
+html[data-theme=light] #vn.vn-sx .vn-skip{background:rgba(255,255,255,.7);color:#16263d;border-color:rgba(22,38,61,.3)}
+@media (prefers-reduced-motion:reduce){#sx-bg .sx-bg-layer,#vn.vn-sx{transition:none}}
+
+/* light theme variables: surfaces, lines, accents used by the shared CSS */
+html[data-theme=light]{--vx-glass:rgba(255,255,255,.9);--vx-glass2:rgba(241,245,249,.96);--vx-line:rgba(15,26,46,.16);--bg:#eef2f9;--card:#ffffff;--line:#cbd5e1;--cy:#0e7490;--am:#b45309}
+html[data-theme=light] body{background-color:transparent}
+
+/* 3D stages stay dark in the light theme, so glass pills and labels on top of them keep their dark glass */
+html[data-theme=light] :is(.vk-stage,.viewport-container,[data-sx-stage]){--vx-glass:rgba(8,12,20,.72);--vx-glass2:rgba(20,30,50,.86);--vx-line:rgba(148,163,184,.3);color:#e2e8f0}
+/* gradient headline text: the dark-theme gradient starts at white, so light mode gets a deep one */
+html[data-theme=light] .vn-grad{background:linear-gradient(135deg,#0f2a4a 0%,#0e7490 50%,#1d4ed8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* phones: the header shortcuts are repeated in the page, so the header keeps only brand and menu */
+@media (max-width:560px){body>header>.pill-link{display:none}}
+/* dark theme: the dimmest greys fall below 4.5:1 on the dark panels, so lift them slightly */
+html[data-theme=dark] .text-gray-500,html[data-theme=dark] .text-slate-500{color:#8b9bb0}
+html[data-theme=dark] .text-gray-600,html[data-theme=dark] .text-slate-600{color:#7f8fa5}
+/* dark theme: the two dimmest greys were below 4.5:1 on the page background */
+html[data-theme=dark] .text-gray-500,html[data-theme=dark] .text-slate-500{color:#8b97a8}
+html[data-theme=dark] .text-gray-600,html[data-theme=dark] .text-slate-600{color:#7b8799}

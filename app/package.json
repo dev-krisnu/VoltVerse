@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "export:library": "node ../tools/export-library.mjs",
+    "export:catalogue": "node ../tools/export-catalogue.mjs",
+    "sync:legacy": "node ../tools/sync-app-assets.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },

@@ -8,8 +8,8 @@ export function Header() {
         <Link to="/" className="flex items-center gap-3" aria-label={`${BRAND.product} home`}>
           <img src={BRAND.mark} alt="" width={36} height={39} className="h-9 w-auto" />
           <span className="leading-none">
-            <span className="block whitespace-nowrap bg-gradient-to-r from-cyan-200 to-sky-400 bg-clip-text font-brand text-base font-black tracking-[.12em] text-transparent sm:text-lg sm:tracking-[.24em]">{BRAND.wordmark}</span>
-            <span className="mt-1 block font-brand text-[9px] uppercase tracking-[.42em] text-cyan-300/70">{BRAND.tag}</span>
+            <span className="block whitespace-nowrap font-brand text-base font-black tracking-[.12em] text-accent sm:text-lg sm:tracking-[.24em]">{BRAND.wordmark}</span>
+            <span className="mt-1 block font-brand text-[9px] uppercase tracking-[.42em] text-accent/70">{BRAND.tag}</span>
           </span>
         </Link>
       </div>

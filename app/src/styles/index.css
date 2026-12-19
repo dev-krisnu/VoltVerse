@@ -5,6 +5,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+/* Design tokens. Components use the semantic names (bg-ink-*, text-fg, text-muted, text-accent) so both themes work. */
+:root{--c-bg:#080c14;--c-surface:#0b1424;--c-surface2:#111b2e;--c-line:#1c2a42;--c-fg:#e2e8f0;--c-muted:#94a3b8;--c-accent:#22d3ee;--c-on-accent:#06202a}
+html[data-theme=light]{--c-bg:#eef2f9;--c-surface:#ffffff;--c-surface2:#f1f5f9;--c-line:#cbd5e1;--c-fg:#0f1a2e;--c-muted:#475569;--c-accent:#0e7490;--c-on-accent:#ffffff}
 html,body,#root{min-height:100%}
-body{background:#080c14;color:#e2e8f0;font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--c-bg);color:var(--c-fg);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 /* No backdrop blur or animated backgrounds: they caused stutter on phones in the old site. */

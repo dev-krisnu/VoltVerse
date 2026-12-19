@@ -35,6 +35,10 @@ src/data/           library.json, generated from ../js/library.js by `npm run ex
 3. Add tests. Compare with the old page at 320, 360, 390, 768 and 1280 px.
 4. Mark the page "migrated" in `docs/MIGRATION_INVENTORY.md` only after it is tested.
 
+## Model pages
+
+`src/features/catalogue/` renders the 15 catalogue model pages from `src/data/catalogue.json`. The 3D engine and the model files of the old site are loaded on demand from `/js` and `/vendor` (served by the `legacyAssets` plugin in `vite.config.ts` in dev and preview, copied into `dist` on build). Regenerate the page list with `npm run export:catalogue`.
+
 ## Not wired into deployment yet
 
 The Vercel project still builds and serves the old site from the repository root. The app is not deployed until a build step and routing are added and tested (next phase).

@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* sx-embed: quality cap, no audio, pausable animation, theme flag */
+(function(){var q=new URLSearchParams(location.search),cap=parseFloat(q.get('dpr')||'1.5'),real=window.devicePixelRatio||1;
+try{Object.defineProperty(window,'devicePixelRatio',{get:function(){return Math.min(real,cap)}})}catch(e){}
+window.AudioContext=window.webkitAudioContext=undefined;
+var paused=false,queue=[],raf=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raf(cb)};
+addEventListener('message',function(e){var d=e.data||{};if(d.type==='sx-pause')paused=true;else if(d.type==='sx-resume'&&paused){paused=false;var l=queue;queue=[];l.forEach(function(f){raf(f)})}});
+var t=q.get('theme')==='light'?'light':'dark';document.documentElement.setAttribute('data-sx-theme',t);if(t==='dark')document.documentElement.classList.add('dark');
+})();</script><style>@font-face{font-family:"Montserrat";font-weight:400 700;font-display:swap;src:url(../fonts/montserrat-latin-wght-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2")}*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.mt-2{margin-top:.5rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.h-3\.5{height:.875rem}.h-full{height:100%}.h-screen{height:100vh}.w-3\.5{width:.875rem}.w-\[240px\]{width:240px}.w-full{width:100%}.w-screen{width:100vw}.max-w-2xl{max-width:42rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.gap-2{gap:.5rem}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-\[\#173766\]\/15{border-color:rgba(23,55,102,.15)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:.05em}.text-\[\#111315\]{--tw-text-opacity:1;color:rgb(17 19 21/var(--tw-text-opacity,1))}.text-\[\#173766\]{--tw-text-opacity:1;color:rgb(23 55 102/var(--tw-text-opacity,1))}.text-\[\#1D2024\]{--tw-text-opacity:1;color:rgb(29 32 36/var(--tw-text-opacity,1))}.text-\[\#22959E\]{--tw-text-opacity:1;color:rgb(34 149 158/var(--tw-text-opacity,1))}.opacity-100{opacity:1}.shadow-\[0_4px_16px_rgba\(23\2c 55\2c 102\2c 0\.06\)\]{--tw-shadow:0 4px 16px rgba(23,55,102,.06);--tw-shadow-colored:0 4px 16px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow-\[0_18px_32px_rgba\(15\2c 35\2c 68\2c 0\.10\)\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_18px_32px_rgba\(15\2c 35\2c 68\2c 0\.10\)\]{--tw-drop-shadow:drop-shadow(0 18px 32px rgba(15,35,68,.1))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:bg-white\/95:hover{background-color:hsla(0,0%,100%,.95)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.group:hover .group-hover\:-rotate-180{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:-rotate-180{--tw-rotate:-180deg}@media (min-width:640px){.sm\:bottom-7{bottom:1.75rem}.sm\:right-7{right:1.75rem}.sm\:mt-3{margin-top:.75rem}.sm\:w-\[295px\]{width:295px}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:w-\[330px\]{width:330px}.md\:text-\[15px\]{font-size:15px}.md\:text-\[34px\]{font-size:34px}}#replayBtn,#replayButton,#skip-intro-btn,#replay-intro-btn{display:none!important}html,body{overflow:hidden}html[data-sx-theme=dark]{--bg-alabaster:#070D19}html[data-sx-theme=dark],html[data-sx-theme=dark] body{background:#070D19!important}html[data-sx-theme=dark] .stage-backdrop{background:radial-gradient(circle at 50% 45%,rgba(46,98,140,.42) 0%,#0a1426 55%,#050a14 100%)!important}html[data-sx-theme=dark] [id^="brand"],html[data-sx-theme=dark] [id^="brand"] *{color:#F3F6FA!important}html[data-sx-theme=dark] [class*="text-[#1"]{color:#F3F6FA!important}html[data-sx-theme=dark] .brand-title,html[data-sx-theme=dark] .brand-subtitle{color:#F3F6FA!important}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMULATE X (ELECTRICAL)</title>
+  
+  
+  
+  
+  <style>
+    :root {
+      --bg-alabaster: #F3F2EE;
+      --navy-deep: #173766;
+      --navy-dark: #0F2344;
+      --teal-mid: #22959E;
+      --teal-bright: #41B8B9;
+      --amber-warm: #C59A4B;
+      --electric-glow: #D4F8FF;
+      --ink-dark: #111315;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-alabaster);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Subtle warm studio radial lighting + micro paper grain feel */
+    .stage-backdrop {
+      background:
+        radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.92) 0%, rgba(243, 242, 238, 0.78) 45%, rgba(231, 229, 222, 0.95) 100%);
+    }
+
+    /* Architectural calibration grid that softly fades after opening */
+    .arch-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(23, 55, 102, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 55, 102, 0.045) 1px, transparent 1px);
+      mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.85) 10%, rgba(0,0,0,0) 70%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.85) 10%, rgba(0,0,0,0) 70%);
+      transition: opacity 1.8s ease-out;
+    }
+
+    /* Facet polygon animation states */
+    .facet {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.6s ease;
+    }
+
+    .facet.assembled {
+      opacity: 1;
+      transform: translate(0px, 0px) scale(1);
+    }
+
+    /* Crisp internal circuit wireframe lines */
+    .circuit-line {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      opacity: 0;
+      transition:
+        stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease;
+    }
+
+    .circuit-line.active {
+      stroke-dashoffset: 0;
+      opacity: 0.9;
+    }
+
+    /* Corner circuit nodes */
+    .circuit-node {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0);
+      transition:
+        opacity 0.4s ease,
+        transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .circuit-node.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Central Heartbeat / Electrical Pulse Waveform */
+    .pulse-base {
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      transition: stroke-dashoffset 0.72s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .pulse-base.drawn {
+      stroke-dashoffset: 0;
+    }
+
+    /* Continuous traveling surge overlay during idle state */
+    .pulse-surge {
+      stroke-dasharray: 52 210;
+      stroke-dashoffset: 262;
+      opacity: 0;
+    }
+
+    .is-idle .pulse-surge {
+      opacity: 1;
+      animation: electricSurge 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes electricSurge {
+      0% {
+        stroke-dashoffset: 262;
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      75% {
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: -262;
+        opacity: 0;
+      }
+    }
+
+    /* Central core diamond glow breathing in idle */
+    .core-aura {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.6);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .core-aura.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .is-idle .core-aura {
+      animation: corePulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes corePulse {
+      0%, 100% {
+        opacity: 0.75;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.06);
+      }
+    }
+
+    /* Diagonal light glint sweep across the crystal X */
+    .glint-sweep {
+      transform: translateX(-520px);
+      opacity: 0;
+    }
+
+    .glint-sweep.sweep-now {
+      animation: crystalSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes crystalSweep {
+      0% {
+        transform: translateX(-520px);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.75;
+      }
+      80% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateX(520px);
+        opacity: 0;
+      }
+    }
+
+    /* Subtle ambient shimmer on select facets when idle */
+    .is-idle .shimmer-facet-1 {
+      animation: facetShimmer 4.6s ease-in-out infinite;
+    }
+    .is-idle .shimmer-facet-2 {
+      animation: facetShimmer 5.4s ease-in-out 1.4s infinite;
+    }
+    .is-idle .shimmer-facet-3 {
+      animation: facetShimmer 4.9s ease-in-out 2.5s infinite;
+    }
+
+    @keyframes facetShimmer {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.13); }
+    }
+
+    /* Typography Reveal */
+    .brand-title {
+      opacity: 0;
+      transform: translateY(16px);
+      letter-spacing: 0.34em;
+      transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        letter-spacing 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .brand-title.revealed {
+      opacity: 1;
+      transform: translateY(0);
+      letter-spacing: 0.20em;
+    }
+
+    .brand-subtitle {
+      opacity: 0;
+      transform: translateY(12px);
+      letter-spacing: 0.36em;
+      transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
+        letter-spacing 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+    }
+
+    .brand-subtitle.revealed {
+      opacity: 1;
+      transform: translateY(0);
+      letter-spacing: 0.24em;
+    }
+
+    /* Expanding ignition shockwave ring */
+    .ignition-ring {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.05);
+    }
+
+    .ignition-ring.fire {
+      animation: shockwave 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shockwave {
+      0% {
+        opacity: 0.95;
+        transform: scale(0.05);
+        stroke-width: 4px;
+      }
+      70% {
+        opacity: 0.45;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.65);
+        stroke-width: 0.5px;
+      }
+    }
+  </style>
+</head>
+<body class="stage-backdrop relative w-screen h-screen flex items-center justify-center overflow-hidden">
+
+  <!-- Architectural Grid Overlay (Fades gracefully after assembly) -->
+  <div id="archGrid" class="arch-grid absolute inset-0 pointer-events-none opacity-100"></div>
+
+  <!-- Interactive Ambient Particle & Energy Spark Canvas -->
+  <canvas id="energyCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+  <!-- Centered Logo Lockup Container -->
+  <main id="logoStage" class="relative z-20 flex flex-col items-center justify-center px-6 w-full max-w-2xl">
+    
+    <!-- Faceted Geometric X Mark SVG -->
+    <div id="xWrapper" class="relative w-[240px] sm:w-[295px] md:w-[330px] aspect-square flex items-center justify-center transition-transform duration-300 ease-out">
+      <svg id="simulateXSvg" viewBox="0 0 500 500" class="w-full h-full overflow-visible drop-shadow-[0_18px_32px_rgba(15,35,68,0.10)]" aria-label="SIMULATE X ELECTRICAL Logo">
+        <defs>
+          <!-- Rich Crystalline Gradients matching the brand mark -->
+          <linearGradient id="gradNavyDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#193B6E" />
+            <stop offset="100%" stop-color="#0E2242" />
+          </linearGradient>
+
+          <linearGradient id="gradNavyTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1A4B7C" />
+            <stop offset="100%" stop-color="#228696" />
+          </linearGradient>
+
+          <linearGradient id="gradTealBright" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#48C3C2" />
+            <stop offset="55%" stop-color="#2597A0" />
+            <stop offset="100%" stop-color="#18597D" />
+          </linearGradient>
+
+          <linearGradient id="gradTealLower" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2A9FA6" />
+            <stop offset="100%" stop-color="#45C2C0" />
+          </linearGradient>
+
+          <linearGradient id="gradAmberLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3E5C78" />
+            <stop offset="48%" stop-color="#C79B4B" />
+            <stop offset="100%" stop-color="#DFB96B" />
+          </linearGradient>
+
+          <linearGradient id="gradAmberRight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C89B4B" />
+            <stop offset="52%" stop-color="#699B89" />
+            <stop offset="100%" stop-color="#38B5B7" />
+          </linearGradient>
+
+          <linearGradient id="gradBottomLeft" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#217D93" />
+            <stop offset="55%" stop-color="#194274" />
+            <stop offset="100%" stop-color="#102548" />
+          </linearGradient>
+
+          <radialGradient id="gradCoreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+            <stop offset="32%" stop-color="#9DF3FF" stop-opacity="0.65" />
+            <stop offset="70%" stop-color="#28A9B4" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#173766" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Diagonal Specular Glint Gradient -->
+          <linearGradient id="glintGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+            <stop offset="50%" stop-color="#E6FCFF" stop-opacity="0.62" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Glow Filter for Electric Pulse & Nodes -->
+          <filter id="electricGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3.5" result="blur1" />
+            <feGaussianBlur stdDeviation="8" result="blur2" />
+            <feMerge>
+              <feMergeNode in="blur2" />
+              <feMergeNode in="blur1" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="softNodeGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <!-- Clip path matching the exact silhouette of the X -->
+          <clipPath id="xSilhouetteClip">
+            <polygon points="95,62 192,62 250,152 308,62 405,62 303,218 405,374 308,374 250,284 192,374 95,374 197,218" />
+          </clipPath>
+        </defs>
+
+        <!-- Shockwave Ignition Ring -->
+        <circle id="ignitionRing" cx="250" cy="218" r="95" fill="none" stroke="#5CE1E6" class="ignition-ring" />
+
+        <!-- GROUP 1: FACETED CRYSTALLINE X POLYGONS -->
+        <g id="facetsGroup" clip-path="url(#xSilhouetteClip)">
+          <!-- === TOP-LEFT ARM === -->
+          <!-- Outer top navy wedge -->
+          <polygon class="facet" data-arm="tl" data-delay="40"
+            points="95,62 192,62 172,114" fill="url(#gradNavyDeep)" />
+          <!-- Upper ridge cyan-navy facet -->
+          <polygon class="facet shimmer-facet-1" data-arm="tl" data-delay="90"
+            points="192,62 250,152 172,114" fill="url(#gradNavyTeal)" />
+          <!-- Left outer edge dark navy -->
+          <polygon class="facet" data-arm="tl" data-delay="130"
+            points="95,62 172,114 148,144" fill="#183A6C" />
+          <!-- Warm golden-amber left flank facet -->
+          <polygon class="facet" data-arm="tl" data-delay="180"
+            points="148,144 172,114 197,218" fill="url(#gradAmberLeft)" />
+          <!-- Inner dark navy fold -->
+          <polygon class="facet" data-arm="tl" data-delay="150"
+            points="172,114 250,152 197,218" fill="#132D56" />
+
+          <!-- === TOP-RIGHT ARM === -->
+          <!-- Top-right bright cyan crown -->
+          <polygon class="facet shimmer-facet-2" data-arm="tr" data-delay="50"
+            points="308,62 405,62 328,114" fill="url(#gradTealBright)" />
+          <!-- Inner top-right luminous teal -->
+          <polygon class="facet" data-arm="tr" data-delay="100"
+            points="308,62 328,114 250,152" fill="#50C4C3" />
+          <!-- Far right deep navy-teal wedge -->
+          <polygon class="facet" data-arm="tr" data-delay="140"
+            points="405,62 328,114 303,218" fill="#194E7A" />
+          <!-- Inner upper-right crystal facet -->
+          <polygon class="facet shimmer-facet-1" data-arm="tr" data-delay="175"
+            points="250,152 328,114 303,218" fill="#2B99A2" />
+
+          <!-- === CENTRAL CORE DIAMOND FACETS === -->
+          <!-- Top triangle of core -->
+          <polygon class="facet" data-arm="core" data-delay="0"
+            points="250,152 197,218 250,218" fill="#1D5988" />
+          <polygon class="facet" data-arm="core" data-delay="0"
+            points="250,152 303,218 250,218" fill="#2B95A1" />
+          <!-- Bottom triangle of core -->
+          <polygon class="facet" data-arm="core" data-delay="20"
+            points="197,218 250,284 250,218" fill="#237B96" />
+          <polygon class="facet" data-arm="core" data-delay="20"
+            points="303,218 250,284 250,218" fill="#184776" />
+
+          <!-- === BOTTOM-LEFT ARM === -->
+          <!-- Inner upper-left teal facet -->
+          <polygon class="facet shimmer-facet-3" data-arm="bl" data-delay="110"
+            points="197,218 250,284 172,322" fill="#299AA3" />
+          <!-- Outer left cyan-teal edge -->
+          <polygon class="facet" data-arm="bl" data-delay="155"
+            points="197,218 172,322 95,374" fill="url(#gradBottomLeft)" />
+          <!-- Bottom-left deep navy base -->
+          <polygon class="facet" data-arm="bl" data-delay="200"
+            points="95,374 172,322 192,374" fill="#11284E" />
+          <!-- Inner bottom-left royal blue -->
+          <polygon class="facet" data-arm="bl" data-delay="170"
+            points="172,322 250,284 192,374" fill="#1B4D7E" />
+
+          <!-- === BOTTOM-RIGHT ARM === -->
+          <!-- Warm golden-amber right flank facet -->
+          <polygon class="facet" data-arm="br" data-delay="165"
+            points="303,218 352,292 328,322" fill="url(#gradAmberRight)" />
+          <!-- Inner bottom-right deep navy fold -->
+          <polygon class="facet" data-arm="br" data-delay="120"
+            points="303,218 328,322 250,284" fill="#163664" />
+          <!-- Lower-right teal-cyan wedge -->
+          <polygon class="facet shimmer-facet-2" data-arm="br" data-delay="190"
+            points="328,322 352,292 405,374" fill="url(#gradTealLower)" />
+          <!-- Bottom-right base teal -->
+          <polygon class="facet" data-arm="br" data-delay="215"
+            points="250,284 328,322 308,374" fill="#217E92" />
+          <polygon class="facet" data-arm="br" data-delay="230"
+            points="328,322 405,374 308,374" fill="#2CA3A8" />
+
+          <!-- Soft Luminous Core Aura Overlay -->
+          <circle id="coreAura" cx="250" cy="218" r="88" fill="url(#gradCoreGlow)" class="core-aura" />
+
+          <!-- Specular Light Sweep Rectangle -->
+          <rect id="glintSweep" x="150" y="20" width="120" height="420" fill="url(#glintGradient)" transform="rotate(24 250 218)" class="glint-sweep" />
+        </g>
+
+        <!-- GROUP 2: INTERNAL GEOMETRIC CIRCUITRY & FACET RIDGE WIREFRAMES -->
+        <g id="wireframeGroup" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Spine lines shooting along the 4 arms -->
+          <polyline class="circuit-line" stroke="#B7F4FF" stroke-width="2"
+            points="250,218 172,114 95,62" />
+          <polyline class="circuit-line" stroke="#E2FCFF" stroke-width="2.2"
+            points="250,218 328,114 405,62" />
+          <polyline class="circuit-line" stroke="#B7F4FF" stroke-width="2"
+            points="250,218 172,322 95,374" />
+          <polyline class="circuit-line" stroke="#B7F4FF" stroke-width="2"
+            points="250,218 328,322 405,374" />
+
+          <!-- Secondary internal crystal lattice lines -->
+          <polyline class="circuit-line" stroke="#8BE8F7" stroke-width="1.25"
+            points="172,114 197,218 172,322" />
+          <polyline class="circuit-line" stroke="#8BE8F7" stroke-width="1.25"
+            points="328,114 303,218 328,322" />
+          <polyline class="circuit-line" stroke="#8BE8F7" stroke-width="1.15"
+            points="172,114 250,152 328,114" />
+          <polyline class="circuit-line" stroke="#8BE8F7" stroke-width="1.15"
+            points="172,322 250,284 328,322" />
+
+          <!-- Central Square & Diamond Node Frame -->
+          <polygon class="circuit-line" stroke="#9DF3FF" stroke-width="1.4"
+            points="250,164 304,218 250,272 196,218" />
+          <rect class="circuit-line" stroke="#7CE4F5" stroke-width="1.25"
+            x="216" y="184" width="68" height="68" />
+        </g>
+
+        <!-- GROUP 3: FOUR CORNER CIRCUIT NODES AROUND CENTRAL PULSE -->
+        <g id="nodesGroup" filter="url(#softNodeGlow)">
+          <circle class="circuit-node" cx="216" cy="184" r="4.5" fill="#B8F7FF" />
+          <circle class="circuit-node" cx="284" cy="184" r="4.5" fill="#B8F7FF" />
+          <circle class="circuit-node" cx="216" cy="252" r="4.5" fill="#B8F7FF" />
+          <circle class="circuit-node" cx="284" cy="252" r="4.5" fill="#B8F7FF" />
+
+          <!-- Top & Bottom Diamond Tip Nodes -->
+          <circle class="circuit-node" cx="250" cy="164" r="3.2" fill="#E6FDFF" />
+          <circle class="circuit-node" cx="250" cy="272" r="3.2" fill="#E6FDFF" />
+        </g>
+
+        <!-- GROUP 4: CENTRAL ELECTRICAL PULSE / HEARTBEAT WAVEFORM -->
+        <g id="pulseGroup" filter="url(#electricGlow)">
+          <!-- Outer soft cyan aura stroke -->
+          <polyline id="pulseGlowLine"
+            points="197,218 231,218 249,179 251,257 269,218 303,218"
+            fill="none"
+            stroke="#5CE8F7"
+            stroke-width="6.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.55"
+            class="pulse-base" />
+
+          <!-- Crisp bright white-cyan core electrical trace -->
+          <polyline id="pulseCoreLine"
+            points="197,218 231,218 249,179 251,257 269,218 303,218"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="pulse-base" />
+
+          <!-- Idle traveling electric surge highlight -->
+          <polyline id="pulseSurgeLine"
+            points="197,218 231,218 249,179 251,257 269,218 303,218"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="4.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="pulse-surge" />
+        </g>
+
+        <!-- Center Ignition Spark Dot -->
+        <circle id="centerSpark" cx="250" cy="218" r="0" fill="#FFFFFF" filter="url(#electricGlow)" />
+      </svg>
+    </div>
+
+    <!-- Brand Typography Lockup -->
+    <div class="mt-2 sm:mt-3 text-center flex flex-col items-center">
+      <h1 id="brandTitle" class="brand-title text-[#111315] font-semibold text-2xl sm:text-3xl md:text-[34px] uppercase leading-tight">
+        SIMULATE X
+      </h1>
+      <p id="brandSubtitle" class="brand-subtitle text-[#1D2024] font-medium text-xs sm:text-sm md:text-[15px] uppercase mt-2">
+        (ELECTRICAL)
+      </p>
+    </div>
+  </main>
+
+  <!-- Discreet Bottom-Right Replay Control -->
+  <div class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-30">
+    <button
+      id="replayBtn"
+      type="button"
+      aria-label="Replay Opening Animation"
+      class="group flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/70 hover:bg-white/95 active:scale-95 backdrop-blur-md border border-[#173766]/15 text-[#173766] text-xs font-medium tracking-wider uppercase shadow-[0_4px_16px_rgba(23,55,102,0.06)] transition-all duration-200 cursor-pointer"
+    >
+      <svg class="w-3.5 h-3.5 text-[#22959E] transition-transform duration-500 group-hover:-rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>Replay Animation</span>
+    </button>
+  </div>
+
+  <script>
+    /**
+     * SIMULATE X (ELECTRICAL) — Choreographed Opening Splash Controller
+     * Manages:
+     * 1. High-DPI Particle & Spark Canvas (bursts on ignition + ambient floating motes)
+     * 2. Multi-stage SVG choreography (0.0s -> 3.2s)
+     * 3. Subtle interactive 3D tilt parallax on mouse/touch move once assembled
+     * 4. Instant clean replay capability
+     */
+
+    (function () {
+      const canvas = document.getElementById('energyCanvas');
+      const ctx = canvas.getContext('2d');
+      const logoStage = document.getElementById('logoStage');
+      const xWrapper = document.getElementById('xWrapper');
+      const archGrid = document.getElementById('archGrid');
+      const replayBtn = document.getElementById('replayBtn');
+
+      // SVG Elements
+      const facets = Array.from(document.querySelectorAll('.facet'));
+      const circuitLines = Array.from(document.querySelectorAll('.circuit-line'));
+      const circuitNodes = Array.from(document.querySelectorAll('.circuit-node'));
+      const pulseGlowLine = document.getElementById('pulseGlowLine');
+      const pulseCoreLine = document.getElementById('pulseCoreLine');
+      const centerSpark = document.getElementById('centerSpark');
+      const ignitionRing = document.getElementById('ignitionRing');
+      const coreAura = document.getElementById('coreAura');
+      const glintSweep = document.getElementById('glintSweep');
+      const brandTitle = document.getElementById('brandTitle');
+      const brandSubtitle = document.getElementById('brandSubtitle');
+
+      let scheduledTimers = [];
+      let particles = [];
+      let ambientMotes = [];
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let isIdlePhase = false;
+
+      // Resize canvas cleanly for crisp Retina/4K rendering
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Get exact screen center of the X core diamond
+      function getCoreScreenPosition() {
+        const rect = xWrapper.getBoundingClientRect();
+        return {
+          x: rect.left + rect.width * 0.5,
+          y: rect.top + rect.height * 0.436 // matches SVG y=218/500
+        };
+      }
+
+      // Spawn electric spark burst from the central node
+      function spawnSparkBurst(count, speedScale = 1) {
+        const origin = getCoreScreenPosition();
+        const palette = ['#22959E', '#41B8B9', '#173766', '#C59A4B', '#7CE8F5'];
+
+        for (let i = 0; i < count; i++) {
+          // Bias some particles along the 45° / 135° / 225° / 315° X diagonals
+          const isDiagonal = i % 2 === 0;
+          const baseAngles = [-Math.PI / 4, Math.PI / 4, (3 * Math.PI) / 4, (-3 * Math.PI) / 4];
+          const angle = isDiagonal
+            ? baseAngles[i % 4] + (Math.random() - 0.5) * 0.35
+            : Math.random() * Math.PI * 2;
+
+          const speed = (2.2 + Math.random() * 6.5) * speedScale;
+          particles.push({
+            x: origin.x,
+            y: origin.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 1.4 + Math.random() * 2.4,
+            alpha: 1,
+            decay: 0.016 + Math.random() * 0.018,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      // Initialize subtle ambient floating energy motes for Stage 4 (Live Idle)
+      function initAmbientMotes() {
+        ambientMotes = [];
+        const colors = ['rgba(34, 149, 158, 0.35)', 'rgba(23, 55, 102, 0.25)', 'rgba(197, 154, 75, 0.30)'];
+        for (let i = 0; i < 22; i++) {
+          ambientMotes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: -0.15 - Math.random() * 0.32,
+            r: 1.2 + Math.random() * 2.1,
+            phase: Math.random() * Math.PI * 2,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      initAmbientMotes();
+
+      // Main Canvas Render Loop
+      function renderCanvas() {
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Render active burst sparks
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 2. Render subtle ambient motes when in live idle state
+        if (isIdlePhase) {
+          for (let i = 0; i < ambientMotes.length; i++) {
+            const m = ambientMotes[i];
+            m.x += m.vx;
+            m.y += m.vy;
+            m.phase += 0.02;
+
+            if (m.y < -20) m.y = height + 20;
+            if (m.x < -20) m.x = width + 20;
+            if (m.x > width + 20) m.x = -20;
+
+            const pulseAlpha = 0.45 + 0.55 * Math.sin(m.phase);
+            ctx.save();
+            ctx.globalAlpha = pulseAlpha;
+            ctx.fillStyle = m.color;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(renderCanvas);
+      }
+
+      // Helper to register timeouts so replay clears everything cleanly
+      function later(fn, delay) {
+        const id = setTimeout(fn, delay);
+        scheduledTimers.push(id);
+        return id;
+      }
+
+      function clearAllTimers() {
+        scheduledTimers.forEach(id => clearTimeout(id));
+        scheduledTimers = [];
+      }
+
+      // Reset all visual elements to initial pre-ignition state
+      function resetSequence() {
+        clearAllTimers();
+        isIdlePhase = false;
+        logoStage.classList.remove('is-idle');
+        archGrid.style.opacity = '1';
+
+        // Reset ignition spark & ring
+        centerSpark.setAttribute('r', '0');
+        ignitionRing.classList.remove('fire');
+        void ignitionRing.offsetWidth; // force reflow
+
+        // Reset central pulse waveform
+        pulseGlowLine.classList.remove('drawn');
+        pulseCoreLine.classList.remove('drawn');
+
+        // Reset core aura & glint
+        coreAura.classList.remove('active');
+        glintSweep.classList.remove('sweep-now');
+        void glintSweep.offsetWidth;
+
+        // Reset facets to outward displaced origins per arm so they assemble inward with precision
+        const offsets = {
+          tl: 'translate(-22px, -22px) scale(0.88)',
+          tr: 'translate(22px, -22px) scale(0.88)',
+          bl: 'translate(-22px, 22px) scale(0.88)',
+          br: 'translate(22px, 22px) scale(0.88)',
+          core: 'translate(0px, 0px) scale(0.72)'
+        };
+
+        facets.forEach(facet => {
+          facet.classList.remove('assembled');
+          const arm = facet.getAttribute('data-arm') || 'core';
+          facet.style.transform = offsets[arm];
+        });
+
+        // Reset circuit lines & nodes
+        circuitLines.forEach(line => line.classList.remove('active'));
+        circuitNodes.forEach(node => node.classList.remove('active'));
+
+        // Reset typography
+        brandTitle.classList.remove('revealed');
+        brandSubtitle.classList.remove('revealed');
+      }
+
+      // Execute the 4-Stage Choreographed Opening Sequence
+      function playOpeningSequence() {
+        resetSequence();
+
+        // ============================================================
+        // STAGE 1 (0.0s – 0.8s): Spark & Core Ignition
+        // ============================================================
+        later(() => {
+          centerSpark.setAttribute('r', '6.5');
+          ignitionRing.classList.add('fire');
+          spawnSparkBurst(26, 0.85);
+        }, 60);
+
+        later(() => {
+          // Draw the central electrical heartbeat waveform
+          pulseGlowLine.classList.add('drawn');
+          pulseCoreLine.classList.add('drawn');
+          coreAura.classList.add('active');
+        }, 180);
+
+        later(() => {
+          // Illuminate the 4 corner diamond circuit nodes
+          circuitNodes.forEach((node, idx) => {
+            later(() => node.classList.add('active'), idx * 45);
+          });
+          centerSpark.setAttribute('r', '0');
+        }, 420);
+
+        // ============================================================
+        // STAGE 2 (0.6s – 1.8s): Crystalline Facet Assembly
+        // ============================================================
+        later(() => {
+          // Diagonal energy burst along the 4 arms
+          spawnSparkBurst(38, 1.25);
+
+          facets.forEach(facet => {
+            const delay = parseInt(facet.getAttribute('data-delay') || '0', 10);
+            later(() => {
+              facet.classList.add('assembled');
+              facet.style.transform = 'translate(0px, 0px) scale(1)';
+            }, delay);
+          });
+        }, 620);
+
+        // Specular light-glint sweep across the assembled crystal facets
+        later(() => {
+          glintSweep.classList.add('sweep-now');
+        }, 1350);
+
+        // ============================================================
+        // STAGE 3 (1.5s – 2.6s): Circuitry & Typography Reveal
+        // ============================================================
+        later(() => {
+          circuitLines.forEach((line, index) => {
+            later(() => {
+              line.classList.add('active');
+            }, index * 55);
+          });
+        }, 1480);
+
+        later(() => {
+          brandTitle.classList.add('revealed');
+          brandSubtitle.classList.add('revealed');
+          // Softly fade the background architectural grid once logo is established
+          archGrid.style.opacity = '0.35';
+        }, 1780);
+
+        // ============================================================
+        // STAGE 4 (2.7s+): Ambient Live Idle State
+        // ============================================================
+        later(() => {
+          isIdlePhase = true;
+          logoStage.classList.add('is-idle');
+        }, 2750);
+      }
+
+      // Subtle interactive parallax tilt on pointer move
+      function handlePointerMove(e) {
+        if (!isIdlePhase) return;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const normX = (clientX / width - 0.5) * 2;
+        const normY = (clientY / height - 0.5) * 2;
+
+        xWrapper.style.transform = `perspective(900px) rotateY(${normX * 5}deg) rotateX(${-normY * 5}deg)`;
+      }
+
+      function handlePointerLeave() {
+        xWrapper.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+      }
+
+      window.addEventListener('mousemove', handlePointerMove, { passive: true });
+      window.addEventListener('touchmove', handlePointerMove, { passive: true });
+      window.addEventListener('mouseleave', handlePointerLeave);
+
+      // Replay button interaction
+      replayBtn.addEventListener('click', () => {
+        xWrapper.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+        playOpeningSequence();
+      });
+
+      // Start on window load
+      window.addEventListener('load', () => {
+        renderCanvas();
+        playOpeningSequence();
+      });
+    })();
+  </script>
+</body>
+</html>

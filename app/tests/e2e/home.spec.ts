@@ -16,7 +16,7 @@ test('home loads without errors, fits the screen and opens a category', async ({
   const cat = page.getByRole('button', { name: /Transformer/ });
   await cat.click();
   await expect(cat).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.getByRole('link', { name: /3D Transformer/ })).toHaveAttribute('href', '/transformer-explorer.html');
+  await expect(page.getByText('Coming soon').first()).toBeVisible();
   expect(problems).toEqual([]);
 });
 

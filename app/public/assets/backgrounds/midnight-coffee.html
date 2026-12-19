@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* sx-embed: quality cap, no audio, pausable animation, theme flag */
+(function(){var q=new URLSearchParams(location.search),cap=parseFloat(q.get('dpr')||'1.5'),real=window.devicePixelRatio||1;
+try{Object.defineProperty(window,'devicePixelRatio',{get:function(){return Math.min(real,cap)}})}catch(e){}
+window.AudioContext=window.webkitAudioContext=undefined;
+var paused=false,queue=[],raf=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raf(cb)};
+addEventListener('message',function(e){var d=e.data||{};if(d.type==='sx-pause')paused=true;else if(d.type==='sx-resume'&&paused){paused=false;var l=queue;queue=[];l.forEach(function(f){raf(f)})}});
+var t=q.get('theme')==='light'?'light':'dark';document.documentElement.setAttribute('data-sx-theme',t);if(t==='dark')document.documentElement.classList.add('dark');
+})();</script><style>@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2")}*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.block{display:block}.hidden{display:none}.resize{resize:both}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}html,body{margin:0;overflow:hidden}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aesthetic Midnight-Navy &amp; Roasted-Coffee Nature Study Ambiance &amp; Ambient Music Background</title>
+    <style>
+        /* Strict unobstructed 100vw x 100vh passive viewport with zero scrollbars */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #060a14;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 100% Passive, Unobstructed Full-Screen Midnight-Navy & Roasted-Coffee Nature Study Canvas -->
+    <canvas id="natureStudyCanvas"></canvas>
+
+    <script>
+        /**
+         * Aesthetic Midnight-Navy & Roasted-Coffee Nature Study Ambiance & Procedural Soundscape
+         *
+         * Purely unobstructed full-screen ambient background:
+         * - Zero text, zero buttons, zero UI overlays, and zero pointer/touch hover interactions.
+         * - Deep midnight sapphire-navy (#060a14) & slate-indigo (#0d1626) twilight sky
+         *   melting into a warm roasted-coffee (#1f1612 / #362419) & golden caramel (#c88a4b)
+         *   horizon mist over a glassy reflection lake.
+         * - Multi-plane Depth-of-Field nature elements:
+         *   1) Distant optically blurred (blur 5px) rolling ridges, coastal cliffs & twilight mist.
+         *   2) Midground optically blurred (blur 2px) lakeside pines, a minimal wooden dock/pavilion
+         *      silhouette with a single warm coffee-amber lantern glow, and framing willow/pine
+         *      branches along the upper outer edges.
+         *   3) Foreground crisp dark coffee-obsidian (#070505) smooth stones, lakeside reeds, and
+         *      gently swaying grass blades tucked cleanly into the bottom corners.
+         *   4) Three depth planes of slow-drifting bokeh orbs (soft sapphire-blue #38bdf8,
+         *      warm latte-cream #f3d5b5, and roasted caramel-amber #d98a3c) plus delicate firefly/mist
+         *      motes and an organic film grain texture overlay.
+         * - Procedural Web Audio API smooth ambient study music:
+         *   Low-pass filtered felt-piano / Rhodes chords (Dmaj7 -> C#m7 -> Bm7 -> Amaj7) with
+         *   stereo feedback delay, LFO-modulated lakeside breeze & gentle water lapping, and
+         *   ultra-soft pentatonic harmonic bell notes.
+         */
+        window.onload = function () {
+            const canvas = document.getElementById('natureStudyCanvas');
+            const ctx = canvas.getContext('2d', { alpha: false });
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Offscreen cached layers for tactile film grain, blurred distant/midground nature & bokeh sprites
+            let grainPattern = null;
+            let distantRidgesDofCanvas = null;
+            let midgroundLakesideDofCanvas = null;
+            let bokehSprites = {};
+
+            // Animated scene collections & responsive layout
+            let stars = [];
+            let bokehOrbs = [];
+            let foregroundReeds = [];
+            let sceneLayout = null;
+
+            /**
+             * Deterministic pseudo-random helper for consistent placement across resizes
+             */
+            function seededRandom(seed) {
+                const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+                return x - Math.floor(x);
+            }
+
+            /**
+             * Procedural Web Audio API Midnight Lakeside & Lo-Fi Study Soundscape Engine
+             * Synthesizes warm felt-piano chords (Dmaj7 -> C#m7 -> Bm7 -> Amaj7), stereo delay,
+             * gentle lakeside breeze & soft water lapping, and sparse pentatonic bell harmonics.
+             */
+            const StudyAudioEngine = (function () {
+                let audioCtx = null;
+                let masterGain = null;
+                let chordBus = null;
+                let isStarted = false;
+                let chordStep = 0;
+
+                // Warm, contemplative A-major / F#-minor study chord progression:
+                // Dmaj7 -> C#m7 -> Bm7 -> Amaj7
+                const progression = [
+                    [146.83, 220.00, 277.18, 329.63, 415.30], // Dmaj7 (D3, A3, C#4, E4, G#4)
+                    [138.59, 207.65, 246.94, 329.63, 415.30], // C#m7 (C#3, G#3, B3, E4, G#4)
+                    [123.47, 185.00, 220.00, 293.66, 369.99], // Bm7 (B2, F#3, A3, D4, F#4)
+                    [110.00, 164.81, 207.65, 277.18, 329.63]  // Amaj7 (A2, E3, G#3, C#4, E4)
+                ];
+
+                // A-major / F#-minor pentatonic upper harmonics for delicate bell overtones
+                const pentatonicBells = [554.37, 659.25, 739.99, 830.61, 987.77, 1108.73];
+
+                function createLakesideNoiseBuffer(context, durationSec) {
+                    const sampleRate = context.sampleRate;
+                    const length = Math.floor(sampleRate * durationSec);
+                    const buffer = context.createBuffer(2, length, sampleRate);
+
+                    for (let ch = 0; ch < 2; ch++) {
+                        const data = buffer.getChannelData(ch);
+                        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                        let brown = 0;
+
+                        for (let i = 0; i < length; i++) {
+                            const white = Math.random() * 2 - 1;
+                            // Pink noise for soft nocturnal breeze & shoreline lapping shimmer
+                            b0 = 0.99886 * b0 + white * 0.0555179;
+                            b1 = 0.99332 * b1 + white * 0.0750759;
+                            b2 = 0.96900 * b2 + white * 0.1538520;
+                            b3 = 0.86650 * b3 + white * 0.3104856;
+                            b4 = 0.55000 * b4 + white * 0.5329522;
+                            b5 = -0.7616 * b5 - white * 0.0168980;
+                            const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.032;
+                            b6 = white * 0.115926;
+
+                            // Brown noise for deep warm water undertone
+                            brown = (brown + 0.02 * white) / 1.02;
+                            data[i] = pink * 0.52 + brown * 0.18;
+                        }
+                    }
+                    return buffer;
+                }
+
+                function triggerFeltChord(freqs) {
+                    if (!audioCtx || audioCtx.state !== 'running') return;
+                    const now = audioCtx.currentTime;
+                    const chordDuration = 5.8;
+
+                    freqs.forEach((freq, idx) => {
+                        const startTime = now + idx * 0.065;
+
+                        const osc1 = audioCtx.createOscillator();
+                        const osc2 = audioCtx.createOscillator();
+                        osc1.type = 'sine';
+                        osc2.type = 'triangle';
+
+                        const detuneCents = Math.sin(now * 0.6 + idx) * 3.0;
+                        osc1.frequency.setValueAtTime(freq, startTime);
+                        osc2.frequency.setValueAtTime(freq, startTime);
+                        osc1.detune.setValueAtTime(detuneCents, startTime);
+                        osc2.detune.setValueAtTime(-detuneCents - 1.8, startTime);
+
+                        const noteFilter = audioCtx.createBiquadFilter();
+                        noteFilter.type = 'lowpass';
+                        noteFilter.frequency.setValueAtTime(590, startTime);
+                        noteFilter.frequency.exponentialRampToValueAtTime(300, startTime + chordDuration);
+                        noteFilter.Q.setValueAtTime(0.6, startTime);
+
+                        const osc2Gain = audioCtx.createGain();
+                        osc2Gain.gain.setValueAtTime(0.18, startTime);
+
+                        const envGain = audioCtx.createGain();
+                        const peakGain = idx === 0 ? 0.038 : 0.024;
+                        envGain.gain.setValueAtTime(0.0001, startTime);
+                        envGain.gain.linearRampToValueAtTime(peakGain, startTime + 0.48);
+                        envGain.gain.exponentialRampToValueAtTime(0.0001, startTime + chordDuration);
+
+                        osc1.connect(noteFilter);
+                        osc2.connect(osc2Gain);
+                        osc2Gain.connect(noteFilter);
+                        noteFilter.connect(envGain);
+                        envGain.connect(chordBus);
+
+                        osc1.start(startTime);
+                        osc2.start(startTime);
+                        osc1.stop(startTime + chordDuration + 0.15);
+                        osc2.stop(startTime + chordDuration + 0.15);
+                    });
+                }
+
+                function triggerSoftBellHarmonic() {
+                    if (!audioCtx || audioCtx.state !== 'running') return;
+                    const now = audioCtx.currentTime;
+                    const freq = pentatonicBells[Math.floor(Math.random() * pentatonicBells.length)];
+
+                    const osc = audioCtx.createOscillator();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(880, now);
+
+                    const env = audioCtx.createGain();
+                    env.gain.setValueAtTime(0.0001, now);
+                    env.gain.linearRampToValueAtTime(0.009, now + 0.32);
+                    env.gain.exponentialRampToValueAtTime(0.0001, now + 3.1);
+
+                    osc.connect(filter);
+                    filter.connect(env);
+                    env.connect(chordBus);
+
+                    osc.start(now);
+                    osc.stop(now + 3.2);
+                }
+
+                function initGraph() {
+                    if (isStarted) return;
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+
+                    audioCtx = new AudioContextClass();
+                    isStarted = true;
+
+                    masterGain = audioCtx.createGain();
+                    masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                    masterGain.gain.linearRampToValueAtTime(0.85, audioCtx.currentTime + 2.8);
+                    masterGain.connect(audioCtx.destination);
+
+                    // Warm Chord Bus with low-pass & stereo feedback delay
+                    chordBus = audioCtx.createGain();
+                    chordBus.gain.setValueAtTime(0.86, audioCtx.currentTime);
+
+                    const masterLowpass = audioCtx.createBiquadFilter();
+                    masterLowpass.type = 'lowpass';
+                    masterLowpass.frequency.setValueAtTime(640, audioCtx.currentTime);
+
+                    const delayL = audioCtx.createDelay(1.0);
+                    const delayR = audioCtx.createDelay(1.0);
+                    delayL.delayTime.setValueAtTime(0.39, audioCtx.currentTime);
+                    delayR.delayTime.setValueAtTime(0.58, audioCtx.currentTime);
+
+                    const feedbackL = audioCtx.createGain();
+                    const feedbackR = audioCtx.createGain();
+                    feedbackL.gain.setValueAtTime(0.30, audioCtx.currentTime);
+                    feedbackR.gain.setValueAtTime(0.30, audioCtx.currentTime);
+
+                    const wetGain = audioCtx.createGain();
+                    wetGain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+
+                    const merger = audioCtx.createChannelMerger(2);
+
+                    chordBus.connect(masterLowpass);
+                    masterLowpass.connect(masterGain);
+
+                    masterLowpass.connect(delayL);
+                    masterLowpass.connect(delayR);
+                    delayL.connect(feedbackL);
+                    feedbackL.connect(delayR);
+                    delayR.connect(feedbackR);
+                    feedbackR.connect(delayL);
+
+                    delayL.connect(merger, 0, 0);
+                    delayR.connect(merger, 0, 1);
+                    merger.connect(wetGain);
+                    wetGain.connect(masterGain);
+
+                    // Gentle lakeside night breeze & soft water lapping bed
+                    const lakeBuffer = createLakesideNoiseBuffer(audioCtx, 7.5);
+                    const lakeSource = audioCtx.createBufferSource();
+                    lakeSource.buffer = lakeBuffer;
+                    lakeSource.loop = true;
+
+                    const breezeFilter = audioCtx.createBiquadFilter();
+                    breezeFilter.type = 'bandpass';
+                    breezeFilter.frequency.setValueAtTime(480, audioCtx.currentTime);
+                    breezeFilter.Q.setValueAtTime(0.45, audioCtx.currentTime);
+
+                    // Slow LFO mimicking gentle shoreline water lapping & night breeze swells
+                    const lapLfo = audioCtx.createOscillator();
+                    lapLfo.type = 'sine';
+                    lapLfo.frequency.setValueAtTime(0.11, audioCtx.currentTime);
+                    const lapLfoDepth = audioCtx.createGain();
+                    lapLfoDepth.gain.setValueAtTime(170, audioCtx.currentTime);
+                    lapLfo.connect(lapLfoDepth);
+                    lapLfoDepth.connect(breezeFilter.frequency);
+                    lapLfo.start();
+
+                    const lakeGain = audioCtx.createGain();
+                    lakeGain.gain.setValueAtTime(0.021, audioCtx.currentTime);
+
+                    lakeSource.connect(breezeFilter);
+                    breezeFilter.connect(lakeGain);
+                    lakeGain.connect(masterGain);
+                    lakeSource.start();
+
+                    // Warm deep ambient sub-pad (A1 / E2 fifth)
+                    [55.00, 82.41].forEach((subFreq, i) => {
+                        const subOsc = audioCtx.createOscillator();
+                        subOsc.type = 'sine';
+                        subOsc.frequency.setValueAtTime(subFreq, audioCtx.currentTime);
+
+                        const subFilter = audioCtx.createBiquadFilter();
+                        subFilter.type = 'lowpass';
+                        subFilter.frequency.setValueAtTime(150, audioCtx.currentTime);
+
+                        const subGain = audioCtx.createGain();
+                        subGain.gain.setValueAtTime(i === 0 ? 0.024 : 0.013, audioCtx.currentTime);
+
+                        subOsc.connect(subFilter);
+                        subFilter.connect(subGain);
+                        subGain.connect(masterGain);
+                        subOsc.start();
+                    });
+
+                    const playStep = () => {
+                        if (audioCtx && audioCtx.state === 'running') {
+                            triggerFeltChord(progression[chordStep % progression.length]);
+                            chordStep++;
+                        }
+                    };
+
+                    playStep();
+                    setInterval(playStep, 5200);
+
+                    // Occasional ultra-soft pentatonic harmonic bell notes every ~9 seconds
+                    setInterval(() => {
+                        if (Math.random() > 0.30) {
+                            triggerSoftBellHarmonic();
+                        }
+                    }, 9000);
+                }
+
+                function tryStartOrResume() {
+                    if (!isStarted) {
+                        initGraph();
+                    }
+                    if (audioCtx && audioCtx.state === 'suspended') {
+                        audioCtx.resume().then(() => {
+                            if (chordStep === 0) {
+                                triggerFeltChord(progression[0]);
+                                chordStep = 1;
+                            }
+                        }).catch(() => {});
+                    }
+                }
+
+                return {
+                    start: tryStartOrResume
+                };
+            })();
+
+            // Auto-start on load, plus silent one-time browser policy unlock if suspended
+            StudyAudioEngine.start();
+            const unlockOnce = () => {
+                StudyAudioEngine.start();
+                window.removeEventListener('pointerdown', unlockOnce);
+                window.removeEventListener('keydown', unlockOnce);
+            };
+            window.addEventListener('pointerdown', unlockOnce, { passive: true });
+            window.addEventListener('keydown', unlockOnce, { passive: true });
+
+            /**
+             * Generates a subtle tactile organic film grain texture pattern
+             */
+            function createFilmGrainPattern() {
+                const size = 140;
+                const gCanvas = document.createElement('canvas');
+                gCanvas.width = size;
+                gCanvas.height = size;
+                const gctx = gCanvas.getContext('2d');
+                const imgData = gctx.createImageData(size, size);
+                const data = imgData.data;
+
+                for (let i = 0; i < data.length; i += 4) {
+                    const v = 180 + Math.floor(Math.random() * 75);
+                    data[i] = v;
+                    data[i + 1] = Math.floor(v * 0.88);
+                    data[i + 2] = Math.floor(v * 0.78);
+                    data[i + 3] = 7; // ~2.7% alpha warm organic film grain
+                }
+                gctx.putImageData(imgData, 0, 0);
+                grainPattern = ctx.createPattern(gCanvas, 'repeat');
+            }
+
+            /**
+             * Pre-renders soft aperture bokeh discs & firefly/mist motes in sapphire-blue,
+             * warm latte-cream, and roasted caramel-amber tones
+             */
+            function createBokehSprites() {
+                const configs = [
+                    { key: 'sapphireAperture', rgb: '56, 189, 248', isDisc: true, size: 150 },
+                    { key: 'latteAperture', rgb: '243, 213, 181', isDisc: true, size: 150 },
+                    { key: 'caramelAperture', rgb: '217, 138, 60', isDisc: true, size: 150 },
+                    { key: 'latteMote', rgb: '243, 213, 181', isDisc: false, size: 78 },
+                    { key: 'caramelFirefly', rgb: '217, 138, 60', isDisc: false, size: 84 },
+                    { key: 'sapphireMote', rgb: '56, 189, 248', isDisc: false, size: 72 }
+                ];
+
+                bokehSprites = {};
+                configs.forEach(cfg => {
+                    const c = document.createElement('canvas');
+                    c.width = cfg.size;
+                    c.height = cfg.size;
+                    const sctx = c.getContext('2d');
+                    const half = cfg.size * 0.5;
+                    const grad = sctx.createRadialGradient(half, half, 0, half, half, half);
+
+                    if (cfg.isDisc) {
+                        grad.addColorStop(0.0, `rgba(${cfg.rgb}, 0.11)`);
+                        grad.addColorStop(0.68, `rgba(${cfg.rgb}, 0.18)`);
+                        grad.addColorStop(0.87, `rgba(${cfg.rgb}, 0.30)`);
+                        grad.addColorStop(0.96, `rgba(${cfg.rgb}, 0.04)`);
+                        grad.addColorStop(1.0, `rgba(${cfg.rgb}, 0)`);
+                    } else {
+                        grad.addColorStop(0.0, `rgba(${cfg.rgb}, 0.95)`);
+                        grad.addColorStop(0.28, `rgba(${cfg.rgb}, 0.40)`);
+                        grad.addColorStop(0.65, `rgba(${cfg.rgb}, 0.09)`);
+                        grad.addColorStop(1.0, `rgba(${cfg.rgb}, 0)`);
+                    }
+
+                    sctx.fillStyle = grad;
+                    sctx.fillRect(0, 0, cfg.size, cfg.size);
+                    bokehSprites[cfg.key] = c;
+                });
+            }
+
+            /**
+             * Helper to draw a serene stylized pine tree silhouette on a given context
+             */
+            function drawPineSilhouette(targetCtx, x, baseY, treeH, treeW, color) {
+                targetCtx.fillStyle = color;
+                const tiers = 4;
+                for (let t = 0; t < tiers; t++) {
+                    const fracTop = t / tiers;
+                    const fracBot = (t + 1.32) / tiers;
+                    const yTop = baseY - treeH * (1 - fracTop * 0.72);
+                    const yBot = baseY - treeH * Math.max(0.06, 1 - fracBot * 0.76);
+                    const tierHalfW = treeW * (0.23 + (t / tiers) * 0.34);
+
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(x, yTop);
+                    targetCtx.quadraticCurveTo(x + tierHalfW * 0.48, (yTop + yBot) * 0.58, x + tierHalfW, yBot);
+                    targetCtx.quadraticCurveTo(x, yBot - treeH * 0.025, x - tierHalfW, yBot);
+                    targetCtx.quadraticCurveTo(x - tierHalfW * 0.48, (yTop + yBot) * 0.58, x, yTop);
+                    targetCtx.closePath();
+                    targetCtx.fill();
+                }
+
+                targetCtx.fillRect(x - treeW * 0.042, baseY - treeH * 0.12, treeW * 0.084, treeH * 0.14);
+            }
+
+            /**
+             * Helper to draw delicate overhanging willow/pine branches framing upper outer corners
+             */
+            function drawFramingBranches(targetCtx, isPortrait) {
+                targetCtx.save();
+                targetCtx.strokeStyle = '#090707';
+                targetCtx.fillStyle = '#090707';
+                targetCtx.lineCap = 'round';
+
+                const spanW = isPortrait ? width * 0.24 : width * 0.20;
+                const spanH = isPortrait ? height * 0.18 : height * 0.24;
+
+                // Top-left sweeping branch + slender weeping willow fronds
+                targetCtx.lineWidth = isPortrait ? 3.2 : 4.2;
+                targetCtx.beginPath();
+                targetCtx.moveTo(-10, height * 0.04);
+                targetCtx.quadraticCurveTo(spanW * 0.52, height * 0.08, spanW, height * 0.14);
+                targetCtx.stroke();
+
+                targetCtx.lineWidth = isPortrait ? 1.8 : 2.2;
+                targetCtx.beginPath();
+                targetCtx.moveTo(spanW * 0.35, height * 0.065);
+                targetCtx.quadraticCurveTo(spanW * 0.65, height * 0.04, spanW * 0.86, height * 0.07);
+                targetCtx.stroke();
+
+                const leftFronds = 7;
+                for (let i = 0; i < leftFronds; i++) {
+                    const t = (i + 1) / (leftFronds + 1);
+                    const fx = spanW * (0.14 + t * 0.80);
+                    const fy = height * (0.05 + t * 0.085);
+                    const fLen = spanH * (0.42 + seededRandom(i * 4.1 + 3) * 0.48);
+
+                    targetCtx.lineWidth = 1.1;
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(fx, fy);
+                    targetCtx.quadraticCurveTo(fx - 4, fy + fLen * 0.55, fx + 3, fy + fLen);
+                    targetCtx.stroke();
+
+                    // Tiny tapered leaf clusters along frond
+                    for (let l = 1; l <= 4; l++) {
+                        const ly = fy + (l / 4.5) * fLen;
+                        targetCtx.beginPath();
+                        targetCtx.ellipse(fx + (l % 2 === 0 ? 2.5 : -2.5), ly, 1.4, 3.8, l % 2 === 0 ? 0.35 : -0.35, 0, Math.PI * 2);
+                        targetCtx.fill();
+                    }
+                }
+
+                // Top-right sweeping branch + weeping fronds
+                targetCtx.lineWidth = isPortrait ? 3.0 : 3.8;
+                targetCtx.beginPath();
+                targetCtx.moveTo(width + 10, height * 0.06);
+                targetCtx.quadraticCurveTo(width - spanW * 0.48, height * 0.09, width - spanW * 0.92, height * 0.15);
+                targetCtx.stroke();
+
+                const rightFronds = 6;
+                for (let i = 0; i < rightFronds; i++) {
+                    const t = (i + 1) / (rightFronds + 1);
+                    const fx = width - spanW * (0.15 + t * 0.72);
+                    const fy = height * (0.065 + t * 0.075);
+                    const fLen = spanH * (0.38 + seededRandom(i * 5.3 + 17) * 0.44);
+
+                    targetCtx.lineWidth = 1.1;
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(fx, fy);
+                    targetCtx.quadraticCurveTo(fx + 4, fy + fLen * 0.55, fx - 3, fy + fLen);
+                    targetCtx.stroke();
+
+                    for (let l = 1; l <= 4; l++) {
+                        const ly = fy + (l / 4.5) * fLen;
+                        targetCtx.beginPath();
+                        targetCtx.ellipse(fx + (l % 2 === 0 ? -2.5 : 2.5), ly, 1.4, 3.8, l % 2 === 0 ? -0.35 : 0.35, 0, Math.PI * 2);
+                        targetCtx.fill();
+                    }
+                }
+
+                targetCtx.restore();
+            }
+
+            /**
+             * Pre-renders the two optically blurred Depth-of-Field nature layers:
+             * 1) Distant layer (blur 5px): Soft rolling ridges & serene coastal/lake cliffs
+             * 2) Midground layer (blur 2px): Quiet lakeside silhouette pines, minimal wooden dock/pavilion,
+             *    and delicate framing branches
+             */
+            function renderBlurredNatureLayers() {
+                const pw = Math.max(1, Math.floor(width * dpr));
+                const ph = Math.max(1, Math.floor(height * dpr));
+                const isPortrait = height > width * 1.05;
+                const shoreY = height * (isPortrait ? 0.66 : 0.65);
+
+                // --- Distant Layer (blur 5px): Deep navy-umber (#0c101a) rolling ridges & coastal cliffs ---
+                distantRidgesDofCanvas = document.createElement('canvas');
+                distantRidgesDofCanvas.width = pw;
+                distantRidgesDofCanvas.height = ph;
+                const dctx = distantRidgesDofCanvas.getContext('2d');
+                dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (dctx.filter !== undefined) {
+                    dctx.filter = 'blur(5px)';
+                }
+
+                // Far misty navy-umber ridge dipping gently into an open central horizon cove
+                dctx.fillStyle = '#0c101a';
+                dctx.beginPath();
+                dctx.moveTo(-20, shoreY + 6);
+                dctx.lineTo(-20, shoreY - height * 0.19);
+                dctx.bezierCurveTo(
+                    width * 0.16, shoreY - height * 0.23,
+                    width * 0.31, shoreY - height * 0.09,
+                    width * 0.46, shoreY - height * 0.08
+                );
+                dctx.bezierCurveTo(
+                    width * 0.63, shoreY - height * 0.07,
+                    width * 0.80, shoreY - height * 0.21,
+                    width + 20, shoreY - height * 0.16
+                );
+                dctx.lineTo(width + 20, shoreY + 6);
+                dctx.closePath();
+                dctx.fill();
+
+                // Secondary softer coastal cliff headland on the left
+                dctx.fillStyle = '#0a0d15';
+                dctx.beginPath();
+                dctx.moveTo(-20, shoreY + 6);
+                dctx.lineTo(-20, shoreY - height * 0.12);
+                dctx.quadraticCurveTo(width * 0.22, shoreY - height * 0.14, width * 0.38, shoreY - height * 0.03);
+                dctx.lineTo(width * 0.42, shoreY + 6);
+                dctx.closePath();
+                dctx.fill();
+
+                // --- Midground Layer (blur 2px): Dark espresso-coffee (#090707) lakeside pines,
+                // minimal wooden dock/pavilion silhouette & framing branches ---
+                midgroundLakesideDofCanvas = document.createElement('canvas');
+                midgroundLakesideDofCanvas.width = pw;
+                midgroundLakesideDofCanvas.height = ph;
+                const mctx = midgroundLakesideDofCanvas.getContext('2d');
+                mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (mctx.filter !== undefined) {
+                    mctx.filter = 'blur(2px)';
+                }
+
+                const espressoSilhouette = '#090707';
+
+                // Left & right wooded shoreline banks leaving generous open water horizon in the center
+                mctx.fillStyle = espressoSilhouette;
+                mctx.beginPath();
+                mctx.moveTo(-20, shoreY + 8);
+                mctx.lineTo(-20, shoreY - height * 0.05);
+                mctx.quadraticCurveTo(width * 0.18, shoreY - height * 0.06, width * 0.32, shoreY + 2);
+                mctx.lineTo(-20, shoreY + 8);
+                mctx.closePath();
+                mctx.fill();
+
+                mctx.beginPath();
+                mctx.moveTo(width + 20, shoreY + 8);
+                mctx.lineTo(width + 20, shoreY - height * 0.055);
+                mctx.quadraticCurveTo(width * 0.80, shoreY - height * 0.065, width * 0.65, shoreY + 2);
+                mctx.lineTo(width + 20, shoreY + 8);
+                mctx.closePath();
+                mctx.fill();
+
+                // Quiet lakeside silhouette pines flanking left and right banks
+                const leftPineCount = isPortrait ? 6 : 10;
+                for (let i = 0; i < leftPineCount; i++) {
+                    const r1 = seededRandom(i * 4.3 + 11);
+                    const r2 = seededRandom(i * 6.7 + 23);
+                    const tx = width * (-0.01 + (i / leftPineCount) * 0.27);
+                    const th = height * (0.11 + r1 * 0.13);
+                    const baseY = shoreY - height * (0.015 + r2 * 0.025);
+                    drawPineSilhouette(mctx, tx, baseY + 8, th, th * 0.44, espressoSilhouette);
+                }
+
+                const rightPineCount = isPortrait ? 5 : 9;
+                for (let i = 0; i < rightPineCount; i++) {
+                    const r1 = seededRandom(i * 5.1 + 37);
+                    const r2 = seededRandom(i * 7.3 + 49);
+                    const tx = width * (0.76 + (i / rightPineCount) * 0.25);
+                    const th = height * (0.12 + r1 * 0.14);
+                    const baseY = shoreY - height * (0.015 + r2 * 0.025);
+                    drawPineSilhouette(mctx, tx, baseY + 8, th, th * 0.44, espressoSilhouette);
+                }
+
+                // Minimal wooden lakeside dock & quiet pavilion silhouette on the right shoreline
+                const s = isPortrait ? 0.78 : 1.0;
+                const dockStartX = width * (isPortrait ? 0.73 : 0.74);
+                const dockEndX = width * (isPortrait ? 0.62 : 0.64);
+                const dockY = shoreY + 2 * s;
+
+                mctx.fillStyle = espressoSilhouette;
+                mctx.strokeStyle = espressoSilhouette;
+
+                // Horizontal wooden pier deck extending over the water
+                mctx.fillRect(dockEndX, dockY - 2.5 * s, dockStartX - dockEndX + 24 * s, 3.5 * s);
+
+                // Vertical wooden support pilings into the water
+                const pilings = 4;
+                for (let p = 0; p < pilings; p++) {
+                    const px = dockEndX + 6 * s + (p / (pilings - 1)) * (dockStartX - dockEndX);
+                    mctx.fillRect(px - 1.4 * s, dockY, 2.8 * s, 14 * s);
+                }
+
+                // Minimal open-air wooden lakeside study pavilion at the shore end of the dock
+                const pavX = dockStartX + 4 * s;
+                const pavW = 38 * s;
+                const pavH = 26 * s;
+                const pavTopY = dockY - pavH;
+
+                // Slender pavilion posts
+                mctx.fillRect(pavX - pavW * 0.40, pavTopY, 2.4 * s, pavH);
+                mctx.fillRect(pavX + pavW * 0.40 - 2.4 * s, pavTopY, 2.4 * s, pavH);
+
+                // Gentle low-pitched Japanese/lakeside eaves roof
+                mctx.beginPath();
+                mctx.moveTo(pavX - pavW * 0.58, pavTopY + 2 * s);
+                mctx.quadraticCurveTo(pavX, pavTopY - 12 * s, pavX + pavW * 0.58, pavTopY + 2 * s);
+                mctx.lineTo(pavX + pavW * 0.50, pavTopY + 4.5 * s);
+                mctx.lineTo(pavX - pavW * 0.50, pavTopY + 4.5 * s);
+                mctx.closePath();
+                mctx.fill();
+
+                // Delicate overhanging willow/pine branches framing the upper outer corners
+                drawFramingBranches(mctx, isPortrait);
+            }
+
+            /**
+             * Builds responsive scene layout coordinates, stars, foreground reeds & bokeh depth planes
+             */
+            function buildScene() {
+                const isPortrait = height > width * 1.05;
+                const s = isPortrait ? 0.78 : 1.0;
+                const shoreY = height * (isPortrait ? 0.66 : 0.65);
+
+                // 1. Render optically blurred distant & midground nature layers
+                renderBlurredNatureLayers();
+
+                // 2. Pavilion lantern coordinates for warm coffee-amber glow & water reflection
+                const dockStartX = width * (isPortrait ? 0.73 : 0.74);
+                const pavX = dockStartX + 4 * s;
+                const pavH = 26 * s;
+                const lanternX = pavX;
+                const lanternY = shoreY - pavH + 9 * s;
+
+                sceneLayout = {
+                    scale: s,
+                    shoreY,
+                    horizonX: width * 0.46,
+                    lanternX,
+                    lanternY
+                };
+
+                // 3. Subtle nocturnal stars in the deep midnight sapphire-navy upper sky
+                stars = [];
+                const starCount = isPortrait ? 24 : 38;
+                for (let i = 0; i < starCount; i++) {
+                    const r1 = seededRandom(i * 3.3 + 7);
+                    const r2 = seededRandom(i * 5.9 + 19);
+                    const r3 = seededRandom(i * 8.1 + 31);
+                    stars.push({
+                        x: r1 * width,
+                        y: r2 * (shoreY * 0.58),
+                        radius: 0.65 + r3 * 1.05,
+                        alpha: 0.14 + r3 * 0.28,
+                        freq: 0.35 + r1 * 0.55,
+                        phase: r2 * Math.PI * 2,
+                        isWarm: r3 > 0.72
+                    });
+                }
+
+                // 4. Crisp foreground lakeside reeds & swaying grass blades at bottom corners
+                foregroundReeds = [];
+                const reedCount = isPortrait ? 42 : 70;
+                for (let i = 0; i < reedCount; i++) {
+                    const r1 = seededRandom(i * 2.9 + 13);
+                    const r2 = seededRandom(i * 4.7 + 31);
+                    const r3 = seededRandom(i * 6.1 + 47);
+                    // Tuck neatly into bottom-left and bottom-right corners so center lake stays clean
+                    const isLeftCorner = r1 < 0.52;
+                    const rx = isLeftCorner
+                        ? width * (r2 * 0.34)
+                        : width * (0.68 + r2 * 0.34);
+
+                    foregroundReeds.push({
+                        x: rx,
+                        y: height + 4,
+                        h: height * (0.065 + r3 * 0.125),
+                        lean: (r1 - 0.5) * 16 * s,
+                        freq: 0.52 + r2 * 0.42,
+                        phase: r3 * Math.PI * 2,
+                        width: (1.5 + r1 * 1.5) * s,
+                        hasCattail: r3 > 0.78 && i % 3 === 0
+                    });
+                }
+
+                // 5. Three depth planes of slow-drifting bokeh orbs & delicate firefly/mist motes
+                const areaFactor = Math.min(1.4, Math.max(0.65, (width * height) / (1280 * 800)));
+                const minDim = Math.min(width, height);
+                bokehOrbs = [];
+
+                // Plane 1: Far blurred sapphire-blue & latte-cream aperture bokeh orbs
+                const farCount = Math.round(14 * areaFactor);
+                for (let i = 0; i < farCount; i++) {
+                    const r = seededRandom(i * 3.1 + 17);
+                    const sprite = r > 0.46 ? 'sapphireAperture' : 'latteAperture';
+                    bokehOrbs.push({
+                        plane: 'far',
+                        sprite,
+                        x: seededRandom(i * 2.7 + 11) * width,
+                        y: seededRandom(i * 4.9 + 23) * height * 0.85,
+                        size: minDim * (0.045 + r * 0.055),
+                        vx: 1.3 + r * 2.0,
+                        vy: -1.4 - r * 1.8,
+                        ampX: 10 + r * 14,
+                        freq: 0.14 + r * 0.16,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: 0.07 + r * 0.06,
+                        isFirefly: false
+                    });
+                }
+
+                // Plane 2: Mid-plane delicate firefly/mist motes in latte-cream, caramel-amber & sapphire
+                const midCount = Math.round(36 * areaFactor);
+                for (let i = 0; i < midCount; i++) {
+                    const r = seededRandom(i * 4.3 + 41);
+                    const sprite = r > 0.62 ? 'caramelFirefly' : (r > 0.28 ? 'latteMote' : 'sapphireMote');
+                    const isFirefly = r > 0.55;
+                    bokehOrbs.push({
+                        plane: 'mid',
+                        sprite,
+                        x: seededRandom(i * 5.1 + 29) * width,
+                        y: seededRandom(i * 6.3 + 37) * height * 0.92,
+                        size: isFirefly ? (8 + r * 8) : (5 + r * 6),
+                        vx: isFirefly ? (r - 0.45) * 6.0 : 1.8 + r * 3.0,
+                        vy: -1.8 - r * 2.8,
+                        ampX: (isFirefly ? 16 : 11) + r * 15,
+                        freq: (isFirefly ? 0.34 : 0.20) + r * 0.24,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: isFirefly ? (0.46 + r * 0.34) : (0.24 + r * 0.22),
+                        isFirefly
+                    });
+                }
+
+                // Plane 3: Near large subtle out-of-focus aperture bokeh discs
+                const nearCount = Math.round(11 * areaFactor);
+                for (let i = 0; i < nearCount; i++) {
+                    const r = seededRandom(i * 6.7 + 73);
+                    const sprite = r > 0.55 ? 'latteAperture' : (r > 0.25 ? 'caramelAperture' : 'sapphireAperture');
+                    bokehOrbs.push({
+                        plane: 'near',
+                        sprite,
+                        x: seededRandom(i * 7.1 + 53) * width,
+                        y: seededRandom(i * 8.3 + 61) * height,
+                        size: minDim * (0.095 + r * 0.115),
+                        vx: 2.4 + r * 3.6,
+                        vy: -2.5 - r * 3.2,
+                        ampX: 18 + r * 22,
+                        freq: 0.12 + r * 0.15,
+                        phase: r * Math.PI * 2,
+                        maxAlpha: 0.055 + r * 0.065,
+                        isFirefly: false
+                    });
+                }
+            }
+
+            /**
+             * Updates canvas dimensions and rebuilds responsive scene layers
+             */
+            function updateCanvasSize(newW, newH) {
+                width = Math.max(1, Math.floor(newW));
+                height = Math.max(1, Math.floor(newH));
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                buildScene();
+            }
+
+            /**
+             * Layer 1: Midnight Sapphire-Navy Sky melting into Roasted-Coffee & Caramel Horizon Mist
+             */
+            function drawMidnightCoffeeSkyAndHorizonGlory(time) {
+                const shoreY = sceneLayout ? sceneLayout.shoreY : height * 0.65;
+                const horizonX = sceneLayout ? sceneLayout.horizonX : width * 0.46;
+
+                // Deep midnight sapphire-navy (#060a14) -> slate-indigo (#0d1626) -> roasted-coffee (#1f1612 / #362419)
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, shoreY);
+                skyGrad.addColorStop(0.0, '#060a14');
+                skyGrad.addColorStop(0.46, '#0d1626');
+                skyGrad.addColorStop(0.76, '#1f1612');
+                skyGrad.addColorStop(0.94, '#362419');
+                skyGrad.addColorStop(1.0, '#472e1e');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, width, shoreY + 4);
+
+                // Subtle twinkling stars in the upper midnight-navy sky
+                for (let i = 0; i < stars.length; i++) {
+                    const st = stars[i];
+                    const twinkle = 0.55 + 0.45 * Math.sin(time * st.freq + st.phase);
+                    const a = st.alpha * twinkle;
+                    ctx.fillStyle = st.isWarm
+                        ? `rgba(243, 213, 181, ${a})`
+                        : `rgba(186, 225, 255, ${a})`;
+                    ctx.beginPath();
+                    ctx.arc(st.x, st.y, st.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Soft diffused moonlit / twilight horizon glory in golden caramel (#c88a4b) & latte-cream (#f3d5b5)
+                const breathe = 0.96 + 0.04 * Math.sin(time * 0.22);
+                const glowRadius = Math.max(width, height) * 0.54 * breathe;
+                const gloryGrad = ctx.createRadialGradient(
+                    horizonX,
+                    shoreY - height * 0.04,
+                    0,
+                    horizonX,
+                    shoreY - height * 0.04,
+                    glowRadius
+                );
+                gloryGrad.addColorStop(0.0, 'rgba(243, 213, 181, 0.30)');
+                gloryGrad.addColorStop(0.24, 'rgba(200, 138, 75, 0.20)');
+                gloryGrad.addColorStop(0.55, 'rgba(84, 54, 36, 0.09)');
+                gloryGrad.addColorStop(1.0, 'rgba(6, 10, 20, 0)');
+
+                ctx.fillStyle = gloryGrad;
+                ctx.fillRect(0, 0, width, shoreY + 4);
+            }
+
+            /**
+             * Layer 2: Optically Blurred Distant Ridges, Warm Coffee Mist & Midground Lakeside Pavilion
+             */
+            function drawBlurredNatureAndLantern(time) {
+                if (!sceneLayout) return;
+                const { scale, shoreY, horizonX, lanternX, lanternY } = sceneLayout;
+
+                // 1. Distant optically blurred (blur 5px) navy-umber rolling ridges & coastal cliffs
+                if (distantRidgesDofCanvas) {
+                    ctx.drawImage(distantRidgesDofCanvas, 0, 0, width, height);
+                }
+
+                // 2. Drifting warm coffee-tinted twilight mist banks nestled against the ridges
+                const mistShift = Math.sin(time * 0.14) * 26;
+                const mistGrad = ctx.createLinearGradient(0, shoreY - height * 0.15, 0, shoreY);
+                mistGrad.addColorStop(0.0, 'rgba(200, 138, 75, 0)');
+                mistGrad.addColorStop(0.55, 'rgba(200, 138, 75, 0.075)');
+                mistGrad.addColorStop(1.0, 'rgba(54, 36, 25, 0.14)');
+                ctx.fillStyle = mistGrad;
+                ctx.fillRect(0, shoreY - height * 0.15, width, height * 0.15);
+
+                // 3. Midground optically blurred (blur 2px) lakeside pines, wooden dock/pavilion & framing branches
+                if (midgroundLakesideDofCanvas) {
+                    ctx.drawImage(midgroundLakesideDofCanvas, 0, 0, width, height);
+                }
+
+                // Subtle horizon mist veil drifting slowly over the open lake cove
+                const coveMist = ctx.createRadialGradient(
+                    horizonX + mistShift,
+                    shoreY - 2,
+                    0,
+                    horizonX + mistShift,
+                    shoreY - 2,
+                    width * 0.44
+                );
+                coveMist.addColorStop(0.0, 'rgba(243, 213, 181, 0.09)');
+                coveMist.addColorStop(0.55, 'rgba(200, 138, 75, 0.035)');
+                coveMist.addColorStop(1.0, 'rgba(6, 10, 20, 0)');
+                ctx.fillStyle = coveMist;
+                ctx.fillRect(0, shoreY - height * 0.09, width, height * 0.10);
+
+                // 4. Single tiny warm coffee-amber lantern glow hanging inside the lakeside pavilion
+                const flicker = 0.93 + 0.07 * Math.sin(time * 0.85);
+                const haloR = 34 * scale;
+                const lanternHalo = ctx.createRadialGradient(lanternX, lanternY, 0, lanternX, lanternY, haloR);
+                lanternHalo.addColorStop(0.0, `rgba(248, 212, 162, ${0.88 * flicker})`);
+                lanternHalo.addColorStop(0.28, `rgba(217, 138, 60, ${0.34 * flicker})`);
+                lanternHalo.addColorStop(0.65, `rgba(200, 138, 75, ${0.10 * flicker})`);
+                lanternHalo.addColorStop(1.0, 'rgba(200, 138, 75, 0)');
+
+                ctx.fillStyle = lanternHalo;
+                ctx.beginPath();
+                ctx.arc(lanternX, lanternY, haloR, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = `rgba(255, 232, 196, ${0.95 * flicker})`;
+                ctx.beginPath();
+                ctx.arc(lanternX, lanternY, 1.9 * scale, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            /**
+             * Layer 3: Tranquil Glassy Midnight-Blue & Warm Coffee-Amber Reflection Lake
+             */
+            function drawReflectionLake(time) {
+                if (!sceneLayout) return;
+                const { shoreY, horizonX, lanternX } = sceneLayout;
+                const lakeH = height - shoreY;
+
+                // Mirroring the warm coffee horizon at the shoreline down into deep midnight sapphire-navy
+                const waterGrad = ctx.createLinearGradient(0, shoreY, 0, height);
+                waterGrad.addColorStop(0.0, '#241812');
+                waterGrad.addColorStop(0.22, '#141520');
+                waterGrad.addColorStop(0.58, '#0b101d');
+                waterGrad.addColorStop(1.0, '#050811');
+                ctx.fillStyle = waterGrad;
+                ctx.fillRect(0, shoreY, width, lakeH);
+
+                // Reflected golden-caramel & latte-cream horizon glory shimmering across the center lake
+                const reflPulse = 0.94 + 0.06 * Math.sin(time * 0.52);
+                const horizonRefl = ctx.createRadialGradient(
+                    horizonX,
+                    shoreY + lakeH * 0.16,
+                    0,
+                    horizonX,
+                    shoreY + lakeH * 0.24,
+                    width * 0.42
+                );
+                horizonRefl.addColorStop(0.0, `rgba(243, 213, 181, ${0.21 * reflPulse})`);
+                horizonRefl.addColorStop(0.36, `rgba(200, 138, 75, ${0.11 * reflPulse})`);
+                horizonRefl.addColorStop(0.72, `rgba(56, 189, 248, ${0.03 * reflPulse})`);
+                horizonRefl.addColorStop(1.0, 'rgba(6, 10, 20, 0)');
+                ctx.fillStyle = horizonRefl;
+                ctx.fillRect(0, shoreY, width, lakeH);
+
+                // Subtle horizontal glassy water ripple shimmers
+                ctx.save();
+                ctx.lineCap = 'round';
+                const rippleCount = 24;
+                for (let i = 0; i < rippleCount; i++) {
+                    const frac = (i + 0.5) / rippleCount;
+                    const ry = shoreY + 7 + frac * (lakeH * 0.84);
+                    const sway = Math.sin(time * 0.62 + i * 1.35) * (9 + frac * 14);
+                    const rw = (30 + (1 - frac) * 80) * (0.85 + 0.15 * Math.sin(time * 0.88 + i));
+                    const alpha = (1 - frac * 0.72) * 0.11;
+
+                    // Horizon caramel-latte water shimmer streaks
+                    ctx.strokeStyle = `rgba(243, 213, 181, ${alpha})`;
+                    ctx.lineWidth = 1.1 + frac * 0.7;
+                    ctx.beginPath();
+                    ctx.moveTo(horizonX - rw * 0.5 + sway, ry);
+                    ctx.lineTo(horizonX + rw * 0.5 + sway, ry);
+                    ctx.stroke();
+
+                    // Gentle warm coffee-amber lantern reflection column below the pavilion
+                    if (i < 16) {
+                        const lanternReflW = (10 + (1 - frac) * 20);
+                        ctx.strokeStyle = `rgba(217, 138, 60, ${alpha * 1.35})`;
+                        ctx.beginPath();
+                        ctx.moveTo(lanternX - lanternReflW * 0.5 - sway * 0.55, ry);
+                        ctx.lineTo(lanternX + lanternReflW * 0.5 - sway * 0.55, ry);
+                        ctx.stroke();
+                    }
+                }
+                ctx.restore();
+            }
+
+            /**
+             * Layer 4: Crisp Foreground Dark Coffee-Obsidian Stones, Lakeside Reeds & Grass Blades
+             */
+            function drawForegroundCornerFlora(time) {
+                const s = sceneLayout ? sceneLayout.scale : 1.0;
+                const fgColor = '#070505';
+                const subtleRim = 'rgba(200, 138, 75, 0.10)';
+
+                ctx.save();
+
+                // Bottom-left smooth shoreline stones & bank
+                ctx.fillStyle = fgColor;
+                ctx.beginPath();
+                ctx.moveTo(-10, height + 5);
+                ctx.lineTo(-10, height * 0.89);
+                ctx.bezierCurveTo(
+                    width * 0.05, height * 0.86,
+                    width * 0.12, height * 0.88,
+                    width * 0.18, height * 0.93
+                );
+                ctx.bezierCurveTo(
+                    width * 0.24, height * 0.91,
+                    width * 0.30, height * 0.95,
+                    width * 0.36, height + 5
+                );
+                ctx.closePath();
+                ctx.fill();
+
+                // Subtle warm horizon rim glint on top edge of left stones
+                ctx.strokeStyle = subtleRim;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(-10, height * 0.89);
+                ctx.bezierCurveTo(
+                    width * 0.05, height * 0.86,
+                    width * 0.12, height * 0.88,
+                    width * 0.18, height * 0.93
+                );
+                ctx.stroke();
+
+                // Bottom-right smooth shoreline stones & bank
+                ctx.fillStyle = fgColor;
+                ctx.beginPath();
+                ctx.moveTo(width * 0.67, height + 5);
+                ctx.bezierCurveTo(
+                    width * 0.74, height * 0.94,
+                    width * 0.82, height * 0.89,
+                    width * 0.90, height * 0.87
+                );
+                ctx.quadraticCurveTo(width * 0.96, height * 0.85, width + 10, height * 0.86);
+                ctx.lineTo(width + 10, height + 5);
+                ctx.closePath();
+                ctx.fill();
+
+                // Gently swaying lakeside reeds & grass blades in the bottom corners
+                ctx.strokeStyle = fgColor;
+                ctx.fillStyle = fgColor;
+                ctx.lineCap = 'round';
+                for (let i = 0; i < foregroundReeds.length; i++) {
+                    const b = foregroundReeds[i];
+                    const sway = Math.sin(time * b.freq + b.phase) * (8.5 * s) + b.lean;
+                    const tipX = b.x + sway;
+                    const tipY = b.y - b.h;
+                    const ctrlX = b.x + sway * 0.35;
+                    const ctrlY = b.y - b.h * 0.55;
+
+                    ctx.lineWidth = b.width;
+                    ctx.beginPath();
+                    ctx.moveTo(b.x, b.y);
+                    ctx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+                    ctx.stroke();
+
+                    // Occasional slender reed cattail seed head
+                    if (b.hasCattail) {
+                        const angle = Math.atan2(tipY - ctrlY, tipX - ctrlX) + Math.PI * 0.5;
+                        ctx.beginPath();
+                        ctx.ellipse(
+                            tipX - Math.sin(angle) * 6 * s,
+                            tipY + Math.cos(angle) * 6 * s,
+                            2.1 * s,
+                            7.5 * s,
+                            angle,
+                            0,
+                            Math.PI * 2
+                        );
+                        ctx.fill();
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * Layer 5: Three Depth Planes of Floating Bokeh Orbs & Firefly/Mist Motes
+             */
+            function drawBokehPlane(planeName, time, dt) {
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+
+                for (let i = 0; i < bokehOrbs.length; i++) {
+                    const p = bokehOrbs[i];
+                    if (p.plane !== planeName) continue;
+
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+
+                    const pad = p.size;
+                    if (p.y < -pad) {
+                        p.y = height + pad;
+                        p.x = (p.x + width * 0.31) % width;
+                    }
+                    if (p.x > width + pad) {
+                        p.x = -pad;
+                    } else if (p.x < -pad) {
+                        p.x = width + pad;
+                    }
+
+                    const swayX = Math.sin(time * p.freq + p.phase) * p.ampX;
+                    const swayY = p.isFirefly ? Math.cos(time * (p.freq * 0.85) + p.phase) * (p.ampX * 0.45) : 0;
+
+                    const rawWave = 0.5 + 0.5 * Math.sin(time * (p.freq * 1.4) + p.phase);
+                    const breath = p.isFirefly ? Math.pow(rawWave, 2.2) : (0.45 + 0.55 * rawWave);
+                    const alpha = p.maxAlpha * breath;
+
+                    const sprite = bokehSprites[p.sprite];
+                    if (sprite && alpha > 0.004) {
+                        ctx.globalAlpha = alpha;
+                        ctx.drawImage(
+                            sprite,
+                            p.x + swayX - p.size * 0.5,
+                            p.y + swayY - p.size * 0.5,
+                            p.size,
+                            p.size
+                        );
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * Layer 6: Subtle Organic Film Grain Texture Overlay
+             */
+            function drawFilmGrainOverlay() {
+                if (!grainPattern) return;
+                ctx.save();
+                ctx.fillStyle = grainPattern;
+                ctx.fillRect(0, 0, width, height);
+                ctx.restore();
+            }
+
+            // Initialize cached sprites, film grain & resize observer
+            createFilmGrainPattern();
+            createBokehSprites();
+
+            if (typeof ResizeObserver !== 'undefined') {
+                const observer = new ResizeObserver(entries => {
+                    for (const entry of entries) {
+                        const rect = entry.contentRect;
+                        updateCanvasSize(rect.width || window.innerWidth, rect.height || window.innerHeight);
+                    }
+                });
+                observer.observe(document.body);
+            } else {
+                window.addEventListener('resize', () => updateCanvasSize(window.innerWidth, window.innerHeight));
+            }
+
+            updateCanvasSize(window.innerWidth, window.innerHeight);
+
+            let lastTime = performance.now();
+
+            // Smooth 60fps passive ambient animation loop
+            function animate(now) {
+                const dt = Math.min(0.05, (now - lastTime) * 0.001);
+                lastTime = now;
+                const time = now * 0.001;
+
+                // 1. Midnight sapphire-navy sky melting into roasted-coffee & caramel horizon mist
+                drawMidnightCoffeeSkyAndHorizonGlory(time);
+
+                // 2. Far blurred sapphire & latte aperture bokeh orbs
+                drawBokehPlane('far', time, dt);
+
+                // 3. Optically blurred distant ridges, coffee mist, midground pines & pavilion lantern
+                drawBlurredNatureAndLantern(time);
+
+                // 4. Glassy midnight-blue & warm coffee-amber reflection lake
+                drawReflectionLake(time);
+
+                // 5. Mid-plane floating latte-cream, caramel-amber & sapphire firefly/mist motes
+                drawBokehPlane('mid', time, dt);
+
+                // 6. Crisp foreground dark coffee-obsidian stones, reeds & grass blades in bottom corners
+                drawForegroundCornerFlora(time);
+
+                // 7. Near large out-of-focus aperture bokeh discs
+                drawBokehPlane('near', time, dt);
+
+                // 8. Subtle organic film grain overlay
+                drawFilmGrainOverlay();
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>

@@ -13,6 +13,8 @@ describe('HomePage', () => {
     expect(btn).toHaveAttribute('aria-expanded', 'false');
     await userEvent.click(btn);
     expect(btn).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('link', { name: /3D Transformer/ })).toHaveAttribute('href', '/transformer-explorer.html');
+    const row = screen.getByText('3D Transformer').closest('[aria-disabled]');
+    expect(row).not.toBeNull();
+    expect(row).toHaveTextContent('Coming soon');
   });
 });

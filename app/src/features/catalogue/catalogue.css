@@ -1,0 +1,16 @@
+/* Light additions to the old vk.css for the React pages. Colours use the app tokens so both themes work. */
+.vk{background:none;min-height:100svh}
+.cat-pinfo{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.cat-pinfo b{color:var(--cy);font-size:14px}
+.cat-pinfo p{margin:6px 0 0;font-size:13.5px;line-height:1.6;color:#b8c4d4}
+.cat-pinfo p.g{font-size:13px;line-height:1.55;color:#93a4b8}
+html[data-theme=light] .cat-pinfo p{color:#334155}
+html[data-theme=light] .cat-pinfo p.g{color:#475569}
+.cat-std{font-size:11px;letter-spacing:.08em;color:#7d90a8;margin:2px 0 8px}
+html[data-theme=light] .cat-std{color:#475569}
+.vk-nav{position:fixed;inset:auto 0 0 0;z-index:50;background:var(--c-surface);border-top:1px solid var(--c-line);padding-bottom:env(safe-area-inset-bottom)}
+.vk-nav ul{display:flex;gap:4px;max-width:520px;margin:0 auto;padding:6px 8px;list-style:none}
+.vk-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border-radius:10px;font-size:11px;font-weight:600;color:var(--c-muted);text-decoration:none;flex:1}
+.vk-nav a[aria-current=page]{background:var(--c-surface2);color:var(--c-accent)}
+.vk-nav img{height:18px;width:auto}
+.vk-wrap{padding-bottom:84px}

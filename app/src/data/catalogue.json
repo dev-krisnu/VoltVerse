@@ -1,0 +1,563 @@
+[
+  {
+    "slug": "ac-dc",
+    "file": "ac-dc.html",
+    "title": "AC to DC Converters",
+    "sub": "Pick a converter",
+    "icon": "fa-plug-circle-bolt",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "rectifier.html",
+        "icon": "fa-wave-square",
+        "label": "Rectifier",
+        "current": false
+      },
+      {
+        "file": "ac-dc.html",
+        "icon": "fa-plug-circle-bolt",
+        "label": "AC to DC",
+        "current": true
+      },
+      {
+        "file": "starters.html",
+        "icon": "fa-gauge-high",
+        "label": "Starters",
+        "current": false
+      }
+    ],
+    "scripts": [
+      "acdc-data.js",
+      "acdc-models.js"
+    ]
+  },
+  {
+    "slug": "breakers",
+    "file": "breakers.html",
+    "title": "Circuit Breakers",
+    "sub": "Pick a breaker",
+    "icon": "fa-toggle-off",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "breakers.html",
+        "icon": "fa-toggle-off",
+        "label": "Breakers",
+        "current": true
+      },
+      {
+        "file": "fuses.html",
+        "icon": "fa-fire",
+        "label": "Fuses",
+        "current": false
+      },
+      {
+        "file": "starters.html",
+        "icon": "fa-gauge-high",
+        "label": "Starters",
+        "current": false
+      }
+    ],
+    "scripts": [
+      "tcchart.js",
+      "breakers-data.js",
+      "breakers-models.js"
+    ]
+  },
+  {
+    "slug": "cables",
+    "file": "cables.html",
+    "title": "Cables and Wires",
+    "sub": "Pick a cable",
+    "icon": "fa-grip-lines",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "wire-directory.html",
+        "icon": "fa-diagram-project",
+        "label": "Wires",
+        "current": false
+      },
+      {
+        "file": "cables.html",
+        "icon": "fa-grip-lines",
+        "label": "Cables",
+        "current": true
+      },
+      {
+        "file": "fuses.html",
+        "icon": "fa-fire",
+        "label": "Fuses",
+        "current": false
+      }
+    ],
+    "scripts": [
+      "cables-data.js",
+      "cables-models.js"
+    ]
+  },
+  {
+    "slug": "capacitors",
+    "file": "capacitors.html",
+    "title": "Capacitors",
+    "sub": "Pick a capacitor",
+    "icon": "fa-battery-half",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "resistors.html",
+        "icon": "fa-wave-square",
+        "label": "Resistors",
+        "current": false
+      },
+      {
+        "file": "inductors.html",
+        "icon": "fa-ring",
+        "label": "Inductors",
+        "current": false
+      },
+      {
+        "file": "capacitors.html",
+        "icon": "fa-battery-half",
+        "label": "Capacitors",
+        "current": true
+      }
+    ],
+    "scripts": [
+      "passives-common.js",
+      "capacitors-data.js",
+      "passives-models.js"
+    ]
+  },
+  {
+    "slug": "earthing",
+    "file": "earthing.html",
+    "title": "Earthing",
+    "sub": "Types of earthing",
+    "icon": "fa-bore-hole",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "holders.html",
+        "icon": "fa-lightbulb",
+        "label": "Holders",
+        "current": false
+      },
+      {
+        "file": "earthing.html",
+        "icon": "fa-bore-hole",
+        "label": "Earthing",
+        "current": true
+      },
+      {
+        "file": "resistors.html",
+        "icon": "fa-wave-square",
+        "label": "Passives",
+        "current": false
+      }
+    ],
+    "scripts": [
+      "earthing-data.js",
+      "earthing-models.js"
+    ]
+  },
+  {
+    "slug": "fuses",
+    "file": "fuses.html",
+    "title": "Fuses",
+    "sub": "Pick a fuse",
+    "icon": "fa-fire",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "breakers.html",
+        "icon": "fa-toggle-off",
+        "label": "Breakers",
+        "current": false
+      },
+      {
+        "file": "fuses.html",
+        "icon": "fa-fire",
+        "label": "Fuses",
+        "current": true
+      },
+      {
+        "file": "starters.html",
+        "icon": "fa-gauge-high",
+        "label": "Starters",
+        "current": false
+      }
+    ],
+    "scripts": [
+      "tcchart.js",
+      "fuses-data.js",
+      "fuses-models.js"
+    ]
+  },
+  {
+    "slug": "holders",
+    "file": "holders.html",
+    "title": "Lamp Holders",
+    "sub": "Pick a holder",
+    "icon": "fa-lightbulb",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "holders.html",
+        "icon": "fa-lightbulb",
+        "label": "Holders",
+        "current": true
+      },
+      {
+        "file": "earthing.html",
+        "icon": "fa-bore-hole",
+        "label": "Earthing",
+        "current": false
+      },
+      {
+        "file": "resistors.html",
+        "icon": "fa-wave-square",
+        "label": "Passives",
+        "current": false
+      }
+    ],
+    "scripts": [
+      "holders-data.js",
+      "holders-models.js"
+    ]
+  },
+  {
+    "slug": "inductors",
+    "file": "inductors.html",
+    "title": "Inductors",
+    "sub": "Pick an inductor",
+    "icon": "fa-ring",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "resistors.html",
+        "icon": "fa-wave-square",
+        "label": "Resistors",
+        "current": false
+      },
+      {
+        "file": "inductors.html",
+        "icon": "fa-ring",
+        "label": "Inductors",
+        "current": true
+      },
+      {
+        "file": "capacitors.html",
+        "icon": "fa-battery-half",
+        "label": "Capacitors",
+        "current": false
+      }
+    ],
+    "scripts": [
+      "passives-common.js",
+      "inductors-data.js",
+      "passives-models.js"
+    ]
+  },
+  {
+    "slug": "meters",
+    "file": "meters.html",
+    "title": "Meters and Instruments",
+    "sub": "Pick an instrument",
+    "icon": "fa-gauge",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "meters.html",
+        "icon": "fa-gauge",
+        "label": "Meters",
+        "current": true
+      },
+      {
+        "file": "cables.html",
+        "icon": "fa-grip-lines",
+        "label": "Cables",
+        "current": false
+      },
+      {
+        "file": "fuses.html",
+        "icon": "fa-fire",
+        "label": "Fuses",
+        "current": false
+      }
+    ],
+    "scripts": [
+      "meters-data.js",
+      "meters-models.js"
+    ]
+  },
+  {
+    "slug": "relays",
+    "file": "relays.html",
+    "title": "Relays & Contactors",
+    "sub": "Pick a device",
+    "icon": "fa-bolt-lightning",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "switches.html",
+        "icon": "fa-toggle-on",
+        "label": "Switches",
+        "current": false
+      },
+      {
+        "file": "relays.html",
+        "icon": "fa-bolt-lightning",
+        "label": "Relays",
+        "current": true
+      },
+      {
+        "file": "earthing.html",
+        "icon": "fa-bore-hole",
+        "label": "Earthing",
+        "current": false
+      }
+    ],
+    "scripts": [
+      "passives-common.js",
+      "relays-data.js",
+      "relays-models.js"
+    ]
+  },
+  {
+    "slug": "resistors",
+    "file": "resistors.html",
+    "title": "Resistors",
+    "sub": "Pick a resistor",
+    "icon": "fa-wave-square",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "resistors.html",
+        "icon": "fa-wave-square",
+        "label": "Resistors",
+        "current": true
+      },
+      {
+        "file": "inductors.html",
+        "icon": "fa-ring",
+        "label": "Inductors",
+        "current": false
+      },
+      {
+        "file": "capacitors.html",
+        "icon": "fa-battery-half",
+        "label": "Capacitors",
+        "current": false
+      }
+    ],
+    "scripts": [
+      "passives-common.js",
+      "resistors-data.js",
+      "passives-models.js"
+    ]
+  },
+  {
+    "slug": "semiconductors",
+    "file": "semiconductors.html",
+    "title": "Diodes and Transistors",
+    "sub": "Pick a device",
+    "icon": "fa-microchip",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "rectifier.html",
+        "icon": "fa-wave-square",
+        "label": "Rectifier",
+        "current": false
+      },
+      {
+        "file": "semiconductors.html",
+        "icon": "fa-microchip",
+        "label": "Diodes",
+        "current": true
+      },
+      {
+        "file": "ac-dc.html",
+        "icon": "fa-plug-circle-bolt",
+        "label": "AC to DC",
+        "current": false
+      }
+    ],
+    "scripts": [
+      "semis-data.js",
+      "semis-models.js"
+    ]
+  },
+  {
+    "slug": "starters",
+    "file": "starters.html",
+    "title": "Motor Starters",
+    "sub": "Pick a starter",
+    "icon": "fa-gauge-high",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "breakers.html",
+        "icon": "fa-toggle-off",
+        "label": "Breakers",
+        "current": false
+      },
+      {
+        "file": "fuses.html",
+        "icon": "fa-fire",
+        "label": "Fuses",
+        "current": false
+      },
+      {
+        "file": "starters.html",
+        "icon": "fa-gauge-high",
+        "label": "Starters",
+        "current": true
+      }
+    ],
+    "scripts": [
+      "starters-data.js",
+      "starters-models.js"
+    ]
+  },
+  {
+    "slug": "substation",
+    "file": "substation.html",
+    "title": "Switchyard Equipment",
+    "sub": "Pick equipment",
+    "icon": "fa-tower-cell",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "substation.html",
+        "icon": "fa-tower-cell",
+        "label": "Substation",
+        "current": true
+      },
+      {
+        "file": "breakers.html",
+        "icon": "fa-toggle-off",
+        "label": "Breakers",
+        "current": false
+      },
+      {
+        "file": "meters.html",
+        "icon": "fa-gauge",
+        "label": "Meters",
+        "current": false
+      }
+    ],
+    "scripts": [
+      "substation-data.js",
+      "substation-models.js"
+    ]
+  },
+  {
+    "slug": "sync-motor",
+    "file": "sync-motor.html",
+    "title": "Synchronous Motor",
+    "sub": "Pick a view",
+    "icon": "fa-rotate",
+    "nav": [
+      {
+        "file": "index.html",
+        "icon": null,
+        "label": "Home",
+        "current": false
+      },
+      {
+        "file": "dc-motor.html",
+        "icon": "fa-gears",
+        "label": "DC",
+        "current": false
+      },
+      {
+        "file": "induction-motor.html",
+        "icon": "fa-fan",
+        "label": "Induction",
+        "current": false
+      },
+      {
+        "file": "sync-motor.html",
+        "icon": "fa-rotate",
+        "label": "Synchronous",
+        "current": true
+      }
+    ],
+    "scripts": [
+      "syncmotor-data.js",
+      "syncmotor-models.js"
+    ]
+  }
+]

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* sx-embed: quality cap, no audio, pausable animation, theme flag */
+(function(){var q=new URLSearchParams(location.search),cap=parseFloat(q.get('dpr')||'1.5'),real=window.devicePixelRatio||1;
+try{Object.defineProperty(window,'devicePixelRatio',{get:function(){return Math.min(real,cap)}})}catch(e){}
+window.AudioContext=window.webkitAudioContext=undefined;
+var paused=false,queue=[],raf=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=function(cb){if(paused){queue.push(cb);return 0}return raf(cb)};
+addEventListener('message',function(e){var d=e.data||{};if(d.type==='sx-pause')paused=true;else if(d.type==='sx-resume'&&paused){paused=false;var l=queue;queue=[];l.forEach(function(f){raf(f)})}});
+var t=q.get('theme')==='light'?'light':'dark';document.documentElement.setAttribute('data-sx-theme',t);if(t==='dark')document.documentElement.classList.add('dark');
+})();</script><style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.block{display:block}.grid{display:grid}.hidden{display:none}.h-screen{height:100vh}.w-screen{width:100vw}.resize{resize:both}.overflow-hidden{overflow:hidden}.bg-\[\#06070d\]{--tw-bg-opacity:1;background-color:rgb(6 7 13/var(--tw-bg-opacity,1))}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}html,body{margin:0;overflow:hidden}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Minimal Substation Busbar & Harmonic Phasor Field</title>
+    
+    <style>
+        /* Unobstructed 100vw x 100vh passive viewport with zero scrollbars */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #06070d;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen overflow-hidden bg-[#06070d]">
+
+    <!-- Purely Passive, Unobstructed Full-Screen Substation & Harmonic Phasor Canvas -->
+    <canvas id="phasorSubstationCanvas"></canvas>
+
+    <script>
+        /**
+         * Minimal Substation Busbar & Harmonic Phasor Field Background
+         *
+         * Architectural layers (100% passive, zero pointer/mouse/touch listeners):
+         * 1. Deep nocturnal slate-indigo (#06070d) canvas with subtle radial glow & ultra-faint technical dot grid
+         * 2. Top & bottom double-line substation busbars in cool platinum-silver with diamond circuit breakers,
+         *    isolator disconnects, step-down feeder taps, and IEC ground earth symbols
+         * 3. Centerpiece 3-phase vector phasor star (120° apart: electric violet, emerald-cyan, cool ice-blue)
+         *    rotating smoothly inside concentric calibrated circles with degree tick marks
+         * 4. Three whisper-thin, tapered 3-phase harmonic sine ribbons extending smoothly to the right
+         * 5. Calm ambient micro-pulses drifting gently along the substation busbar rails and taps
+         */
+        window.onload = function () {
+            const canvas = document.getElementById('phasorSubstationCanvas');
+            const ctx = canvas.getContext('2d', { alpha: false });
+
+            // Electric-Violet, Cool Platinum-Silver & Emerald-Cyan Oscilloscope Palette
+            const PALETTE = {
+                bgCore: '#0c0e1c',
+                bgEdge: '#06070d',
+                dotGrid: 'rgba(180, 200, 230, 0.015)',
+                dotGridMajor: 'rgba(180, 200, 230, 0.032)',
+                platinum: 'rgba(180, 200, 230, 0.14)',
+                platinumBright: 'rgba(205, 222, 245, 0.24)',
+                platinumFaint: 'rgba(180, 200, 230, 0.07)',
+                violet: '#a855f7',
+                emerald: '#10b981',
+                iceBlue: '#38bdf8',
+                nodeFill: '#06070d'
+            };
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Responsive substation layout & ambient energy packet state
+            let substation = null;
+            let packets = [];
+
+            /**
+             * Handles viewport resizing and crisp high-DPI canvas scaling
+             */
+            function handleResize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                buildSubstationLayout();
+            }
+
+            /**
+             * Builds responsive geometry for the top/bottom substation busbars,
+             * breaker/isolator nodes, ground symbols, phasor center, and calm energy packets
+             */
+            function buildSubstationLayout() {
+                const isMobile = width < 700;
+                const marginX = isMobile ? width * 0.06 : width * 0.08;
+                const busStartX = marginX;
+                const busEndX = width - marginX;
+                const busSpan = busEndX - busStartX;
+
+                // Upper and lower third double-line busbar vertical coordinates
+                const topBusY1 = isMobile ? height * 0.14 : height * 0.16;
+                const topBusY2 = topBusY1 + (isMobile ? 9 : 12);
+
+                const botBusY1 = isMobile ? height * 0.86 : height * 0.84;
+                const botBusY2 = botBusY1 - (isMobile ? 9 : 12);
+
+                // Substation bay positions along the horizontal busbars
+                const bayFractions = isMobile ? [0.18, 0.52, 0.84] : [0.15, 0.38, 0.64, 0.86];
+                const topBays = bayFractions.map((frac, idx) => ({
+                    x: busStartX + busSpan * frac,
+                    hasBreaker: idx % 2 === 0,
+                    hasGround: idx === bayFractions.length - 1,
+                    tapDepth: isMobile ? 26 : 36
+                }));
+
+                const botBays = bayFractions.map((frac, idx) => ({
+                    x: busStartX + busSpan * (1 - frac),
+                    hasBreaker: idx % 2 === 1,
+                    hasGround: idx === 0,
+                    tapDepth: isMobile ? 26 : 36
+                }));
+
+                // Centerpiece Phasor Circle & Harmonic Ribbon coordinates (left-of-center)
+                const phasorX = isMobile ? width * 0.27 : width * 0.26;
+                const phasorY = height * 0.50;
+                const outerRadius = isMobile
+                    ? Math.min(width * 0.17, height * 0.12, 68)
+                    : Math.min(width * 0.105, height * 0.16, 108);
+                const innerRadius = outerRadius * 0.68;
+
+                // Ribbon origin & graceful taper length extending toward the right
+                const ribbonStartX = phasorX + outerRadius * 0.35;
+                const ribbonEndX = isMobile ? width * 0.94 : width * 0.92;
+
+                substation = {
+                    isMobile,
+                    busStartX,
+                    busEndX,
+                    busSpan,
+                    topBusY1,
+                    topBusY2,
+                    botBusY1,
+                    botBusY2,
+                    topBays,
+                    botBays,
+                    phasorX,
+                    phasorY,
+                    outerRadius,
+                    innerRadius,
+                    ribbonStartX,
+                    ribbonEndX
+                };
+
+                // Create calm, unhurried energy packets drifting along the busbar rails and feeder taps
+                packets = [];
+                const phaseColors = [PALETTE.violet, PALETTE.emerald, PALETTE.iceBlue];
+
+                // Horizontal rail packets (top & bottom busbars)
+                [
+                    { y: topBusY1, dir: 1, color: PALETTE.violet, offset: 0.12 },
+                    { y: topBusY2, dir: -1, color: PALETTE.iceBlue, offset: 0.58 },
+                    { y: botBusY1, dir: -1, color: PALETTE.emerald, offset: 0.28 },
+                    { y: botBusY2, dir: 1, color: PALETTE.violet, offset: 0.74 }
+                ].forEach(rail => {
+                    packets.push({
+                        kind: 'rail',
+                        y: rail.y,
+                        dir: rail.dir,
+                        color: rail.color,
+                        progress: rail.offset,
+                        speed: 0.038
+                    });
+                });
+
+                // Step-down vertical tap micro-pulses
+                topBays.forEach((bay, idx) => {
+                    packets.push({
+                        kind: 'tap',
+                        x: bay.x,
+                        yStart: topBusY1,
+                        yEnd: topBusY2 + bay.tapDepth,
+                        color: phaseColors[idx % phaseColors.length],
+                        progress: (idx * 0.31) % 1,
+                        speed: 0.09
+                    });
+                });
+
+                botBays.forEach((bay, idx) => {
+                    packets.push({
+                        kind: 'tap',
+                        x: bay.x,
+                        yStart: botBusY1,
+                        yEnd: botBusY2 - bay.tapDepth,
+                        color: phaseColors[(idx + 1) % phaseColors.length],
+                        progress: (idx * 0.37 + 0.15) % 1,
+                        speed: 0.09
+                    });
+                });
+            }
+
+            /**
+             * Layer 1: Deep nocturnal slate-indigo (#06070d) canvas with subtle radial glow
+             * and ultra-faint technical coordinate dot grid (1.5% opacity)
+             */
+            function drawBackdropAndGrid() {
+                const cx = substation ? substation.phasorX : width * 0.26;
+                const cy = height * 0.50;
+                const maxR = Math.max(width, height) * 0.82;
+
+                // Subtle nocturnal slate-indigo radial glow centered behind the phasor field
+                const bgGrad = ctx.createRadialGradient(cx, cy, 0, width * 0.5, cy, maxR);
+                bgGrad.addColorStop(0, PALETTE.bgCore);
+                bgGrad.addColorStop(0.55, '#080912');
+                bgGrad.addColorStop(1, PALETTE.bgEdge);
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                // Ultra-faint technical coordinate dot grid (1.5% opacity)
+                const step = width < 700 ? 28 : 36;
+                const cols = Math.ceil(width / step);
+                const rows = Math.ceil(height / step);
+                const offsetX = (width % step) * 0.5;
+                const offsetY = (height % step) * 0.5;
+
+                for (let c = 0; c <= cols; c++) {
+                    const x = offsetX + c * step;
+                    const isMajorCol = c % 4 === 0;
+                    for (let r = 0; r <= rows; r++) {
+                        const y = offsetY + r * step;
+                        const isMajor = isMajorCol && (r % 4 === 0);
+                        ctx.fillStyle = isMajor ? PALETTE.dotGridMajor : PALETTE.dotGrid;
+                        ctx.fillRect(x, y, 1, 1);
+                    }
+                }
+            }
+
+            /**
+             * Helper: Draws a crisp IEC ground/earth symbol in cool platinum-silver
+             */
+            function drawEarthSymbol(x, y, dirY) {
+                ctx.save();
+                ctx.strokeStyle = PALETTE.platinumBright;
+                ctx.lineWidth = 1;
+
+                // Short vertical stem to ground bar
+                const stemEnd = y + dirY * 6;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x, stemEnd);
+                ctx.stroke();
+
+                // Three diminishing horizontal earth bars
+                const widths = [7, 4.5, 2];
+                for (let i = 0; i < 3; i++) {
+                    const barY = stemEnd + dirY * (i * 3);
+                    ctx.beginPath();
+                    ctx.moveTo(x - widths[i], barY);
+                    ctx.lineTo(x + widths[i], barY);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            /**
+             * Helper: Draws a diamond circuit-breaker node & isolator disconnect ticks
+             */
+            function drawBreakerAndIsolator(x, busY, tapEndY, dirY, hasBreaker, hasGround) {
+                ctx.save();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = PALETTE.platinum;
+
+                // Vertical feeder tap stem
+                ctx.beginPath();
+                ctx.moveTo(x, busY);
+                ctx.lineTo(x, tapEndY);
+                ctx.stroke();
+
+                // Busbar connection dot
+                ctx.beginPath();
+                ctx.arc(x, busY, 2, 0, Math.PI * 2);
+                ctx.fillStyle = PALETTE.platinumBright;
+                ctx.fill();
+
+                // Isolator disconnect blade tick near the busbar
+                const isoY = busY + dirY * 8;
+                ctx.beginPath();
+                ctx.strokeStyle = PALETTE.platinumBright;
+                ctx.moveTo(x - 3, isoY - dirY * 2.5);
+                ctx.lineTo(x + 3, isoY + dirY * 2.5);
+                ctx.stroke();
+
+                // Diamond circuit-breaker symbol along feeder tap
+                if (hasBreaker) {
+                    const midY = (busY + tapEndY) * 0.52;
+                    const r = 4.2;
+                    ctx.beginPath();
+                    ctx.moveTo(x, midY - r);
+                    ctx.lineTo(x + r, midY);
+                    ctx.lineTo(x, midY + r);
+                    ctx.lineTo(x - r, midY);
+                    ctx.closePath();
+                    ctx.fillStyle = PALETTE.nodeFill;
+                    ctx.fill();
+                    ctx.strokeStyle = PALETTE.platinumBright;
+                    ctx.stroke();
+                }
+
+                // Optional IEC ground symbol or hollow terminal ring at tap end
+                if (hasGround) {
+                    drawEarthSymbol(x, tapEndY, dirY);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(x, tapEndY, 2.2, 0, Math.PI * 2);
+                    ctx.fillStyle = PALETTE.nodeFill;
+                    ctx.fill();
+                    ctx.strokeStyle = PALETTE.platinum;
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+            }
+
+            /**
+             * Layer 2: Top & Bottom Double-Line Substation Busbar Architecture
+             */
+            function drawSubstationBusbars() {
+                if (!substation) return;
+                const {
+                    busStartX, busEndX,
+                    topBusY1, topBusY2,
+                    botBusY1, botBusY2,
+                    topBays, botBays
+                } = substation;
+
+                ctx.save();
+                ctx.lineWidth = 1;
+
+                // Top double-line substation busbar
+                ctx.strokeStyle = PALETTE.platinum;
+                ctx.beginPath();
+                ctx.moveTo(busStartX, topBusY1);
+                ctx.lineTo(busEndX, topBusY1);
+                ctx.moveTo(busStartX, topBusY2);
+                ctx.lineTo(busEndX, topBusY2);
+                ctx.stroke();
+
+                // Bottom double-line substation busbar
+                ctx.beginPath();
+                ctx.moveTo(busStartX, botBusY1);
+                ctx.lineTo(busEndX, botBusY1);
+                ctx.moveTo(busStartX, botBusY2);
+                ctx.lineTo(busEndX, botBusY2);
+                ctx.stroke();
+
+                // Busbar end-cap vertical tie bars
+                [
+                    { y1: topBusY1, y2: topBusY2 },
+                    { y1: botBusY1, y2: botBusY2 }
+                ].forEach(pair => {
+                    ctx.beginPath();
+                    ctx.strokeStyle = PALETTE.platinumBright;
+                    ctx.moveTo(busStartX, pair.y1 - 2);
+                    ctx.lineTo(busStartX, pair.y2 + 2);
+                    ctx.moveTo(busEndX, pair.y1 - 2);
+                    ctx.lineTo(busEndX, pair.y2 + 2);
+                    ctx.stroke();
+                });
+
+                // Top bays (alternating between upper & lower rail of double busbar)
+                topBays.forEach((bay, idx) => {
+                    const originY = idx % 2 === 0 ? topBusY1 : topBusY2;
+                    const tapEndY = topBusY2 + bay.tapDepth;
+                    drawBreakerAndIsolator(bay.x, originY, tapEndY, 1, bay.hasBreaker, bay.hasGround);
+                });
+
+                // Bottom bays (alternating between upper & lower rail of double busbar)
+                botBays.forEach((bay, idx) => {
+                    const originY = idx % 2 === 0 ? botBusY1 : botBusY2;
+                    const tapEndY = botBusY2 - bay.tapDepth;
+                    drawBreakerAndIsolator(bay.x, originY, tapEndY, -1, bay.hasBreaker, bay.hasGround);
+                });
+
+                ctx.restore();
+            }
+
+            /**
+             * Layer 3: Centerpiece Minimal Harmonic Phasor Star & Tapered 3-Phase Sine Ribbons
+             */
+            function drawPhasorAndHarmonicRibbons(time) {
+                if (!substation) return;
+                const {
+                    phasorX, phasorY, outerRadius, innerRadius,
+                    ribbonStartX, ribbonEndX
+                } = substation;
+
+                // Ultra-slow, hypnotic angular rotation (~0.24 rad/sec)
+                const baseAngle = time * 0.24;
+
+                const phases = [
+                    { angleOffset: 0, color: PALETTE.violet, rgb: '168, 85, 247' },
+                    { angleOffset: (Math.PI * 2) / 3, color: PALETTE.emerald, rgb: '16, 185, 129' },
+                    { angleOffset: (Math.PI * 4) / 3, color: PALETTE.iceBlue, rgb: '56, 189, 248' }
+                ];
+
+                ctx.save();
+
+                // 1. Concentric Hairline Calibrated Circles & Degree Tick Marks
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = PALETTE.platinum;
+                ctx.beginPath();
+                ctx.arc(phasorX, phasorY, outerRadius, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.strokeStyle = PALETTE.platinumFaint;
+                ctx.beginPath();
+                ctx.arc(phasorX, phasorY, innerRadius, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Subtle orthogonal crosshair axes inside phasor circle
+                ctx.beginPath();
+                ctx.moveTo(phasorX - outerRadius - 8, phasorY);
+                ctx.lineTo(phasorX + outerRadius + 8, phasorY);
+                ctx.moveTo(phasorX, phasorY - outerRadius - 8);
+                ctx.lineTo(phasorX, phasorY + outerRadius + 8);
+                ctx.stroke();
+
+                // Tiny degree tick marks every 15 degrees around outer calibrated ring
+                const totalTicks = 24;
+                for (let i = 0; i < totalTicks; i++) {
+                    const theta = (i * Math.PI * 2) / totalTicks;
+                    const isCardinal = i % 6 === 0;
+                    const isThirty = i % 2 === 0;
+                    const tickLen = isCardinal ? 5.5 : (isThirty ? 3.5 : 2);
+                    const r1 = outerRadius - tickLen * 0.5;
+                    const r2 = outerRadius + tickLen * 0.5;
+
+                    ctx.beginPath();
+                    ctx.strokeStyle = isCardinal ? PALETTE.platinumBright : PALETTE.platinum;
+                    ctx.moveTo(phasorX + Math.cos(theta) * r1, phasorY + Math.sin(theta) * r1);
+                    ctx.lineTo(phasorX + Math.cos(theta) * r2, phasorY + Math.sin(theta) * r2);
+                    ctx.stroke();
+                }
+
+                // 2. Three Whisper-Thin, Smoothly Tapered 3-Phase Harmonic Sine Ribbons
+                const ribbonLength = Math.max(40, ribbonEndX - ribbonStartX);
+                const spatialFreq = (Math.PI * 2) / (outerRadius * 3.1);
+                const segments = 140;
+
+                phases.forEach(phase => {
+                    const theta = baseAngle + phase.angleOffset;
+                    const tipX = phasorX + Math.cos(theta) * outerRadius;
+                    const tipY = phasorY + Math.sin(theta) * outerRadius;
+
+                    // Horizontal gradient fading seamlessly to 0 opacity on the right
+                    const ribbonGrad = ctx.createLinearGradient(tipX, phasorY, ribbonEndX, phasorY);
+                    ribbonGrad.addColorStop(0, `rgba(${phase.rgb}, 0.52)`);
+                    ribbonGrad.addColorStop(0.25, `rgba(${phase.rgb}, 0.34)`);
+                    ribbonGrad.addColorStop(0.7, `rgba(${phase.rgb}, 0.11)`);
+                    ribbonGrad.addColorStop(1, `rgba(${phase.rgb}, 0)`);
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.lineWidth = 1.15;
+                    ctx.strokeStyle = ribbonGrad;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = `rgba(${phase.rgb}, 0.35)`;
+
+                    // Smoothly bridge from rotating phasor tip into the horizontal harmonic wave
+                    ctx.moveTo(tipX, tipY);
+
+                    for (let s = 0; s <= segments; s++) {
+                        const u = s / segments; // 0 -> 1 from ribbonStartX to ribbonEndX
+                        const x = ribbonStartX + u * ribbonLength;
+                        // Gentle amplitude envelope tapering softly toward the right edge
+                        const taper = Math.pow(1 - u, 1.35);
+                        const wavePhase = theta - (x - phasorX) * spatialFreq;
+                        const waveY = phasorY + Math.sin(wavePhase) * outerRadius * taper;
+
+                        // Smooth blend over the first 12% of the span so the tip stays cleanly anchored
+                        const blend = Math.min(1, u / 0.12);
+                        const smoothBlend = blend * blend * (3 - 2 * blend);
+                        const drawX = tipX + (x - tipX) * smoothBlend;
+                        const drawY = tipY + (waveY - tipY) * smoothBlend;
+
+                        ctx.lineTo(drawX, drawY);
+                    }
+
+                    ctx.stroke();
+                    ctx.restore();
+                });
+
+                // 3. Sleek 3-Phase Vector Phasor Star (120° apart)
+                phases.forEach(phase => {
+                    const theta = baseAngle + phase.angleOffset;
+                    const tipX = phasorX + Math.cos(theta) * outerRadius;
+                    const tipY = phasorY + Math.sin(theta) * outerRadius;
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.lineWidth = 1.35;
+                    ctx.strokeStyle = phase.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = phase.color;
+                    ctx.moveTo(phasorX, phasorY);
+                    ctx.lineTo(tipX, tipY);
+                    ctx.stroke();
+
+                    // Minimalist directional arrowhead at phasor tip
+                    const headLen = 5.5;
+                    const headAngle = 0.42;
+                    ctx.beginPath();
+                    ctx.moveTo(tipX, tipY);
+                    ctx.lineTo(
+                        tipX - headLen * Math.cos(theta - headAngle),
+                        tipY - headLen * Math.sin(theta - headAngle)
+                    );
+                    ctx.moveTo(tipX, tipY);
+                    ctx.lineTo(
+                        tipX - headLen * Math.cos(theta + headAngle),
+                        tipY - headLen * Math.sin(theta + headAngle)
+                    );
+                    ctx.stroke();
+
+                    // Luminous phasor tip micro-node
+                    ctx.beginPath();
+                    ctx.arc(tipX, tipY, 2.1, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                // Center neutral star point ring
+                ctx.beginPath();
+                ctx.arc(phasorX, phasorY, 2.8, 0, Math.PI * 2);
+                ctx.fillStyle = PALETTE.nodeFill;
+                ctx.fill();
+                ctx.lineWidth = 1.2;
+                ctx.strokeStyle = PALETTE.platinumBright;
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            /**
+             * Layer 4: Calm Ambient Micro-Pulses Drifting Along Busbar Rails & Step-Down Taps
+             */
+            function drawAmbientMicroPulses(dt) {
+                if (!substation) return;
+                const { busStartX, busEndX, busSpan } = substation;
+
+                ctx.save();
+                ctx.lineCap = 'round';
+
+                packets.forEach(pkt => {
+                    pkt.progress = (pkt.progress + pkt.speed * dt) % 1;
+
+                    // Smooth sine ease-in/out fade so packets never pop abruptly
+                    const alpha = Math.sin(pkt.progress * Math.PI);
+                    if (alpha <= 0.02) return;
+
+                    if (pkt.kind === 'rail') {
+                        const t = pkt.dir === 1 ? pkt.progress : 1 - pkt.progress;
+                        const headX = busStartX + t * busSpan;
+                        const tailLen = Math.min(48, busSpan * 0.08);
+                        const tailX = headX - pkt.dir * tailLen;
+
+                        const grad = ctx.createLinearGradient(tailX, pkt.y, headX, pkt.y);
+                        grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+                        grad.addColorStop(1, pkt.color);
+
+                        ctx.save();
+                        ctx.globalAlpha = alpha * 0.72;
+                        ctx.beginPath();
+                        ctx.lineWidth = 1.35;
+                        ctx.strokeStyle = grad;
+                        ctx.moveTo(tailX, pkt.y);
+                        ctx.lineTo(headX, pkt.y);
+                        ctx.stroke();
+
+                        // Soft glowing bead head
+                        ctx.beginPath();
+                        ctx.arc(headX, pkt.y, 1.6, 0, Math.PI * 2);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.shadowBlur = 8;
+                        ctx.shadowColor = pkt.color;
+                        ctx.fill();
+                        ctx.restore();
+                    } else if (pkt.kind === 'tap') {
+                        const headY = pkt.yStart + (pkt.yEnd - pkt.yStart) * pkt.progress;
+                        const tailY = pkt.yStart + (pkt.yEnd - pkt.yStart) * Math.max(0, pkt.progress - 0.35);
+
+                        const grad = ctx.createLinearGradient(pkt.x, tailY, pkt.x, headY);
+                        grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+                        grad.addColorStop(1, pkt.color);
+
+                        ctx.save();
+                        ctx.globalAlpha = alpha * 0.65;
+                        ctx.beginPath();
+                        ctx.lineWidth = 1.25;
+                        ctx.strokeStyle = grad;
+                        ctx.moveTo(pkt.x, tailY);
+                        ctx.lineTo(pkt.x, headY);
+                        ctx.stroke();
+
+                        ctx.beginPath();
+                        ctx.arc(pkt.x, headY, 1.4, 0, Math.PI * 2);
+                        ctx.fillStyle = pkt.color;
+                        ctx.shadowBlur = 6;
+                        ctx.shadowColor = pkt.color;
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                });
+
+                ctx.restore();
+            }
+
+            window.addEventListener('resize', handleResize);
+            handleResize();
+
+            // Smooth 60fps passive animation loop
+            let lastTime = performance.now();
+            function animate(now) {
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+                const time = now * 0.001;
+
+                drawBackdropAndGrid();
+                drawSubstationBusbars();
+                drawPhasorAndHarmonicRibbons(time);
+                drawAmbientMicroPulses(dt);
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>
